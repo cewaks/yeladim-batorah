@@ -1,0 +1,978 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ההרפתקאות של מעיין בתורה</title>
+<meta name="claude:search" content="ספריית ספרי ילדים דיגיטליים בעברית על ספר בראשית: בכל פרשה הגיבור נכנס לסיפור, בוחר מה לעשות בדילמות, פותר אתגר שאלות וכותב ביומן. מדף של שתים עשרה כריכות מאוירות עם כוכבים על מה שהושלם. Hebrew Torah portion storybooks for kids, interactive, with quizzes and a journal.">
+<meta name="theme-color" content="#1d3f8f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="מעיין בתורה"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@500&family=Secular+One&family=Varela+Round&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--frame:light-dark(#1d3f8f,#0b1630);--paper:light-dark(#fffaf0,#16213f);--ink:light-dark(#1c2333,#f3eee2);--soft:light-dark(#5b6478,#b9c0d3);--gold:#f5b72e;--deep:light-dark(#1d3f8f,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body,#app{height:100%;margin:0}
+body{background:var(--frame);color:var(--ink);font:18px/1.6 "Varela Round","Rubik",system-ui,sans-serif;overflow:hidden}
+h1,h2,.ttl{font-family:"Secular One","Rubik",system-ui,sans-serif;font-weight:400}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:46px;padding:0 22px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.book{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:1240px;margin:0 auto;padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0)}
+.book header{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#fff}
+.book header .ttl{font-size:19px;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{font-size:14px;opacity:.8;flex:none}
+.book header .ic{flex:none}
+@media(max-width:480px){.cnt{display:none}}
+.ic{display:inline-flex;align-items:center;gap:6px;background:#ffffff1f;color:#fff;min-height:42px;padding:0 16px;font-size:15px}
+.ic.on{background:var(--gold);color:#1c2333}
+.stage{display:grid;grid-template-rows:auto minmax(0,1fr);padding:0 16px}
+.art{border-radius:24px 24px 0 0;overflow:hidden;background:#9fd0f0;touch-action:pan-y;aspect-ratio:400/260;max-height:46vh;width:100%;margin:0 auto}
+.art svg{width:100%;height:100%;display:block}
+.txt{background:var(--paper);border-radius:0 0 24px 24px;padding:20px clamp(18px,3vw,36px);overflow:auto}
+.txt p{margin:0 0 .65em;font-size:clamp(19px,2.1vw,22px);line-height:1.75;max-width:32em}
+.txt h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:4px 0 10px;color:var(--deep)}
+.txt .sub{font-size:20px;color:var(--soft);margin:0 0 4px}
+.txt .ded{font-size:18px;color:var(--soft)}
+.go{background:var(--gold);color:#1c2333;font-size:21px;min-height:54px;padding:0 34px;margin-top:6px}
+.ask{font-family:"Secular One","Rubik",sans-serif;color:var(--deep);margin-top:.9em!important}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;max-width:32em}
+.choice{background:var(--frame);color:#fff;min-height:56px;font-size:19px;border-radius:18px;padding:8px 18px}
+:root[data-theme=dark] .choice{background:#2a4aa8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .choice{background:#2a4aa8}}
+.book nav{display:flex;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.prev{background:transparent;color:#fff;border:2px solid #ffffff66}
+.next{background:var(--gold);color:#1c2333;margin-inline-start:auto;font-size:19px;padding:0 34px}
+.end h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 12px;color:var(--deep)}
+.end h3{font-family:"Secular One","Rubik",sans-serif;font-weight:400;font-size:20px;margin:18px 0 6px;color:var(--deep)}
+.end ul{margin:0;padding-inline-start:22px;font-size:19px;line-height:1.7;max-width:32em}
+.bracha{background:light-dark(#fff1c9,#2a2a3e);border-radius:16px;padding:12px 16px;font-size:20px;max-width:32em}
+.again{background:var(--gold);color:#1c2333;margin-top:18px}
+.turn .art svg,.turn .txt>*{animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.turn .art svg,.turn .txt>*{animation:none}}
+@media(min-width:820px){
+  .stage{grid-template-rows:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .art{aspect-ratio:auto;max-height:none;border-radius:0;border-start-start-radius:24px;border-end-start-radius:24px}
+  .txt{border-radius:0;border-start-end-radius:24px;border-end-end-radius:24px;padding-top:32px;display:flex;flex-direction:column}
+  .txt>*{flex:none}.txt>:first-child{margin-top:auto}.txt>:last-child{margin-bottom:auto}
+}
+.w{font:inherit;color:inherit;background:none;border:0;border-radius:4px;padding:0 1px;min-height:0;line-height:inherit;cursor:pointer;border-bottom:2.5px dotted var(--gold)}
+.w.on{background:light-dark(#ffe9a8,#3a3a5a)}
+.tip{position:fixed;z-index:20;background:var(--paper);color:var(--ink);border:3px solid var(--gold);border-radius:18px;padding:6px 20px 10px;font:500 40px/1.5 "Noto Sans Hebrew","Arial Hebrew",sans-serif;box-shadow:0 6px 20px #0004;pointer-events:none}
+.hint{font-size:16px!important;color:var(--soft)}
+body.lib{overflow:auto;height:auto;min-height:100%}
+body.lib.reading{overflow:hidden;height:100%}
+#reader{position:fixed;inset:0;background:var(--frame);z-index:5}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(16px,4vw,48px);max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.top h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;margin:0 0 14px;color:#fff}
+.top p{color:#dfe7ff;font-size:18px;margin:0 0 8px;max-width:30em}
+.top .how{font-size:15px;color:#b9c8f5}
+#hero{border-radius:28px;overflow:hidden;aspect-ratio:400/260}
+#hero svg{width:100%;height:100%;display:block}
+.shelfband{background:var(--paper);padding:clamp(24px,4vw,48px) max(5vw,16px) 48px;border-radius:28px 28px 0 0}
+.shelfband h2{max-width:1240px;margin:0 auto 18px;font-size:clamp(26px,3.4vw,34px);color:var(--deep)}
+#shelf{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.ep{background:light-dark(#fff,#1d2a4d);border-radius:22px;overflow:hidden;box-shadow:0 2px 0 light-dark(#e8dcc0,#0b1630);display:flex;flex-direction:column}
+.cov{position:relative;aspect-ratio:400/260}
+.cov svg{width:100%;height:100%;display:block}
+.new{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold);color:#1c2333;border-radius:999px;padding:4px 12px;font-size:14px}
+.meta{padding:14px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.num{font-size:14px;color:var(--soft)}
+.meta h3{font-family:"Secular One","Rubik",sans-serif;font-weight:400;font-size:22px;line-height:1.2;margin:0 0 6px}
+.read{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:46px;padding:0 26px;border-radius:999px;background:var(--gold);color:#1c2333;text-decoration:none;font-size:18px}
+.read:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.soon{margin-top:auto;align-self:flex-start;font-size:15px;color:var(--soft);border:2px dashed currentColor;border-radius:999px;padding:6px 16px}
+.lock .cov{filter:saturate(.35) brightness(.9)}
+.lock h3{color:var(--soft)}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}#hero{order:-1}}
+.qz{margin:0 0 14px}
+.qq{font-weight:700;margin-bottom:6px!important}
+.qa{display:grid;gap:8px;max-width:32em}
+.qb{text-align:start;background:light-dark(#eef2fb,#22305a);color:var(--ink);border-radius:14px;min-height:48px;padding:8px 16px;font-size:18px;border:2px solid transparent}
+.qb.ok{background:#d8f3dc;border-color:#2d9a4e;color:#14361f}
+.qb.no{background:#fde2e1;border-color:#c0392b;color:#4a1410}
+.qb:disabled{cursor:default}
+.fb{font-size:17px!important;margin:6px 0 0!important}
+.fb.ok{color:#2d9a4e}.fb.no{color:#c0392b}
+:root[data-theme=dark] .fb.ok{color:#7be29b}:root[data-theme=dark] .fb.no{color:#ff8a80}
+.score{font-size:34px!important;letter-spacing:4px}
+.st{color:var(--gold)}.st.off{color:light-dark(#d5d9e2,#3a4466)}
+.txt h2{font-family:"Secular One","Rubik",sans-serif;font-weight:400;font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 12px;color:var(--deep)}
+textarea{width:100%;max-width:32em;font:inherit;font-size:18px;line-height:1.6;border-radius:14px;border:2px solid light-dark(#d8cfb8,#34406a);background:light-dark(#fff,#0f1a36);color:var(--ink);padding:12px 14px;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tag{color:var(--soft);font-size:16px;margin:0 0 6px}
+.star{position:absolute;top:8px;inset-inline-end:10px;font-size:30px;color:var(--gold);text-shadow:0 2px 0 #0004}
+.ep.done .cov{outline:4px solid var(--gold);outline-offset:-4px}
+.progress{max-width:1240px;margin:0 auto 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.progress .track{flex:1 1 200px;height:14px;border-radius:999px;background:light-dark(#ece3cc,#22305a);overflow:hidden}
+.progress #bar{height:100%;background:var(--gold);border-radius:999px;width:0}
+.progress #prog{color:var(--soft);font-size:16px}
+</style></head><body class="lib">
+<div id="lib"><header class="top"><div><h1>ההרפתקאות של מעיין בתורה</h1><p>בכל פרשה נכנסים לסיפור, פוגשים את הגיבורים, ובוחרים מה לעשות.</p><p class="how">ספר בראשית: שתים עשרה פרשות, עם דילמות, אתגר ויומן אישי.</p></div><div id="hero"></div></header>
+<section class="shelfband"><h2>ספר בראשית</h2><div class="progress"><div class="track"><div id="bar"></div></div><span id="prog"></span></div><div id="shelf"></div></section></div>
+<section id="reader" hidden></section>
+<script>{const HERO={name:"מעיין",g:1,sib:"חיים",sg:0,key:"mayan"};
+// Ilustrações em SVG. Cada função recebe a posição dos pés (x,y) e a escala.
+const A = {};
+const T = (x, y, s = 1, flip) => `translate(${x} ${y}) scale(${flip ? -s : s} ${s})`;
+const G = (t, c) => `<g transform="${t}">${c}</g>`;
+const shadow = (rx) => `<ellipse cy="2" rx="${rx}" ry="${rx / 5}" fill="#000" opacity=".15"/>`;
+
+const DEFS = `<defs>
+<linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5db7ee"/><stop offset="1" stop-color="#d4efff"/></linearGradient>
+<linearGradient id="gStorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3a52"/><stop offset="1" stop-color="#6f7f99"/></linearGradient>
+<linearGradient id="gDesert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa94d"/><stop offset="1" stop-color="#ffe7a8"/></linearGradient>
+<linearGradient id="gCalm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5"/><stop offset="1" stop-color="#ffe3c2"/></linearGradient>
+<linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1c46"/><stop offset="1" stop-color="#2b3f86"/></linearGradient>
+<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f86c9"/><stop offset="1" stop-color="#174a86"/></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6c8"/><stop offset="1" stop-color="#eccf9f"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4426"/><stop offset="1" stop-color="#8a5a32"/></linearGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#fff2a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>
+<pattern id="pStripe" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="8" height="4" fill="#3d7fd9"/></pattern>
+<pattern id="pTent" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#b94a32"/><rect width="14" height="28" fill="#e3a043"/></pattern>
+</defs>`;
+
+// as definições ficam uma vez só, fora de qualquer área oculta, para todos os desenhos
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${DEFS}</svg>`);
+const svg = (c) => `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">${c}</svg>`;
+
+// ---------- cenário ----------
+A.sky = (id) => `<rect width="400" height="260" fill="url(#${id})"/>`;
+A.sun = (x, y, r = 26) => `<circle cx="${x}" cy="${y}" r="${r * 1.9}" fill="url(#gGlow)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffd93b"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .55}" fill="#ffe98a"/>`;
+A.cloud = (x, y, s = 1, f = '#fff') => G(T(x, y, s), `<circle cx="-26" cy="0" r="16" fill="${f}"/><circle cx="0" cy="-10" r="22" fill="${f}"/><circle cx="26" cy="-2" r="17" fill="${f}"/><rect x="-42" y="0" width="86" height="14" rx="7" fill="${f}"/>`);
+A.rain = (n = 46, h = 230) => { let s = ''; for (let i = 0; i < n; i++) { const x = (i * 37) % 410, y = (i * 53) % h; s += `M${x} ${y} l-5 14 `; } return `<path d="${s}" stroke="#cfe3ff" stroke-width="2" stroke-linecap="round" opacity=".75"/>`; };
+A.rainbow = (cx, cy, r, w = 9) => ['#e84a3c', '#f39a2e', '#f7d23c', '#58b34a', '#3a8ee0', '#4b55c4', '#8a4fc1'].map((c, i) => `<circle cx="${cx}" cy="${cy}" r="${r - i * w}" fill="none" stroke="${c}" stroke-width="${w + .5}"/>`).join('');
+A.stars = (n = 30, h = 140) => { let s = ''; for (let i = 0; i < n; i++) { const x = (i * 71) % 400, y = (i * 29) % h + 6, r = i % 3 ? 1.3 : 2.2; s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${i % 2 ? .7 : 1}"/>`; } return s; };
+A.sea = (y = 180, calm) => `<path d="M0 ${y} Q25 ${y - 8} 50 ${y} T100 ${y} T150 ${y} T200 ${y} T250 ${y} T300 ${y} T350 ${y} T400 ${y} V260 H0Z" fill="url(#gSea)"/>` + (calm ? '' : `<path d="M10 ${y + 22} q15 -8 30 0 M120 ${y + 34} q15 -8 30 0 M240 ${y + 18} q15 -8 30 0 M320 ${y + 44} q15 -8 30 0" stroke="#bfe3ff" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+A.hill = (y, f, f2) => `<path d="M-10 ${y} Q100 ${y - 40} 210 ${y - 6} T420 ${y - 14} V270 H-10Z" fill="${f}"/>` + (f2 ? `<path d="M-10 ${y + 30} Q140 ${y} 260 ${y + 24} T420 ${y + 18} V270 H-10Z" fill="${f2}"/>` : '');
+A.sparkles = (pts) => pts.map(([x, y, r = 6]) => `<path d="M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r}Z" fill="#ffe27a"/>`).join('');
+A.glow = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gGlow)"/>`;
+A.tree = (x, y, s = 1) => G(T(x, y, s), `${shadow(40)}<path d="M-6 0 Q-4 -50 -10 -80 L6 -80 Q4 -40 8 0Z" fill="#6b4423"/><circle cx="-26" cy="-92" r="26" fill="#4e8f3a"/><circle cx="16" cy="-100" r="30" fill="#4e8f3a"/><circle cx="-4" cy="-122" r="26" fill="#5fa046"/><circle cx="-14" cy="-104" r="16" fill="#6fb455" opacity=".8"/>`);
+A.palm = (x, y, s = 1) => G(T(x, y, s), `<path d="M-4 0 Q4 -60 -4 -120 L4 -120 Q12 -60 6 0Z" fill="#8a5a32"/>${[[-50, -100], [-40, -136], [40, -136], [52, -100], [0, -150]].map(([a, b]) => `<path d="M0 -120 Q${a / 2} ${b - 14} ${a} ${b}" stroke="#4e8f3a" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}`);
+
+// quarto de casa
+A.room = (win = 'rain') => {
+  const inside = {
+    rain: `<rect width="110" height="90" fill="#8ea6c0"/><circle cx="20" cy="22" r="14" fill="#c9d6e4"/><circle cx="42" cy="16" r="16" fill="#c9d6e4"/><path d="M10 40 l-4 10 M30 55 l-4 10 M52 38 l-4 10 M74 60 l-4 10 M90 34 l-4 10 M66 20 l-4 10 M18 70 l-4 10" stroke="#e6eef7" stroke-width="2"/>`,
+    rainbow: `<rect width="110" height="90" fill="#8fd0f5"/>${A.rainbow(55, 100, 70, 6)}<circle cx="18" cy="70" r="14" fill="#fff"/><circle cx="96" cy="74" r="12" fill="#fff"/>`,
+    night: `<rect width="110" height="90" fill="#1c2b5e"/><circle cx="80" cy="24" r="11" fill="#fff6c8"/><circle cx="20" cy="18" r="1.6" fill="#fff"/><circle cx="44" cy="40" r="1.4" fill="#fff"/><circle cx="30" cy="62" r="1.6" fill="#fff"/>`
+  }[win];
+  return `<rect width="400" height="205" fill="url(#gWall)"/>
+  <rect x="248" y="34" width="116" height="96" fill="#8a5a32" rx="3"/><svg x="251" y="37" width="110" height="90" viewBox="0 0 110 90">${inside}</svg>
+  <path d="M306 37 V127 M251 82 H361" stroke="#8a5a32" stroke-width="4"/>
+  <rect x="18" y="48" width="78" height="118" fill="#8a5a32" rx="3"/><rect x="24" y="54" width="66" height="106" fill="#5c3a20"/>
+  ${[[28, 58, '#d1495b'], [40, 62, '#3a8ee0'], [52, 58, '#f2b630'], [64, 60, '#58b34a'], [76, 64, '#8a4fc1'], [30, 112, '#3a8ee0'], [42, 108, '#f39a2e'], [54, 112, '#d1495b'], [68, 110, '#f2b630']].map(([x, y, c]) => `<rect x="${x}" y="${y}" width="10" height="${y < 100 ? 40 - (y - 58) : 44 - (y - 108)}" fill="${c}"/>`).join('')}
+  <rect x="24" y="102" width="66" height="5" fill="#8a5a32"/>
+  <rect y="200" width="400" height="60" fill="#c98f5a"/><rect y="198" width="400" height="6" fill="#a8743f"/>
+  <ellipse cx="190" cy="232" rx="140" ry="24" fill="#2e5fb3"/><ellipse cx="190" cy="232" rx="118" ry="17" fill="none" stroke="#f2b630" stroke-width="3"/>`;
+};
+
+// ---------- personagens ----------
+// Chaim: 8 anos, cabelo cacheado, kipá azul, camisa listrada, tsitsit
+A.haim = (x, y, s = 1, o = {}) => {
+  const sk = '#f3c9a2', sl = '#3d7fd9';
+  let L = [-27, -44], R = [27, -44];
+  if (o.wave) R = [34, -104];
+  if (o.book || o.hay) { L = [-15, -58]; R = [15, -58]; }
+  if (o.leaf) R = [30, -82];
+  if (o.cheer) { L = [-34, -104]; R = [34, -104]; }
+  const arm = (sx, [hx, hy]) => `<path d="M${sx} -68 L${hx} ${hy}" stroke="${sl}" stroke-width="9" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5.5" fill="${sk}"/>`;
+  const hair = [[-17, -101, 8], [-11, -110, 8], [-2, -114, 8], [8, -112, 8], [16, -105, 8], [19, -97, 6], [-20, -94, 5]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#4a2c1a"/>`).join('');
+  const mouth = o.grumpy ? `<path d="M-6 -79 Q0 -84 6 -79" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+    : o.wow ? `<ellipse cy="-81" rx="4" ry="5" fill="#7a3b2a"/>`
+      : `<path d="M-7 -84 Q0 -76 7 -84" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return G(T(x, y, s, o.flip), `${shadow(24)}
+  <rect x="-12" y="-42" width="10" height="38" rx="4" fill="#2d3a5a"/><rect x="2" y="-42" width="10" height="38" rx="4" fill="#2d3a5a"/>
+  <ellipse cx="-9" cy="-4" rx="9" ry="5" fill="#3b2a20"/><ellipse cx="9" cy="-4" rx="9" ry="5" fill="#3b2a20"/>
+  <path d="M-17 -44 L-18 -24 M-14 -44 L-14 -22 M17 -44 L18 -24 M14 -44 L14 -22" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M-20 -42 Q-22 -72 0 -74 Q22 -72 20 -42 Z" fill="url(#pStripe)"/>
+  <path d="M8 -73 Q22 -70 20 -42 L10 -42Z" fill="#000" opacity=".1"/>
+  ${o.grumpy ? `<rect x="-22" y="-64" width="44" height="12" rx="6" fill="${sl}"/><circle cx="-18" cy="-58" r="5" fill="${sk}"/><circle cx="18" cy="-58" r="5" fill="${sk}"/>` : arm(-17, L) + arm(17, R)}
+  <rect x="-5" y="-80" width="10" height="8" fill="${sk}"/>
+  <circle cx="-20" cy="-92" r="4.5" fill="${sk}"/><circle cx="20" cy="-92" r="4.5" fill="${sk}"/>
+  <circle cy="-94" r="20" fill="${sk}"/>${hair}
+  <path d="M-12 -112 Q0 -125 12 -112 Q0 -115 -12 -112Z" fill="#1f5fbf"/><path d="M-11 -113 Q0 -116 11 -113" stroke="#fff" stroke-width="1.5" fill="none"/>
+  <circle cx="-7" cy="-93" r="2.6" fill="#2a1a10"/><circle cx="7" cy="-93" r="2.6" fill="#2a1a10"/>
+  <circle cx="-12" cy="-85" r="4" fill="#f08a7a" opacity=".45"/><circle cx="12" cy="-85" r="4" fill="#f08a7a" opacity=".45"/>${mouth}
+  ${o.book ? `${A.glow(0, -66, 46)}<path d="M0 -58 L-24 -63 L-24 -80 L0 -75Z" fill="#fffdf4" stroke="#b08a50"/><path d="M0 -58 L24 -63 L24 -80 L0 -75Z" fill="#fffdf4" stroke="#b08a50"/><path d="M-20 -68 L-5 -65 M-20 -73 L-5 -70 M5 -65 L20 -68 M5 -70 L20 -73" stroke="#6b5a3a" stroke-width="1"/>` : ''}
+  ${o.leaf ? `<g transform="translate(34 -88) rotate(-35)"><ellipse rx="5" ry="12" fill="#5a9a3c"/><path d="M0 -11 V11" stroke="#3d7028" stroke-width="1.2"/></g>` : ''}
+  ${o.hay ? `<ellipse cx="0" cy="-60" rx="20" ry="9" fill="#e8c35a"/><path d="M-16 -62 L16 -58 M-14 -57 L14 -63 M-18 -60 L18 -60" stroke="#c99b2e" stroke-width="1.5"/>` : ''}
+  ${o.flour ? `<circle cx="-10" cy="-86" r="2" fill="#fff"/><circle cx="9" cy="-101" r="2.4" fill="#fff"/><circle cx="-14" cy="-62" r="3" fill="#fff"/><circle cx="12" cy="-52" r="3" fill="#fff"/>` : ''}`);
+};
+
+// homem idoso de túnica (Noé, Abraão, visitantes)
+A.elder = (x, y, s = 1, o = {}) => {
+  const robe = o.robe || '#7b4a2a', cloth = o.cloth || '#efe6d2', sk = o.skin || '#e9b892', beard = o.beard === undefined ? '#f4f1ea' : o.beard;
+  let L = [-30, -50], R = [30, -50];
+  if (o.out) { L = [-46, -106]; R = [46, -106]; }
+  if (o.staff) R = [34, -74];
+  if (o.hammer) R = [40, -100];
+  if (o.point) R = [36, -126];
+  if (o.give) { L = [-8, -64]; R = [40, -72]; }
+  const arm = (sx, [hx, hy]) => `<path d="M${sx} -90 L${hx} ${hy}" stroke="${robe}" stroke-width="13" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="6.5" fill="${sk}"/>`;
+  return G(T(x, y, s, o.flip), `${o.halo ? A.glow(0, -80, 90) : ''}${shadow(34)}
+  ${o.staff ? `<path d="M36 -156 Q39 -80 38 2" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/>` : ''}
+  <path d="M-24 -96 Q-30 -48 -34 0 L34 0 Q30 -48 24 -96 Q0 -104 -24 -96Z" fill="${robe}"/>
+  <path d="M8 -99 Q18 -50 14 0 L34 0 Q30 -48 24 -96Z" fill="#000" opacity=".13"/>
+  <path d="M-28 -52 Q0 -45 28 -52" stroke="${o.belt || '#d9a441'}" stroke-width="6" fill="none"/>
+  ${arm(-20, L)}${arm(20, R)}
+  ${o.hammer ? `<path d="M40 -100 L52 -122" stroke="#6b4423" stroke-width="4"/><rect x="44" y="-132" width="20" height="10" rx="2" fill="#7d8694" transform="rotate(-30 54 -127)"/>` : ''}
+  ${o.kippah || o.short ? '' : `<path d="M-21 -116 Q-22 -144 0 -145 Q22 -144 21 -116 L26 -92 L-26 -92Z" fill="${cloth}"/>`}
+  <circle cy="-118" r="16" fill="${sk}"/>
+  ${o.kippah || o.short ? `<path d="M-17 -118 Q-18 -140 0 -140 Q18 -140 17 -118 Q14 -128 4 -129 Q-6 -126 -14 -128 Q-16 -124 -17 -118Z" fill="${o.hair || '#3a2618'}"/>${o.kippah ? `<path d="M-9 -134 Q0 -142 9 -134Z" fill="#222"/>` : ''}` : `<path d="M-18 -122 Q-16 -142 0 -142 Q16 -142 18 -122 Q0 -131 -18 -122Z" fill="${cloth}"/><path d="M-18 -124 Q0 -132 18 -124" stroke="${o.band || '#6b4423'}" stroke-width="3" fill="none"/>`}
+  ${beard ? `<path d="M-15 -118 Q-17 -95 0 -84 Q17 -95 15 -118 Q8 -107 0 -109 Q-8 -107 -15 -118Z" fill="${beard}"/><path d="M-5 -108 Q0 -105 5 -108" stroke="#8a6a5a" stroke-width="1.6" fill="none"/>` : `<path d="M-6 -110 Q0 -104 6 -110" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/>`}
+  <circle cx="-6" cy="-122" r="2.3" fill="#2a1a10"/><circle cx="6" cy="-122" r="2.3" fill="#2a1a10"/>`);
+};
+
+// mulher com lenço (Sara, a mãe de Chaim)
+A.woman = (x, y, s = 1, o = {}) => {
+  const dress = o.dress || '#b04a6a', scarf = o.scarf || '#2f5fa8', sk = o.skin || '#efc19c';
+  let L = [-28, -50], R = [28, -50];
+  if (o.knead) { L = [-14, -60]; R = [14, -60]; }
+  if (o.wave) R = [40, -110];
+  const arm = (sx, [hx, hy]) => `<path d="M${sx} -88 L${hx} ${hy}" stroke="${dress}" stroke-width="12" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="6" fill="${sk}"/>`;
+  return G(T(x, y, s, o.flip), `${shadow(32)}
+  <path d="M-20 -94 Q-28 -46 -34 0 L34 0 Q28 -46 20 -94 Q0 -100 -20 -94Z" fill="${dress}"/>
+  <path d="M6 -97 Q16 -50 14 0 L34 0 Q28 -46 20 -94Z" fill="#000" opacity=".12"/>
+  ${o.apron ? `<path d="M-16 -70 L16 -70 L20 -10 L-20 -10Z" fill="#fff" opacity=".9"/>` : ''}
+  ${arm(-17, L)}${arm(17, R)}
+  <circle cy="-114" r="16" fill="${sk}"/>
+  <path d="M-19 -114 Q-20 -138 0 -139 Q20 -138 19 -114 Q16 -126 0 -127 Q-16 -126 -19 -114Z" fill="${scarf}"/>
+  <path d="M15 -118 Q26 -112 22 -96 L16 -100Z" fill="${scarf}"/>
+  <circle cx="-6" cy="-116" r="2.3" fill="#2a1a10"/><circle cx="6" cy="-116" r="2.3" fill="#2a1a10"/>
+  <circle cx="-10" cy="-108" r="3.5" fill="#f08a7a" opacity=".45"/><circle cx="10" cy="-108" r="3.5" fill="#f08a7a" opacity=".45"/>
+  ${o.laugh ? `<path d="M-6 -106 Q0 -99 6 -106Z" fill="#7a3b2a"/>` : `<path d="M-6 -106 Q0 -100 6 -106" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/>`}`);
+};
+
+// ---------- animais ----------
+A.elephant = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(50)}
+  ${[-32, -12, 12, 30].map(lx => `<rect x="${lx - 7}" y="-36" width="15" height="36" rx="5" fill="#7d8694"/>`).join('')}
+  <path d="M-48 -44 Q-62 -40 -58 -24" stroke="#7d8694" stroke-width="4" fill="none"/>
+  <ellipse cy="-48" rx="48" ry="32" fill="#949dab"/><path d="M-36 -66 Q0 -86 36 -66 Q0 -76 -36 -66Z" fill="#fff" opacity=".2"/>
+  <circle cx="44" cy="-62" r="24" fill="#949dab"/>
+  <path d="M60 -56 ${o.up ? 'Q88 -70 80 -106' : 'Q74 -30 70 -6'}" stroke="#949dab" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <ellipse cx="32" cy="-60" rx="15" ry="21" fill="#7d8694"/>
+  <circle cx="52" cy="-69" r="3.2" fill="#222"/><path d="M57 -48 Q64 -42 70 -48" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+
+A.giraffe = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(30)}
+  ${[-22, -10, 10, 22].map(lx => `<rect x="${lx - 3}" y="-64" width="6" height="64" rx="3" fill="#d99b30"/>`).join('')}
+  <path d="M-30 -70 Q-40 -62 -38 -48" stroke="#d99b30" stroke-width="3" fill="none"/>
+  <ellipse cy="-68" rx="31" ry="16" fill="#f2b84b"/>
+  <path d="M14 -76 L30 -152 L44 -148 L30 -70Z" fill="#f2b84b"/>
+  <path d="M33 -160 L31 -172 M41 -160 L42 -172" stroke="#b8742a" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="-173" r="3" fill="#8a5a1f"/><circle cx="42" cy="-173" r="3" fill="#8a5a1f"/>
+  <ellipse cx="42" cy="-154" rx="14" ry="9" fill="#f2b84b"/><ellipse cx="54" cy="-151" rx="7" ry="5.5" fill="#e6a63d"/>
+  <circle cx="44" cy="-157" r="2.2" fill="#222"/>
+  ${[[-14, -72, 6], [2, -62, 5], [14, -74, 4], [-24, -62, 4], [24, -100, 4], [30, -126, 3.5], [21, -84, 3.5], [36, -110, 3]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#b8742a"/>`).join('')}`);
+
+A.lion = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(34)}
+  ${[-24, -12, 14, 26].map(lx => `<rect x="${lx - 4}" y="-30" width="9" height="30" rx="4" fill="#d99a3c"/>`).join('')}
+  <path d="M-32 -40 Q-50 -52 -46 -66" stroke="#d99a3c" stroke-width="4" fill="none"/><circle cx="-46" cy="-67" r="5" fill="#b8641f"/>
+  <ellipse cy="-40" rx="34" ry="18" fill="#e8ad4f"/>
+  ${o.f ? '' : `<circle cx="34" cy="-56" r="23" fill="#b8641f"/>`}
+  <circle cx="37" cy="-55" r="14" fill="#f0c063"/><circle cx="${o.f ? 27 : 26}" cy="-66" r="4" fill="#e8ad4f"/>
+  <circle cx="33" cy="-58" r="2" fill="#222"/><circle cx="42" cy="-58" r="2" fill="#222"/><path d="M36 -51 L40 -51 L38 -48Z" fill="#6b3a1a"/>`);
+
+A.turtle = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(30)}
+  <ellipse cx="-20" cy="-2" rx="8" ry="5" fill="#8cbf6a"/><ellipse cx="18" cy="-2" rx="8" ry="5" fill="#8cbf6a"/>
+  <circle cx="35" cy="-11" r="9" fill="#8cbf6a"/><circle cx="38" cy="-13" r="1.8" fill="#222"/><path d="M36 -7 Q40 -5 43 -8" stroke="#3d7028" stroke-width="1.4" fill="none"/>
+  <path d="M-30 -4 Q-30 -38 0 -38 Q30 -38 30 -4Z" fill="#4f9a52"/>
+  <path d="M-12 -4 L-8 -22 L8 -22 L12 -4 M-8 -22 L0 -36 L8 -22 M-22 -14 L-8 -22 M22 -14 L8 -22" stroke="#357a3a" stroke-width="2.4" fill="none"/>
+  <path d="M-18 -30 Q0 -40 18 -30" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>
+  <rect x="-33" y="-7" width="66" height="7" rx="3.5" fill="#357a3a"/>`);
+
+A.rabbit = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(16)}
+  <circle cx="-14" cy="-14" r="5" fill="#fff"/><ellipse cy="-14" rx="15" ry="12" fill="#e6ded4"/>
+  <ellipse cx="9" cy="-48" rx="4" ry="13" fill="#e6ded4"/><ellipse cx="18" cy="-46" rx="4" ry="13" fill="#e6ded4" transform="rotate(14 18 -46)"/>
+  <circle cx="14" cy="-28" r="10" fill="#e6ded4"/><circle cx="17" cy="-30" r="1.8" fill="#222"/><circle cx="23" cy="-26" r="2" fill="#e88a9a"/>`);
+
+A.bird = (x, y, s = 1, o = {}) => {
+  const b = o.color || '#f8f8f6', w = o.wing || '#d8dde3';
+  return G(T(x, y, s, o.flip), `<path d="M-14 0 L-28 -6 L-26 6Z" fill="${w}"/><ellipse rx="15" ry="9" fill="${b}"/>
+  <path d="M-6 -2 Q-2 -30 14 -34 Q8 -12 6 0Z" fill="${w}"/>
+  <circle cx="13" cy="-6" r="7" fill="${b}"/><circle cx="15" cy="-8" r="1.6" fill="#222"/><path d="M19 -7 L27 -5 L19 -3Z" fill="#f39a2e"/>
+  ${o.leaf ? `<g transform="translate(30 -4) rotate(20)"><ellipse rx="8" ry="3.5" fill="#5a9a3c"/><path d="M-8 0 H8" stroke="#3d7028" stroke-width="1"/></g>` : ''}`);
+};
+
+A.calf = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(28)}
+  ${[-18, -8, 10, 20].map(lx => `<rect x="${lx - 3}" y="-24" width="7" height="24" rx="3" fill="#a8693c"/>`).join('')}
+  <path d="M-26 -30 Q-36 -26 -34 -14" stroke="#a8693c" stroke-width="3" fill="none"/>
+  <ellipse cy="-30" rx="27" ry="14" fill="#c98b5a"/><ellipse cx="-8" cy="-32" rx="8" ry="6" fill="#fff" opacity=".85"/>
+  <circle cx="28" cy="-38" r="11" fill="#c98b5a"/><ellipse cx="34" cy="-33" rx="7" ry="5" fill="#f0c3a6"/>
+  <ellipse cx="20" cy="-46" rx="6" ry="3" fill="#a8693c" transform="rotate(-25 20 -46)"/><circle cx="29" cy="-41" r="1.8" fill="#222"/>`);
+
+// ---------- objetos ----------
+A.ark = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${o.ramp ? `<path d="M64 -40 L176 28 L190 28 L80 -40Z" fill="#a8743f"/>` : ''}
+  <path d="M-150 -40 L150 -40 Q140 12 96 22 L-96 22 Q-140 12 -150 -40Z" fill="#8a5a32"/>
+  <path d="M-146 -26 L146 -26 M-138 -10 L138 -10 M-122 6 L122 6" stroke="#6e4426" stroke-width="2.4"/>
+  <path d="M40 -40 L150 -40 Q140 12 96 22 L60 22Z" fill="#000" opacity=".12"/>
+  <path d="M-150 -40 L150 -40" stroke="#c08a52" stroke-width="5"/>
+  <rect x="-95" y="-100" width="190" height="60" fill="#a8743f"/>
+  <path d="M-62 -100 V-40 M-30 -100 V-40 M2 -100 V-40 M34 -100 V-40 M66 -100 V-40" stroke="#8a5a32" stroke-width="2"/>
+  <rect x="30" y="-100" width="65" height="60" fill="#000" opacity=".1"/>
+  <path d="M-110 -98 L0 -134 L110 -98Z" fill="#6e4426"/><path d="M0 -134 L110 -98 L40 -98Z" fill="#000" opacity=".15"/>
+  <rect x="-16" y="-124" width="32" height="13" rx="2" fill="#3b2410"/>
+  <rect x="40" y="-86" width="30" height="46" rx="3" fill="${o.closed ? '#6e4426' : '#3b2410'}"/>${o.closed ? `<path d="M40 -86 h30 v46 h-30Z" fill="none" stroke="#4a2c14" stroke-width="2"/>` : ''}`);
+
+A.tent = (x, y, s = 1) => G(T(x, y, s), `<ellipse cy="4" rx="150" ry="14" fill="#000" opacity=".14"/>
+  <rect x="-118" y="-72" width="236" height="72" fill="#5c3a20" opacity=".25"/>
+  <ellipse cy="-4" rx="80" ry="10" fill="#c0533a" opacity=".7"/>
+  ${[-112, -40, 40, 112].map(px => `<rect x="${px - 3}" y="-76" width="6" height="76" fill="#6b4423"/>`).join('')}
+  <path d="M-128 -100 L128 -100 L146 -72 L-146 -72Z" fill="url(#pTent)"/>
+  <path d="M-146 -72 L146 -72" stroke="#7a2e1c" stroke-width="4"/>
+  ${Array.from({ length: 15 }, (_, i) => `<circle cx="${-140 + i * 20}" cy="-70" r="5" fill="#e3a043"/>`).join('')}
+  <path d="M-128 -100 L128 -100" stroke="#fff" stroke-width="3" opacity=".3"/>`);
+
+A.dunes = (y = 190) => `<path d="M-10 ${y} Q80 ${y - 30} 180 ${y - 4} T420 ${y - 10} V270 H-10Z" fill="#f3c97f"/><path d="M-10 ${y + 26} Q120 ${y + 2} 240 ${y + 22} T420 ${y + 16} V270 H-10Z" fill="#e8b264"/>`;
+A.bowl = (x, y, s = 1) => G(T(x, y, s), `<rect x="-40" y="-36" width="80" height="36" fill="#8a5a32"/><rect x="-44" y="-40" width="88" height="6" rx="3" fill="#a8743f"/><path d="M-30 -40 Q-30 -62 0 -62 Q30 -62 30 -40Z" fill="#c98f5a"/><ellipse cx="0" cy="-58" rx="22" ry="9" fill="#f6e7c8"/><circle cx="-34" cy="-46" r="6" fill="#fff"/><circle cx="34" cy="-47" r="5" fill="#fff"/>`);
+A.feast = (x, y, w) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${260 - y}" fill="#f6efe0"/><path d="M${x - w / 2} ${y} H${x + w / 2}" stroke="#c0533a" stroke-width="6"/>
+  ${[-0.36, -0.12, 0.12, 0.36].map((k, i) => `<ellipse cx="${x + k * w}" cy="${y + 18}" rx="15" ry="7" fill="${i % 2 ? '#d99b5a' : '#c98f5a'}"/><path d="M${x + k * w - 8} ${y + 16} q8 -6 16 0" stroke="#a8693c" stroke-width="2" fill="none"/>`).join('')}
+  ${[-0.24, 0.24].map(k => `<path d="M${x + k * w - 7} ${y + 4} h14 l-2 18 h-10Z" fill="#7d8694"/>`).join('')}`;
+A.shabbat = (x, y) => `<rect x="${x - 90}" y="${y}" width="180" height="12" fill="#fff"/><path d="M${x - 90} ${y + 12} h180 l-6 40 h-168Z" fill="#f4f1ea"/>
+  ${[-60, -36].map(k => `<rect x="${x + k - 4}" y="${y - 34}" width="8" height="34" fill="#d9a441"/><rect x="${x + k - 3}" y="${y - 52}" width="6" height="18" fill="#fffdf4"/><path d="M${x + k} ${y - 66} q6 8 0 14 q-6 -6 0 -14Z" fill="#ffb020"/>${A.glow(x + k, y - 58, 16)}`).join('')}
+  <path d="M${x + 10} ${y} q30 -34 60 0Z" fill="#2f5fa8"/><path d="M${x + 18} ${y - 8} h44" stroke="#f2b630" stroke-width="3"/>`;
+A.door = (x, y, open) => `<rect x="${x - 4}" y="${y - 4}" width="98" height="184" fill="#6e4426"/><rect x="${x}" y="${y}" width="90" height="176" fill="${open ? 'url(#gNight)' : '#a8743f'}"/>
+  ${open ? `<g opacity=".9">${[[x + 16, y + 20], [x + 60, y + 36], [x + 34, y + 54], [x + 74, y + 14]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.8" fill="#fff"/>`).join('')}</g><path d="M${x} ${y} L${x - 30} ${y + 12} L${x - 30} ${y + 188} L${x} ${y + 176}Z" fill="#a8743f"/>` : ''}`;
+// Desenhos extras para os livros da Michal (3 anos).
+// Michal: menina pequena, cabeça grande, marias-chiquinhas castanhas com laços amarelos, vestido rosa.
+A.girl = (x, y, s = 1, o = {}) => {
+  const sk = '#f6cfae', dr = o.dress || '#ff5d8f';
+  let L = [-24, -36], R = [24, -36];
+  if (o.wave) R = [30, -82];
+  if (o.cheer) { L = [-30, -84]; R = [30, -84]; }
+  if (o.point) R = [34, -70];
+  const arm = (sx, [hx, hy]) => `<path d="M${sx} -52 L${hx} ${hy}" stroke="${dr}" stroke-width="8" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5" fill="${sk}"/>`;
+  return G(T(x, y, s, o.flip), `${shadow(20)}
+  <rect x="-9" y="-26" width="7" height="24" rx="3" fill="${sk}"/><rect x="2" y="-26" width="7" height="24" rx="3" fill="${sk}"/>
+  <ellipse cx="-6" cy="-3" rx="7" ry="4.5" fill="#e23b4e"/><ellipse cx="6" cy="-3" rx="7" ry="4.5" fill="#e23b4e"/>
+  <path d="M-12 -58 Q0 -62 12 -58 L24 -22 Q0 -16 -24 -22Z" fill="${dr}"/>
+  <path d="M4 -61 Q12 -60 12 -58 L24 -22 Q16 -19 10 -19Z" fill="#000" opacity=".1"/>
+  ${[[-10, -40], [6, -34], [-2, -50], [14, -44], [-14, -28], [2, -26]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2" fill="#fff" opacity=".8"/>`).join('')}
+  ${arm(-11, L)}${arm(11, R)}
+  <circle cx="-25" cy="-82" r="9" fill="#5a3420"/><circle cx="25" cy="-82" r="9" fill="#5a3420"/>
+  <path d="M-30 -94 l-8 -5 v10Z M-30 -94 l8 -5 v10Z" fill="#ffd23f" transform="translate(4 0)"/><path d="M30 -94 l-8 -5 v10Z M30 -94 l8 -5 v10Z" fill="#ffd23f" transform="translate(-4 0)"/>
+  <circle cy="-78" r="21" fill="${sk}"/>
+  <path d="M-21 -80 Q-22 -102 0 -102 Q22 -102 21 -80 Q16 -92 6 -92 Q-2 -86 -12 -90 Q-18 -88 -21 -80Z" fill="#5a3420"/>
+  <circle cx="-7" cy="-77" r="3" fill="#2a1a10"/><circle cx="7" cy="-77" r="3" fill="#2a1a10"/><circle cx="-6" cy="-78" r="1" fill="#fff"/><circle cx="8" cy="-78" r="1" fill="#fff"/>
+  <circle cx="-13" cy="-69" r="4.5" fill="#ff8a9a" opacity=".5"/><circle cx="13" cy="-69" r="4.5" fill="#ff8a9a" opacity=".5"/>
+  ${o.wow ? `<ellipse cy="-66" rx="3.5" ry="4.5" fill="#8a3b2a"/>` : `<path d="M-6 -68 Q0 -61 6 -68" stroke="#8a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`}`);
+};
+
+A.flower = (x, y, s = 1, c = '#ff5d8f') => G(T(x, y, s), `<path d="M0 0 Q-2 -18 0 -34" stroke="#3d8a3a" stroke-width="4" fill="none"/><ellipse cx="-8" cy="-14" rx="7" ry="3.5" fill="#4e9a45" transform="rotate(-30 -8 -14)"/>
+  ${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-45" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -36)"/>`).join('')}<circle cy="-36" r="6" fill="#ffd23f"/>`);
+A.fish = (x, y, s = 1, c = '#ff9f1c', flip) => G(T(x, y, s, flip), `<path d="M-18 0 L-32 -12 L-32 12Z" fill="${c}"/><ellipse rx="22" ry="13" fill="${c}"/><path d="M-4 -12 Q4 -22 10 -12" fill="${c}"/>
+  <path d="M-6 -10 Q0 0 -6 10" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><circle cx="11" cy="-3" r="3.5" fill="#fff"/><circle cx="12" cy="-3" r="2" fill="#222"/>`);
+A.moon = (x, y, r = 22) => `<circle cx="${x}" cy="${y}" r="${r * 1.8}" fill="url(#gGlow)" opacity=".6"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff6c8"/><circle cx="${x + r * .45}" cy="${y - r * .3}" r="${r * .85}" fill="#1c2b5e"/>`;
+A.star = (x, y, r = 10) => `<path d="M${x} ${y - r} L${x + r * .3} ${y - r * .3} L${x + r} ${y - r * .2} L${x + r * .45} ${y + r * .25} L${x + r * .6} ${y + r} L${x} ${y + r * .55} L${x - r * .6} ${y + r} L${x - r * .45} ${y + r * .25} L${x - r} ${y - r * .2} L${x - r * .3} ${y - r * .3}Z" fill="#ffd23f"/>`;
+A.orb = (x, y, r = 30) => `<circle cx="${x}" cy="${y}" r="${r * 2.6}" fill="url(#gGlow)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff4b0"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .45}" fill="#fff"/>`;
+A.candles = (x, y, s = 1) => G(T(x, y, s), `${[-16, 16].map(k => `<rect x="${k - 5}" y="-46" width="10" height="46" fill="#d9a441"/><rect x="${k - 9}" y="-6" width="18" height="6" rx="2" fill="#b8862e"/><rect x="${k - 4}" y="-70" width="8" height="24" fill="#fffdf4"/><circle cx="${k}" cy="-82" r="16" fill="url(#gGlow)"/><path d="M${k} -90 q7 9 0 16 q-7 -7 0 -16Z" fill="#ffb020"/>`).join('')}`);
+A.challah = (x, y, s = 1) => G(T(x, y, s), `<ellipse cy="0" rx="52" ry="8" fill="#000" opacity=".1"/><path d="M-46 -4 Q-50 -30 -26 -30 Q-14 -40 0 -32 Q14 -40 26 -30 Q50 -30 46 -4Z" fill="#d9903e"/>
+  <path d="M-30 -10 Q-22 -26 -12 -12 M-8 -12 Q0 -28 8 -12 M12 -12 Q22 -26 30 -10" stroke="#b86f26" stroke-width="3" fill="none"/><path d="M-36 -24 Q0 -36 36 -24" stroke="#f2c07a" stroke-width="3" fill="none" opacity=".7"/>`);
+// Desenhos para as histórias de Bereshit (usados pelos três filhos).
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5acd"/><stop offset="1" stop-color="#ffb07a"/></linearGradient>
+<pattern id="pCoat" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#e84a3c"/><rect y="7" width="40" height="7" fill="#f7d23c"/><rect y="14" width="40" height="6" fill="#3a8ee0"/><rect y="20" width="40" height="7" fill="#58b34a"/><rect y="27" width="40" height="6" fill="#8a4fc1"/><rect y="33" width="40" height="7" fill="#f39a2e"/></pattern>
+<pattern id="pNemes" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f2c94c"/><rect width="8" height="4" fill="#2f5fa8"/></pattern>
+<pattern id="pStone" width="30" height="20" patternUnits="userSpaceOnUse"><rect width="30" height="20" fill="#a39686"/><path d="M0 10 H30 M15 0 V10 M5 10 V20 M25 10 V20" stroke="#7d7062" stroke-width="2"/></pattern>
+</defs></svg>`);
+
+// figura jovem (Yosef, Yaakov jovem, irmãos): sem barba, cabelo curto
+A.young = (x, y, s = 1, o = {}) => A.elder(x, y, s, Object.assign({ beard: false, short: true, hair: '#4a2c1a' }, o));
+// figura com cocar de faraó
+A.pharaoh = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), A.elder(0, 0, 1, { beard: false, robe: '#fff', belt: '#f2c94c', cloth: 'url(#pNemes)', band: '#f2c94c', skin: '#d9a47a', out: o.out, point: o.point }) + `<path d="M-14 -96 Q0 -88 14 -96 L12 -90 Q0 -82 -12 -90Z" fill="#f2c94c"/><circle cy="-146" r="4" fill="#e84a3c"/>`);
+A.angel = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${A.glow(0, -50, 46)}<ellipse cx="-18" cy="-52" rx="16" ry="24" fill="#fff" opacity=".9" transform="rotate(-25 -18 -52)"/><ellipse cx="18" cy="-52" rx="16" ry="24" fill="#fff" opacity=".9" transform="rotate(25 18 -52)"/>
+  <path d="M-12 -60 Q-16 -24 -18 0 L18 0 Q16 -24 12 -60 Q0 -64 -12 -60Z" fill="#f5f3ff"/><circle cy="-70" r="11" fill="#f6d9b8"/><ellipse cy="-86" rx="11" ry="3" fill="none" stroke="#ffd23f" stroke-width="2.5"/>
+  <circle cx="-4" cy="-71" r="1.6" fill="#2a1a10"/><circle cx="4" cy="-71" r="1.6" fill="#2a1a10"/><path d="M-4 -65 Q0 -62 4 -65" stroke="#8a3b2a" stroke-width="1.5" fill="none"/>`);
+A.baby = (x, y, s = 1) => G(T(x, y, s), `${shadow(22)}<path d="M-26 0 Q-30 -22 -10 -26 L26 -20 Q30 -4 20 0Z" fill="#8a5a32"/><ellipse cx="2" cy="-22" rx="22" ry="10" fill="#fdf0dc"/><circle cx="-14" cy="-26" r="10" fill="#f6cfae"/><path d="M-18 -26 q2 -2 4 0 M-12 -26 q2 -2 4 0" stroke="#2a1a10" stroke-width="1.4" fill="none"/><path d="M-16 -21 q2 2 4 0" stroke="#8a3b2a" stroke-width="1.4" fill="none"/>`);
+
+A.camel = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(40)}
+  ${[-24, -12, 14, 26].map(lx => `<rect x="${lx - 3}" y="-50" width="7" height="50" rx="3" fill="#c48a4c"/>`).join('')}
+  <ellipse cy="-62" rx="38" ry="18" fill="#d9a05b"/><path d="M-22 -72 Q-12 -104 4 -74Z" fill="#d9a05b"/><path d="M-6 -66 Q-2 -88 10 -70" fill="#c48a4c" opacity=".5"/>
+  <path d="M30 -66 Q44 -80 40 -104 L50 -106 Q56 -78 38 -58Z" fill="#d9a05b"/><ellipse cx="50" cy="-108" rx="13" ry="8" fill="#d9a05b"/><circle cx="52" cy="-111" r="2" fill="#222"/><ellipse cx="43" cy="-115" rx="3" ry="5" fill="#c48a4c"/>
+  ${o.bag ? `<rect x="-14" y="-68" width="28" height="22" rx="4" fill="#c0533a"/><path d="M-14 -58 H14" stroke="#f2b630" stroke-width="3"/>` : ''}
+  <path d="M-38 -62 Q-46 -50 -42 -40" stroke="#c48a4c" stroke-width="3" fill="none"/>`);
+A.sheep = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(24)}
+  ${[-14, -6, 8, 16].map(lx => `<rect x="${lx - 2.5}" y="-18" width="5" height="18" rx="2" fill="#4a4a52"/>`).join('')}
+  ${[[-14, -28, 12], [0, -32, 14], [14, -28, 12], [-6, -20, 11], [8, -20, 11]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="${o.color || '#fbfaf6'}"/>`).join('')}
+  <ellipse cx="26" cy="-30" rx="9" ry="11" fill="#4a4a52"/><ellipse cx="22" cy="-38" rx="6" ry="3" fill="#4a4a52" transform="rotate(-30 22 -38)"/><circle cx="29" cy="-32" r="1.8" fill="#fff"/>`);
+A.goat = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(22)}${[-14, -6, 8, 16].map(lx => `<rect x="${lx - 2.5}" y="-20" width="5" height="20" rx="2" fill="#6b4a32"/>`).join('')}
+  <ellipse cy="-28" rx="22" ry="12" fill="#8a6446"/><circle cx="24" cy="-38" r="9" fill="#8a6446"/><path d="M20 -46 Q16 -58 10 -56 M26 -46 Q26 -58 20 -58" stroke="#d9cbb0" stroke-width="3" fill="none"/><path d="M28 -30 L30 -22" stroke="#d9cbb0" stroke-width="3"/><circle cx="27" cy="-40" r="1.7" fill="#222"/>`);
+A.donkey = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(28)}${[-18, -8, 10, 20].map(lx => `<rect x="${lx - 3}" y="-28" width="6" height="28" rx="3" fill="#6f7480"/>`).join('')}
+  <ellipse cy="-36" rx="28" ry="15" fill="#8d929e"/><path d="M22 -40 L32 -62 L44 -58 L34 -36Z" fill="#8d929e"/><ellipse cx="42" cy="-62" rx="9" ry="7" fill="#8d929e"/><ellipse cx="34" cy="-78" rx="3.5" ry="11" fill="#8d929e"/><ellipse cx="40" cy="-78" rx="3.5" ry="11" fill="#8d929e"/><circle cx="43" cy="-64" r="1.8" fill="#222"/>`);
+A.cow = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(32)}${[-20, -10, 12, 22].map(lx => `<rect x="${lx - 3}" y="-30" width="7" height="30" rx="3" fill="${o.thin ? '#a88a6a' : '#6b4a32'}"/>`).join('')}
+  <ellipse cy="-40" rx="${o.thin ? 24 : 34}" ry="${o.thin ? 10 : 18}" fill="${o.thin ? '#c2a88a' : '#f4efe6'}"/>${o.thin ? `<path d="M-12 -44 V-36 M-4 -45 V-35 M4 -45 V-35 M12 -44 V-36" stroke="#8a6a4a" stroke-width="1.5"/>` : `<ellipse cx="-10" cy="-44" rx="9" ry="7" fill="#3a2a20"/><ellipse cx="14" cy="-36" rx="7" ry="5" fill="#3a2a20"/>`}
+  <circle cx="${o.thin ? 28 : 36}" cy="-48" r="11" fill="${o.thin ? '#c2a88a' : '#f4efe6'}"/><ellipse cx="${o.thin ? 33 : 41}" cy="-43" rx="7" ry="5" fill="#f0b8a6"/><path d="M${o.thin ? 22 : 30} -58 l-4 -6 M${o.thin ? 32 : 40} -58 l4 -6" stroke="#d9cbb0" stroke-width="3"/><circle cx="${o.thin ? 29 : 37}" cy="-51" r="1.8" fill="#222"/>`);
+
+A.well = (x, y, s = 1) => G(T(x, y, s), `${shadow(48)}<rect x="-42" y="-44" width="84" height="44" fill="url(#pStone)"/><ellipse cy="-44" rx="42" ry="10" fill="#7d7062"/><ellipse cy="-44" rx="34" ry="7" fill="#2a5f8f"/><rect x="-42" y="-44" width="20" height="44" fill="#000" opacity=".08"/>`);
+A.jug = (x, y, s = 1) => G(T(x, y, s), `<path d="M-10 0 Q-16 -14 -8 -24 L-6 -32 L6 -32 L8 -24 Q16 -14 10 0Z" fill="#c0533a"/><path d="M-6 -32 H6" stroke="#8a3b2a" stroke-width="3"/><path d="M8 -26 Q16 -22 10 -14" stroke="#c0533a" stroke-width="3" fill="none"/>`);
+A.ladder = (x1, y1, x2, y2, w = 50) => { let s = `<path d="M${x1 - w / 2} ${y1} L${x2 - w / 4} ${y2} M${x1 + w / 2} ${y1} L${x2 + w / 4} ${y2}" stroke="#e8c77a" stroke-width="6" stroke-linecap="round"/>`; for (let k = 1; k < 9; k++) { const t = k / 9, cx = x1 + (x2 - x1) * t, cy = y1 + (y2 - y1) * t, hw = (w / 2) * (1 - t / 2); s += `<path d="M${cx - hw} ${cy} H${cx + hw}" stroke="#e8c77a" stroke-width="4"/>`; } return `${A.glow(x2, y2, 80)}${s}`; };
+A.rocks = (x, y, s = 1) => G(T(x, y, s), `<ellipse cx="-24" cy="-8" rx="16" ry="10" fill="#8d8478"/><ellipse cx="0" cy="-10" rx="18" ry="12" fill="#a39686"/><ellipse cx="24" cy="-8" rx="14" ry="9" fill="#8d8478"/><ellipse cx="-4" cy="-16" rx="8" ry="3" fill="#fff" opacity=".2"/>`);
+A.bigstone = (x, y, s = 1) => G(T(x, y, s), `<ellipse cy="-14" rx="56" ry="20" fill="#8d8478"/><ellipse cx="-10" cy="-22" rx="30" ry="7" fill="#fff" opacity=".15"/>`);
+A.sheaf = (x, y, s = 1, o = {}) => G(`translate(${x} ${y}) rotate(${o.bow ? -28 : 0}) scale(${s})`, `${Array.from({ length: 9 }, (_, k) => `<path d="M${(k - 4) * 2} 0 L${(k - 4) * 5} -58" stroke="#d9a441" stroke-width="3"/><ellipse cx="${(k - 4) * 5}" cy="-62" rx="3" ry="8" fill="#e8c35a"/>`).join('')}<path d="M-9 -26 H9" stroke="#8a5a32" stroke-width="5"/>`);
+A.pot = (x, y, s = 1) => G(T(x, y, s), `<path d="M-30 -10 Q-24 -40 0 -46 Q-12 -60 0 -74 M14 -48 Q4 -62 16 -76" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><path d="M-34 -36 H34 L28 -4 Q0 6 -28 -4Z" fill="#5a5f6b"/><ellipse cy="-36" rx="34" ry="8" fill="#c0391b"/><ellipse cx="-8" cy="-37" rx="14" ry="3" fill="#e8553a"/><path d="M-34 -32 h-8 M34 -32 h8" stroke="#5a5f6b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-30 0 L30 0" stroke="#6b4423" stroke-width="5"/><path d="M-14 4 q4 -12 8 0 q4 -12 8 0 q4 -12 8 0" fill="#ff9f1c"/>`);
+A.wagon = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(50)}<rect x="-50" y="-44" width="100" height="26" rx="3" fill="#a8743f"/><path d="M-50 -36 H50 M-50 -28 H50" stroke="#8a5a32" stroke-width="2"/><path d="M50 -30 L80 -24" stroke="#6b4423" stroke-width="5"/>
+  ${o.load ? `<ellipse cx="-20" cy="-50" rx="18" ry="10" fill="#e8c35a"/><ellipse cx="14" cy="-52" rx="20" ry="11" fill="#c0533a"/>` : ''}${[-30, 30].map(wx => `<circle cx="${wx}" cy="-14" r="14" fill="#6b4423"/><circle cx="${wx}" cy="-14" r="9" fill="none" stroke="#a8743f" stroke-width="2"/><path d="M${wx - 9} -14 H${wx + 9} M${wx} -23 V-5" stroke="#a8743f" stroke-width="2"/>`).join('')}`);
+A.pyramid = (x, y, s = 1) => G(T(x, y, s), `<path d="M-80 0 L0 -110 L80 0Z" fill="#e8b264"/><path d="M0 -110 L80 0 L30 0Z" fill="#000" opacity=".13"/>`);
+A.palace = (x, y, s = 1) => G(T(x, y, s), `<rect x="-120" y="-130" width="240" height="130" fill="#f3d9a4"/><rect x="-130" y="-148" width="260" height="20" fill="#e8b264"/><path d="M-130 -140 H130" stroke="#2f5fa8" stroke-width="4"/>
+  ${[-90, -45, 0, 45, 90].map(cx => `<rect x="${cx - 9}" y="-128" width="18" height="128" fill="#fff7e3"/><path d="M${cx - 9} -120 H${cx + 9} M${cx - 9} -112 H${cx + 9}" stroke="#2f5fa8" stroke-width="3"/><rect x="${cx + 3}" y="-128" width="6" height="128" fill="#000" opacity=".07"/>`).join('')}`);
+A.granary = (x, y, s = 1) => G(T(x, y, s), `<path d="M-40 0 V-60 Q0 -100 40 -60 V0Z" fill="#d9b072"/><path d="M10 -84 Q36 -74 40 -60 V0 H14Z" fill="#000" opacity=".1"/><rect x="-12" y="-34" width="24" height="34" rx="3" fill="#8a5a32"/>`);
+A.bow = (x, y, s = 1) => G(T(x, y, s), `<path d="M0 -40 Q22 0 0 40" stroke="#8a5a32" stroke-width="4" fill="none"/><path d="M0 -40 V40" stroke="#ddd" stroke-width="1.5"/>`);
+A.scroll = (x, y, s = 1) => G(T(x, y, s), `<rect x="-20" y="-14" width="40" height="24" fill="#fffdf0"/><rect x="-26" y="-18" width="8" height="32" rx="4" fill="#8a5a32"/><rect x="18" y="-18" width="8" height="32" rx="4" fill="#8a5a32"/><path d="M-14 -6 H14 M-14 0 H14 M-14 6 H10" stroke="#888" stroke-width="1.5"/>`);
+A.blocks = (x, y, s = 1) => G(T(x, y, s), `<rect x="-60" y="-30" width="40" height="30" fill="#c98f5a"/><rect x="-18" y="-30" width="40" height="30" fill="#b07a48"/><rect x="24" y="-30" width="40" height="30" fill="#c98f5a"/><rect x="-40" y="-60" width="40" height="30" fill="#b07a48"/><rect x="2" y="-60" width="40" height="30" fill="#c98f5a"/><rect x="-18" y="-90" width="40" height="30" fill="#b07a48"/>`);
+// Ma'ayan: 10 anos, cabelo castanho comprido num rabo de cavalo, tiara, saia.
+A.mayan = (x, y, s = 1, o = {}) => {
+  const sk = '#f3c9a2', top = '#2fa39a', skirt = '#3b4a8a', hair = '#5a3420';
+  let L = [-26, -46], R = [26, -46];
+  if (o.wave) R = [34, -106];
+  if (o.book || o.hay) { L = [-15, -60]; R = [15, -60]; }
+  if (o.leaf) R = [30, -84];
+  if (o.cheer) { L = [-34, -106]; R = [34, -106]; }
+  const arm = (sx, [hx, hy]) => `<path d="M${sx} -70 L${hx} ${hy}" stroke="${top}" stroke-width="8" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5" fill="${sk}"/>`;
+  const mouth = o.grumpy ? `<path d="M-6 -82 Q0 -87 6 -82" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+    : o.wow ? `<ellipse cy="-83" rx="3.5" ry="4.5" fill="#7a3b2a"/>` : `<path d="M-7 -86 Q0 -78 7 -86" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return G(T(x, y, s, o.flip), `${shadow(22)}
+  <path d="M10 -112 Q34 -104 28 -66 Q24 -76 18 -80Z" fill="${hair}"/>
+  <rect x="-10" y="-36" width="8" height="32" rx="3" fill="#2d2a3a"/><rect x="2" y="-36" width="8" height="32" rx="3" fill="#2d2a3a"/>
+  <ellipse cx="-8" cy="-4" rx="8" ry="4.5" fill="#7a2a3a"/><ellipse cx="8" cy="-4" rx="8" ry="4.5" fill="#7a2a3a"/>
+  <path d="M-14 -52 L14 -52 L24 -22 Q0 -16 -24 -22Z" fill="${skirt}"/>
+  <path d="M-17 -50 Q-19 -74 0 -76 Q19 -74 17 -50Z" fill="${top}"/><path d="M6 -75 Q19 -72 17 -50 L8 -50Z" fill="#000" opacity=".1"/>
+  ${o.grumpy ? `<rect x="-20" y="-66" width="40" height="11" rx="5" fill="${top}"/><circle cx="-17" cy="-60" r="4.5" fill="${sk}"/><circle cx="17" cy="-60" r="4.5" fill="${sk}"/>` : arm(-14, L) + arm(14, R)}
+  <rect x="-4.5" y="-82" width="9" height="8" fill="${sk}"/>
+  <path d="M-20 -98 Q-24 -70 -16 -66 L-10 -80Z M20 -98 Q24 -70 16 -66 L10 -80Z" fill="${hair}"/>
+  <circle cy="-96" r="19" fill="${sk}"/>
+  <path d="M-20 -96 Q-22 -118 0 -118 Q22 -118 20 -96 Q14 -108 2 -108 Q-10 -104 -20 -96Z" fill="${hair}"/>
+  <path d="M-17 -106 Q0 -118 17 -106" stroke="#e84a6a" stroke-width="3.5" fill="none"/>
+  <circle cx="-7" cy="-95" r="2.5" fill="#2a1a10"/><circle cx="7" cy="-95" r="2.5" fill="#2a1a10"/>
+  <circle cx="-12" cy="-87" r="3.8" fill="#f08a7a" opacity=".45"/><circle cx="12" cy="-87" r="3.8" fill="#f08a7a" opacity=".45"/>${mouth}
+  ${o.book ? `${A.glow(0, -68, 46)}<path d="M0 -60 L-24 -65 L-24 -82 L0 -77Z" fill="#fffdf4" stroke="#b08a50"/><path d="M0 -60 L24 -65 L24 -82 L0 -77Z" fill="#fffdf4" stroke="#b08a50"/><path d="M-20 -70 L-5 -67 M-20 -75 L-5 -72 M5 -67 L20 -70 M5 -72 L20 -75" stroke="#6b5a3a" stroke-width="1"/>` : ''}
+  ${o.leaf ? `<g transform="translate(34 -90) rotate(-35)"><ellipse rx="5" ry="12" fill="#5a9a3c"/><path d="M0 -11 V11" stroke="#3d7028" stroke-width="1.2"/></g>` : ''}
+  ${o.hay ? `<ellipse cx="0" cy="-62" rx="20" ry="9" fill="#e8c35a"/>` : ''}`);
+};
+// O herói do livro: Haim ou Ma'ayan, conforme a página.
+A.hero = (x, y, s, o) => (HERO.g ? A.mayan : A.haim)(x, y, s, o);
+A.sib = (x, y, s, o) => (HERO.g ? A.haim : A.mayan)(x, y, s, o);
+// Palavras difíceis com nikud. A criança toca na palavra e vê esta forma.
+const NIK = {
+  'צהריים': 'צָהֳרַיִם', 'בחומש': 'בַּחֻמָּשׁ', 'לנצנץ': 'לְנַצְנֵץ',
+  'פקח': 'פָּקַח', 'גבעה': 'גִּבְעָה', 'ענקית': 'עֲנָקִית', 'בשקט': 'בְּשֶׁקֶט',
+  'צחקו': 'צָחֲקוּ', 'היבשה': 'הַיַּבָּשָׁה', 'נמאס': 'נִמְאַס', 'הכתף': 'הַכָּתֵף',
+  'וארנבים': 'וַאֲרָנָבִים', 'צבים': 'צַבִּים',
+  'רעדה': 'רָעֲדָה', 'רועד': 'רוֹעֵד', 'החדק': 'הַחֶדֶק', 'ליטף': 'לִיטֵּף', 'בנימוס': 'בְּנִימוּס',
+  'מיהר': 'מִיהֵר', 'ועודד': 'וְעוֹדֵד', 'סבלנות': 'סַבְלָנוּת', 'גבורה': 'גְּבוּרָה',
+  'שטף': 'שֶׁטֶף', 'לצוף': 'לָצוּף', 'סוער': 'סוֹעֵר', 'ובטוח': 'וּבָטוּחַ',
+  'עשב': 'עֵשֶׂב', 'וגרעינים': 'וְגַרְעִינִים', 'שמחזיק': 'שֶׁמַּחְזִיק',
+  'נעצר': 'נֶעֱצַר', 'היונה': 'הַיּוֹנָה', 'זית': 'זַיִת',
+  'המשפחה': 'הַמִּשְׁפָּחָה', 'סימן': 'סִימָן', 'מבול': 'מַבּוּל', 'שיחריב': 'שֶׁיַּחֲרִיב', 'ההבטחה': 'הַהַבְטָחָה',
+  'חלום': 'חֲלוֹם', 'בכיס': 'בַּכִּיס', 'וירוק': 'וְיָרוֹק',
+  'ערכה': 'עָרְכָה', 'לסעודת': 'לִסְעוּדַת', 'רטן': 'רָטַן', 'עטף': 'עָטַף',
+  'במדבר': 'בַּמִּדְבָּר', 'אוהל': 'אוֹהֶל', 'הצדדים': 'הַצְּדָדִים', 'וצמא': 'וְצָמֵא',
+  'הופיעו': 'הוֹפִיעוּ', 'וחלש': 'וְחַלָּשׁ', 'לקראתם': 'לִקְרָאתָם', 'הסתובב': 'הִסְתּוֹבֵב',
+  'ולשה': 'וְלָשָׁה', 'בצק': 'בָּצֵק', 'גלגל': 'גִּלְגֵּל', 'ושיטח': 'וְשִׁיטֵּחַ', 'מקמח': 'מִקֶּמַח',
+  'העדר': 'הָעֵדֶר', 'עגל': 'עֵגֶל', 'רך': 'רַךְ', 'התנשף': 'הִתְנַשֵּׁף',
+  'הוגשה': 'הוּגְּשָׁה', 'חמאה': 'חֶמְאָה', 'לחש': 'לָחַשׁ', 'יחסר': 'יֶחְסַר',
+  'בשנה': 'בַּשָּׁנָה', 'מלאכים': 'מַלְאָכִים',
+  'דפיקה': 'דְּפִיקָה', 'בהפתעה': 'בְּהַפְתָּעָה', 'פינה': 'פִּינָּה', 'לאורח': 'לָאוֹרֵחַ',
+  'שמות': 'שֵׁמוֹת', 'עץ הדעת': 'עֵץ הַדַּעַת', 'התפתל': 'הִתְפַּתֵּל', 'והתחבאו': 'וְהִתְחַבְּאוּ', 'איכה': 'אַיֶּכָּה', 'ויחזרו בתשובה': 'וְיַחְזְרוּ בִּתְשׁוּבָה', 'גשם': 'גֶּשֶׁם', 'למבול': 'לְמַבּוּל', 'נשך': 'נָשַׁךְ', 'זיקית': 'זִיקִית', 'רימון': 'רִימּוֹן', 'לך לך': 'לֶךְ לְךָ', 'אל נא תהי מריבה': 'אַל נָא תְהִי מְרִיבָה', 'השמאל': 'הַשְּׂמֹאל', 'הבט': 'הַבֶּט', 'הברית': 'הַבְּרִית', 'רץ': 'רָץ', 'אומרים': 'אוֹמְרִים', 'מערת המכפלה': 'מְעָרַת הַמַּכְפֵּלָה', 'לגמליך': 'לִגְמַלֶּיךָ', 'אשאב': 'אֶשְׁאָב', 'אלך': 'אֵלֵךְ', 'להתפלל': 'לְהִתְפַּלֵּל', 'הלעיטני': 'הַלְעִיטֵנִי', 'הבכורה': 'הַבְּכוֹרָה', 'מאה שערים': 'מֵאָה שְׁעָרִים', 'רחובות': 'רְחוֹבוֹת', 'סולם': 'סוּלָּם', 'ושמרתיך': 'וּשְׁמַרְתִּיךָ', 'אכן': 'אָכֵן', 'כימים אחדים': 'כְּיָמִים אֲחָדִים', 'באהבתו': 'בְּאַהֲבָתוֹ', 'רימה': 'רִימָּה', 'הפעם אודה': 'הַפַּעַם אוֹדֶה', 'נבהל': 'נִבְהַל', 'מנחה': 'מִנְחָה', 'פכים': 'פַּכִּים', 'ישראל': 'יִשְׂרָאֵל', 'חיבק': 'חִיבֵּק', 'כותונת פסים': 'כּוּתוֹנֶת פַּסִּים', 'משתחוות': 'מִשְׁתַּחֲווֹת', 'לבור': 'לַבּוֹר', 'ישמעאלים': 'יִשְׁמְעֵאלִים', 'בשמים': 'בְּשָׂמִים', 'העלילה': 'הֶעֱלִילָה', 'מדוע': 'מַדּוּעַ', 'הלוא': 'הֲלוֹא', 'בלעדי': 'בִּלְעָדַי', 'למשנה': 'לְמִשְׁנֶה', 'אסמים': 'אֲסָמִים', 'והשתחוו': 'וְהִשְׁתַּחֲווּ', 'גביע': 'גְּבִיעַ', 'ויגש': 'וַיִּגַּשׁ', 'ערב': 'עָרֵב', 'העוד': 'הַעוֹד', 'עגלות': 'עֲגָלוֹת', 'שמע': 'שְׁמַע', 'ישימך': '{יְשִׂימְךָ|יְשִׂימֵךְ}', 'שיכל': 'שִׂיכֵּל', 'ידעתי': 'יָדַעְתִּי', 'גור אריה': 'גּוּר אַרְיֵה', 'אילה': 'אַיָּלָה', 'חשבתם': 'חֲשַׁבְתֶּם', 'חזק': 'חֲזַק'
+};
+// Leitor do Haim e da Ma'ayan: história com escolhas, desafio de perguntas, diário e "você sabia?".
+// No texto: {H} = nome do herói, {S} = nome do irmão/irmã, {ele|ela} = forma conforme o herói,
+// <ele|ela> = forma conforme o irmão/irmã, [[palavra]] = palavra com ajuda de nikud.
+const tpl = (s) => s.replace(/\{H\}/g, HERO.name).replace(/\{S\}/g, HERO.sib)
+  .replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (m, a, b) => HERO.g ? b : a)
+  .replace(/<([^<>|]*)\|([^<>|]*)>/g, (m, a, b) => HERO.sg ? b : a);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nikud = (s) => s.replace(/\[\[(.+?)\]\]/g, (m, w) => NIK[w] ? `<button class="w" type="button" data-n="${tpl(NIK[w])}">${w}</button>` : w);
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+
+function Reader2(root, B, opt = {}) {
+  const P = Object.assign({}, B.pages, {
+    quiz: { art: B.quizArt || B.pages.cover.art, quiz: true, next: 'journal' },
+    journal: { art: B.pages.cover.art, journal: true, next: 'end' },
+    end: { art: B.pages.cover.art, end: true }
+  });
+  let id = opt.id && P[opt.id] ? opt.id : 'cover', hist = opt.hist || [];
+  root.innerHTML = `<div class="book">
+    <header><span class="ttl">${esc(tpl(B.title))}</span><span class="cnt"></span>${opt.onClose ? '<button class="ic cls" type="button">למדף</button>' : ''}</header>
+    <main class="stage"><div class="art"></div><div class="txt" aria-live="polite"></div></main>
+    <nav><button class="prev" type="button">הקודם</button><button class="next" type="button">הבא</button></nav></div>`;
+  const q = (s) => root.querySelector(s), art = q('.art'), txt = q('.txt'), cnt = q('.cnt'), prev = q('.prev'), next = q('.next');
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; root.appendChild(tip);
+  let tw = null;
+  const stop = () => { tip.hidden = true; if (tw) tw.classList.remove('on'); tw = null; };
+  function nik(b) {
+    if (tw === b) return stop();
+    stop(); tw = b; b.classList.add('on'); tip.textContent = b.dataset.n; tip.hidden = false;
+    const r = b.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    tip.style.left = Math.min(Math.max(8, r.left + r.width / 2 - t.width / 2), innerWidth - t.width - 8) + 'px';
+    tip.style.top = (r.top - t.height - 10 < 8 ? r.bottom + 10 : r.top - t.height - 10) + 'px';
+  }
+  const jkey = `${HERO.key}-diary-${B.k}`, qkey = `${HERO.key}-quiz-${B.k}`;
+  const para = (t) => `<p>${nikud(esc(tpl(t)).replace(/\[\[(.+?)\]\]/g, '[[$1]]'))}</p>`;
+
+  function quizHtml() {
+    const ans = store.get(qkey, {});
+    const ok = B.quiz.filter((x, k) => ans[k] === x.ok).length;
+    return `<h2>האתגר של {H}</h2>`.replace('{H}', esc(HERO.name)) + B.quiz.map((x, k) => `<div class="qz"><p class="qq">${k + 1}. ${esc(tpl(x.q))}</p><div class="qa">${x.a.map((a, j) => {
+      const c = ans[k] === undefined ? '' : j === x.ok ? ' ok' : ans[k] === j ? ' no' : '';
+      return `<button class="qb${c}" type="button" data-q="${k}" data-a="${j}" ${ans[k] === x.ok ? 'disabled' : ''}>${esc(tpl(a))}</button>`;
+    }).join('')}</div>${ans[k] === undefined ? '' : ans[k] === x.ok ? `<p class="fb ok">נכון! ${esc(tpl(x.why || ''))}</p>` : '<p class="fb no">כמעט! {נסה|נסי} שוב.</p>'.replace(/\{([^{}|]*)\|([^{}|]*)\}/, (m, a, b) => HERO.g ? b : a)}</div>`).join('') +
+      `<p class="score">${'<span class="st">★</span>'.repeat(ok)}${'<span class="st off">★</span>'.repeat(B.quiz.length - ok)}</p>`;
+  }
+  function show() {
+    stop();
+    const p = P[id];
+    art.innerHTML = svg(p.art());
+    let h = '';
+    if (id === 'cover') h = `<h1>${esc(tpl(B.title))}</h1><p class="sub">פרשת ${esc(B.p)}</p><p class="ded">${esc(tpl(B.sub))}</p><p class="hint">מילה קשה? לוחצים על מילה עם קו מנוקד, והיא מופיעה עם ניקוד.</p><button class="go" type="button" data-to="${p.next}">מתחילים!</button>`;
+    else if (p.quiz) h = quizHtml();
+    else if (p.journal) h = `<h2>היומן של ${esc(HERO.name)}</h2><p>${esc(tpl(B.journal))}</p><textarea id="diary-${B.k}" rows="6" placeholder="${esc(tpl('{כתוב|כתבי} כאן...'))}"></textarea><p class="hint">נשמר רק בטלפון הזה.</p>`;
+    else if (p.end) h = `<div class="end"><h2>${esc(tpl('כל הכבוד, {H}!'))}</h2><h3>הידעת?</h3><p class="bracha">${esc(tpl(B.fact))}</p><h3>לשולחן השבת</h3><ul>${B.table.map(t => `<li>${esc(tpl(t))}</li>`).join('')}</ul><button class="again finish" type="button">${esc(tpl('{סיימתי|סיימתי} את הפרשה!'))}</button></div>`;
+    else h = p.t.map(para).join('');
+    if (p.choices) h += `<p class="ask">${esc(tpl(p.ask || 'מה {H} {בוחר|בוחרת}?'))}</p><div class="choices">${p.choices.map(c => `<button class="choice" type="button" data-to="${c.to}">${esc(tpl(c.t))}</button>`).join('')}</div>`;
+    txt.innerHTML = h; txt.scrollTop = 0;
+    if (p.journal) { const ta = txt.querySelector('textarea'); ta.value = store.get(jkey, ''); ta.addEventListener('input', () => store.set(jkey, ta.value)); }
+    cnt.textContent = p.n ? `עמוד ${p.n} מתוך ${B.total}` : p.quiz ? 'אתגר' : p.journal ? 'יומן' : '';
+    prev.hidden = !hist.length;
+    next.hidden = !p.next || id === 'cover';
+    q('.stage').classList.remove('turn'); void art.offsetWidth; q('.stage').classList.add('turn');
+    window.claude?.hot?.snapshot?.(() => ({ book: B.k, id, hist }));
+  }
+  function go(to) { if (!P[to]) return; hist.push(id); id = to; show(); }
+  function back() { if (!hist.length) return; id = hist.pop(); show(); }
+  txt.addEventListener('scroll', stop);
+  txt.addEventListener('click', e => {
+    const w = e.target.closest('.w'); if (w) return nik(w);
+    const qb = e.target.closest('.qb');
+    if (qb) { const a = store.get(qkey, {}); a[qb.dataset.q] = +qb.dataset.a; store.set(qkey, a); const y = txt.scrollTop; txt.innerHTML = quizHtml(); txt.scrollTop = y; return; }
+    if (e.target.closest('.finish')) { const d = store.get(`${HERO.key}-done`, []); if (!d.includes(B.k)) { d.push(B.k); store.set(`${HERO.key}-done`, d); } return opt.onClose ? opt.onClose() : (hist = [], id = 'cover', show()); }
+    const b = e.target.closest('[data-to]'); if (b) go(b.dataset.to);
+  });
+  document.addEventListener('pointerdown', e => { if (tw && !e.target.closest('.w,.tip')) stop(); });
+  next.onclick = () => { const p = P[id]; if (p.next) go(p.next); }; prev.onclick = back;
+  if (opt.onClose) q('.cls').onclick = () => { stop(); opt.onClose(); };
+  const onKey = e => {
+    if (!root.isConnected || root.closest('[hidden]')) return;
+    if (e.target.closest && e.target.closest('button,textarea')) return;
+    if (e.key === 'Escape') return stop();
+    if (e.key === 'ArrowLeft') next.onclick(); if (e.key === 'ArrowRight') back();
+  };
+  document.addEventListener('keydown', onKey);
+  let sx = null;
+  art.addEventListener('pointerdown', e => sx = e.clientX);
+  art.addEventListener('pointerup', e => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (d > 50) next.onclick(); else if (d < -50) back(); });
+  show();
+  return { stop, destroy: () => document.removeEventListener('keydown', onKey), focus: () => root.querySelector('button:not([hidden])')?.focus() };
+}
+// Cenários comuns das histórias do Haim e da Ma'ayan.
+const S = {
+  home: (win = 'rain', o = { book: true }) => A.room(win) + A.hero(190, 236, .95, o) + A.sparkles([[140, 120, 7], [245, 110, 6], [120, 170, 5], [260, 160, 8]]),
+  back: (win = 'rainbow', o = { cheer: true }) => A.room(win) + A.hero(190, 236, .95, o),
+  field: () => A.sky('gDay') + A.hill(200, '#b7d68a', '#e2c27f'),
+  desert: (sun = true) => A.sky('gDesert') + (sun ? A.sun(330, 50, 26) : '') + A.dunes(190),
+  night: () => A.sky('gNight') + A.stars(50, 180),
+  tentIn: () => `<rect width="400" height="260" fill="#e9b77a"/><rect width="400" height="40" fill="url(#pTent)"/><rect y="40" width="400" height="6" fill="#7a2e1c"/><rect y="214" width="400" height="46" fill="#c98f5a"/>`,
+  palace: () => A.sky('gDesert') + A.palace(200, 220, 1) + `<rect y="216" width="400" height="44" fill="#e8b264"/>`,
+  ark: () => `<rect width="400" height="260" fill="url(#gWood)"/><path d="M0 40 H400 M0 90 H400 M0 140 H400 M0 190 H400" stroke="#5c3a20" stroke-width="3"/><rect y="226" width="400" height="34" fill="#c9a15a"/>` + A.glow(200, 30, 70)
+};
+const AV = { robe: '#2f5fa8' }, YAAKOV = { robe: '#3a6b8a', beard: '#5a3a26' }, YOSEF = { robe: '#fff', belt: '#f2c94c' }, ESAV = { robe: '#a8443a', hair: '#c0533a' };
+// Bereshit, Noach, Lech Lecha, Vayera (nível 8-10 anos).
+const ADV = [];
+
+ADV.push({ k: 'bereshit', p: 'בראשית', title: '{H} בגן עדן', sub: 'מה עושים כשטועים?', total: 7,
+  pages: {
+    cover: { next: 'p1', art: () => A.sky('gDay') + A.sun(330, 50) + A.hill(200, '#9fd36a', '#7fc05a') + A.tree(80, 214, 1.1) + A.tree(330, 212, .9) + A.giraffe(280, 236, .5) + A.lion(130, 246, .5) + A.flower(220, 250, 1) + A.hero(190, 244, .8, { wave: true }) },
+    p1: { n: 1, next: 'p2', art: () => S.home('rain', { grumpy: true }),
+      t: [`{H} {שיחק|שיחקה} בכדור בסלון, למרות שאמא ביקשה לא לשחק בכדור בבית. ופתאום: טראח! המגדל של מיכל, {אחותו|אחותה} הקטנה, התפרק לכל עבר.`,
+        `{H} {הסתכל|הסתכלה} מסביב. אף אחד לא ראה. {הוא|היא} {דחף|דחפה} את הקוביות מתחת לספה, {ברח|ברחה} לחדר {ופתח|ופתחה} את החומש בפרשת בראשית.`,
+        `האותיות התחילו לנצנץ, אור זהוב מילא את החדר, ו... ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => A.sky('gDay') + A.sun(60, 50) + A.hill(200, '#9fd36a', '#7fc05a') + A.tree(330, 212, 1) + A.flower(60, 240, 1) + A.flower(120, 248, .9, '#a259ff') + A.rabbit(250, 244, .9) + A.elder(200, 240, .82, { beard: '#8a6a4a', robe: '#c98f5a', cloth: '#8a6a4a' }) + A.hero(120, 246, .7, { wow: true }),
+      t: [`{H} {עמד|עמדה} בגן הכי יפה {שראה|שראתה} אי פעם. עצים מלאים פירות, פרחים בכל הצבעים, ונהר שקוף ששר בשקט.`,
+        `איש גבוה עם עיניים טובות ניגש. "שלום! אני אדם, האדם הראשון," אמר. "{בוא|בואי}, יש לי עבודה חשובה: ה' ביקש ממני לתת [[שמות]] לכל החיות."`] },
+    p3: { n: 3, next: 'p4', art: () => A.sky('gDay') + A.hill(200, '#9fd36a', '#7fc05a') + A.elephant(80, 236, .6) + A.giraffe(330, 236, .6) + A.lion(250, 248, .55) + A.elder(170, 244, .8, { beard: '#8a6a4a', robe: '#c98f5a', cloth: '#8a6a4a', point: true }) + A.hero(110, 250, .6),
+      t: [`החיות עברו לפני אדם, אחת אחרי השנייה. אדם הסתכל על כל אחת, וחשב מה מתאים לה. "אריה," אמר. "פיל. ג'ירפה."`,
+        `"הידעת?" לחש אדם. "ה' שאל גם את המלאכים איך לקרוא לחיות, והם לא ידעו. רק האדם יכול להבין את הטבע של כל חיה."`,
+        `{H} {הרגיש|הרגישה} גאווה. בני האדם הם באמת מיוחדים.`] },
+    p4: { n: 4, ask: 'מה {H} {עושה|עושה}?', choices: [{ t: 'לצעוק לחוה: "אל תאכלי!"', to: 'pA' }, { t: 'לרוץ לקרוא לאדם', to: 'pB' }],
+      art: () => A.sky('gDay') + A.hill(200, '#9fd36a', '#7fc05a') + A.tree(230, 214, 1.4) + `<circle cx="205" cy="80" r="8" fill="#e23b4e"/><circle cx="250" cy="60" r="8" fill="#e23b4e"/><circle cx="235" cy="100" r="8" fill="#e23b4e"/><path d="M200 214 Q180 190 210 170 Q240 150 220 130" stroke="#6aa84f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="220" cy="128" r="6" fill="#6aa84f"/>` + A.woman(300, 246, .85, { dress: '#d9a05b', scarf: '#5a3420' }) + A.hero(90, 248, .7, { wow: true }),
+      t: [`באמצע הגן עמד עץ מיוחד: [[עץ הדעת]]. "ה' אמר לנו לא לאכול ממנו," הסבירה חוה, אשתו של אדם.`,
+        `אבל אז הנחש [[התפתל]] על הענף, ודיבר בקול מתוק: "אם תאכלי, תהיי חכמה כמו ה'..." חוה הסתכלה על הפרי. הוא נראה כל כך טעים.`] },
+    pA: { n: 5, next: 'p5', art: () => A.sky('gDay') + A.hill(200, '#9fd36a', '#7fc05a') + A.tree(250, 214, 1.3) + A.woman(300, 246, .85, { dress: '#d9a05b', scarf: '#5a3420' }) + A.hero(130, 248, .8, { cheer: true }),
+      t: [`"חוה, אל תאכלי!" {צעק|צעקה} {H}. "ה' אמר שאסור!"`, `חוה עצרה לרגע והקשיבה. אבל הנחש המשיך ללחוש, והקול שלו היה חזק יותר. היא לקחה מהפרי, אכלה, ונתנה גם לאדם.`, `{H} {הבין|הבינה}: לפעמים קול רע לוחש בתוכנו, וקשה לא להקשיב לו.`] },
+    pB: { n: 5, next: 'p5', art: () => A.sky('gDay') + A.hill(200, '#9fd36a', '#7fc05a') + A.tree(300, 214, 1.1) + A.elder(140, 244, .8, { beard: '#8a6a4a', robe: '#c98f5a', cloth: '#8a6a4a' }) + A.hero(220, 248, .8, { wave: true }),
+      t: [`{H} {רץ|רצה} מהר אל אדם. "{בוא|בוא} מהר! הנחש מנסה לשכנע את חוה!"`, `אבל כשהגיעו, חוה כבר אכלה מהפרי, ונתנה גם לאדם. ואדם... אכל.`, `{H} {הבין|הבינה}: גם אנשים טובים יכולים לטעות. זה קורה לכולם.`] },
+    p5: { n: 6, next: 'p6', art: () => A.sky('gCalm') + A.hill(200, '#9fd36a', '#7fc05a') + A.tree(110, 216, 1.2) + A.glow(300, 80, 90) + A.elder(150, 244, .75, { beard: '#8a6a4a', robe: '#c98f5a', cloth: '#8a6a4a' }) + A.woman(200, 246, .7, { dress: '#d9a05b', scarf: '#5a3420' }) + A.hero(320, 248, .7, { wow: true }),
+      t: [`פתאום אדם וחוה הרגישו בושה, [[והתחבאו]] בין העצים. ואז נשמע קול: "[[איכה]]? איפה אתה?"`,
+        `"ה' לא יודע איפה הם?" {לחש|לחשה} {H}.`,
+        `"בטח שהוא יודע," {חשב|חשבה} {H} אחר כך. "הוא נותן לאדם הזדמנות להגיד בעצמו: טעיתי." אבל אדם אמר: "האישה נתנה לי." וחוה אמרה: "הנחש השיא אותי." אף אחד לא אמר: "אני טעיתי."`] },
+    p6: { n: 7, next: 'quiz', art: () => A.room('rainbow') + A.blocks(120, 236, .8) + A.girl(200, 238, .85, { cheer: true }) + A.hero(290, 238, .9, { wave: true }),
+      t: [`ווּש! {H} {חזר|חזרה} לחדר. הלב {שלו|שלה} דפק. {הוא|היא} {הלך|הלכה} לסלון, {הוציא|הוציאה} את הקוביות מתחת לספה, {וניגש|וניגשה} למיכל.`,
+        `"מיכל, אני שברתי את המגדל {שלך|שלך}. סליחה. בואי נבנה ביחד מגדל חדש, עוד יותר גבוה."`,
+        `מיכל חייכה ונתנה ל{H} חיבוק. ו{H} {הרגיש|הרגישה} קליל, כאילו אבן ירדה {לו|לה} מהלב.`] }
+  },
+  quiz: [{ q: 'מה אדם ידע לעשות, שהמלאכים לא ידעו?', a: ['לעוף', 'לתת שמות לחיות', 'לבנות בית'], ok: 1, why: 'אדם הבין את הטבע של כל חיה.' },
+    { q: 'מה שאל ה\' את אדם אחרי שאכל מהעץ?', a: ['"מה אכלת?"', '"איכה?" (איפה אתה?)', '"מי אתה?"'], ok: 1, why: 'ה\' נתן לאדם הזדמנות להודות.' },
+    { q: 'מה היה חסר בתשובה של אדם וחוה?', a: ['להגיד "אני טעיתי"', 'להגיד תודה', 'להגיד שלום'], ok: 0, why: 'כל אחד האשים מישהו אחר.' }],
+  journal: 'מתי היה {לך|לך} קשה להגיד "טעיתי"? מה עזר {לך|לך} בסוף?',
+  fact: 'התורה מתחילה באות ב׳. היא סגורה מלמעלה, מלמטה ומאחור, ופתוחה רק קדימה: כמו שאומרת לנו להסתכל קדימה, ולא לשאול מה היה לפני הבריאה.',
+  table: ['למה לדעתכם כל כך קשה להגיד "טעיתי"?', 'מה ההבדל בין "האישה נתנה לי" לבין "אני טעיתי"?']
+});
+
+ADV.push({ k: 'noach', p: 'נח', title: '{H} ותיבת נח', sub: 'לא לוותר על אף אחד', total: 8,
+  pages: {
+    cover: { next: 'p1', art: () => A.sky('gCalm') + A.rainbow(200, 250, 190, 10) + A.cloud(70, 60, 1) + A.sea(196, true) + A.ark(200, 196, .85) + A.hero(150, 162, .62, { wave: true }) + A.elder(250, 162, .55, { out: true }) + A.bird(320, 92, 1.1, { leaf: true }) },
+    p1: { n: 1, next: 'p2', art: () => S.home('rain', { grumpy: true }),
+      t: [`שוב גשם. כבר שלושה ימים. "משעמם!" {רטן|רטנה} {H}, {ופתח|ופתחה} את החומש בפרשת נח.`, `"לפחות לנח היה מה לעשות," {חשב|חשבה}. האותיות התחילו לנצנץ, ו... ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => A.sky('gDay') + A.sun(60, 50) + A.hill(200, '#b7d68a', '#e2c27f') + A.ark(290, 196, .72) + A.elder(95, 236, .8, { hammer: true }) + A.hero(160, 240, .66),
+      t: [`{H} {עמד|עמדה} ליד ספינת עץ ענקית. איש זקן עם פטיש חייך {אליו|אליה}: "שלום, אני נח."`,
+        `"כמה זמן אתה בונה אותה?" {שאל|שאלה} {H}.`,
+        `"מאה ועשרים שנה," ענה נח. "ה' יכול היה להציל אותי בדרך מהירה יותר. אבל הוא רצה שאנשים יראו אותי בונה, ישאלו למה, [[ויחזרו בתשובה]]. אולי עוד יש להם סיכוי."`] },
+    p3: { n: 3, ask: 'מה {H} {עושה|עושה}?', choices: [{ t: 'להסביר לירד בנימוס', to: 'pA' }, { t: 'להתעלם ולהמשיך לעבוד', to: 'pB' }],
+      art: () => A.sky('gDay') + A.hill(200, '#b7d68a', '#e2c27f') + A.ark(340, 220, 1.1) + A.young(90, 242, .8, { robe: '#8a6a4a', out: true }) + A.hero(190, 246, .72, { wow: true }),
+      t: [`שכן בשם ירד עבר שם וצחק: "נח המשוגע! ספינה באמצע היבשה? חח! ואתה, {ילד|ילדה}, גם {אתה|את} {מאמין|מאמינה} לשטויות האלה?"`, `{H} {הרגיש|הרגישה} שהפנים {שלו|שלה} מאדימות.`] },
+    pA: { n: 4, next: 'p4', art: () => A.sky('gDay') + A.hill(200, '#b7d68a', '#e2c27f') + A.young(110, 242, .8, { robe: '#8a6a4a' }) + A.hero(200, 246, .75, { wave: true }) + A.elder(300, 244, .75),
+      t: [`"ה' רואה את כל הדברים הרעים שקורים פה," {אמר|אמרה} {H} בשקט. "אבל עוד אפשר לשנות. אתה יכול להתחיל מהיום."`, `ירד צחק שוב, אבל רגע לפני שהלך, הוא עצר וחשב. רק לרגע.`, `"כל מילה טובה חשובה," אמר נח. "אף פעם לא יודעים איזו מילה תיגע בלב."`] },
+    pB: { n: 4, next: 'p4', art: () => A.sky('gDay') + A.hill(200, '#b7d68a', '#e2c27f') + A.ark(330, 226, 1.2) + A.elder(130, 244, .8, { out: true }) + A.hero(210, 246, .72),
+      t: [`{H} {הפנה|הפנתה} את הגב {והמשיך|והמשיכה} לסחוב קרשים. ירד הלך משם.`, `אבל נח הניח את הפטיש, ורץ אחרי ירד: "ירד! חכה! עוד לא מאוחר!"`, `{H} {הבין|הבינה}: נח לא מוותר אפילו על מי שצוחק עליו.`] },
+    p4: { n: 5, next: 'p5', art: () => A.sky('gStorm') + A.cloud(80, 40, 1.2, '#55617a') + A.cloud(300, 30, 1.3, '#4a5670') + A.rain(40) + A.ark(200, 176, .85, { closed: true }) + A.sea(178),
+      t: [`החיות הגיעו, שתיים שתיים, ונכנסו לתיבה. ואז התחיל לרדת גשם.`, `"{תראה|תראי}," אמר נח, "בהתחלה זה רק [[גשם]] רגיל. ה' נותן להם עוד הזדמנות אחרונה. רק אם לא יחזרו בתשובה, הגשם יהפוך [[למבול]]."`, `אבל אף אחד לא חזר. ה' סגר את הדלת, והתיבה התחילה לצוף.`] },
+    p5: { n: 6, next: 'p6', art: () => S.ark() + A.bird(80, 48, .8) + A.giraffe(330, 252, .8) + A.lion(250, 254, .6) + A.hero(150, 250, .85, { hay: true }) + `<g transform="translate(70 200)"><ellipse rx="16" ry="9" fill="#6aa84f"/><circle cx="14" cy="-4" r="6" fill="#6aa84f"/><path d="M-16 0 q-10 6 -4 12" stroke="#6aa84f" stroke-width="3" fill="none"/></g>`,
+      t: [`בתיבה, נח לא ישן כמעט בכלל. כל חיה אוכלת בשעה אחרת! פעם אחת נח איחר קצת עם האוכל של האריה, והאריה [[נשך]] אותו.`,
+        `"ומה אוכלת ה[[זיקית]]?" {שאל|שאלה} {H}. אף אחד לא ידע. {H} {פתח|פתחה} [[רימון]], ותולעת קטנה זחלה החוצה. הזיקית שלפה לשון ארוכה, ו... הופ! מצאנו!`] },
+    p6: { n: 7, next: 'p7', art: () => `<rect width="400" height="260" fill="url(#gWood)"/><rect x="92" y="24" width="216" height="160" rx="6" fill="#4a2c14"/><svg x="100" y="32" width="200" height="144" viewBox="0 0 200 144"><rect width="200" height="144" fill="url(#gCalm)"/><path d="M0 104 Q50 96 100 104 T200 104 V144 H0Z" fill="url(#gSea)"/></svg>` + A.bird(204, 92, 1.5, { leaf: true, flip: true }) + `<rect y="200" width="400" height="60" fill="#c9a15a"/>` + A.elder(70, 252, .85, { point: true }) + A.hero(330, 252, .85, { cheer: true }),
+      t: [`אחרי חודשים, נח שלח את העורב, אבל הוא רק הסתובב הלוך ושוב. אז שלח את היונה, והיא חזרה עם עלה [[זית]] במקור.`,
+        `"למה דווקא זית? הוא מר!" {התפלא|התפלאה} {H}.`,
+        `"היונה כאילו אומרת," חייך נח, "עדיף אוכל מר מה', מאשר אוכל מתוק מבני אדם."`] },
+    p7: { n: 8, next: 'quiz', art: () => A.room('rainbow') + A.hero(190, 236, .95, { leaf: true }) + A.woman(300, 236, .9, { apron: true }),
+      t: [`ווּש! {H} {חזר|חזרה} הביתה. בחוץ, אחרי הגשם, הופיעה קשת.`, `{הוא|היא} כבר לא {חשב|חשבה} שמשעמם. {הוא|היא} {הלך|הלכה} להאכיל את הדגים, {והשקה|והשקתה} את העציצים של אמא.`, `"כולם צריכים מישהו שידאג להם," {אמר|אמרה}. "גם דג קטן."`] }
+  },
+  quiz: [{ q: 'למה נח בנה את התיבה 120 שנה?', a: ['כי לא היו לו כלים', 'כדי שאנשים ישאלו ויחזרו בתשובה', 'כי התיבה הייתה ענקית'], ok: 1, why: 'ה\' רצה לתת לאנשים זמן להשתנות.' },
+    { q: 'מה אכלה הזיקית?', a: ['תולעת מתוך רימון', 'עשב', 'גבינה'], ok: 0, why: 'כך מספרת הגמרא.' },
+    { q: 'מה הביאה היונה בפעם השנייה?', a: ['ענף תאנה', 'עלה זית', 'פרח'], ok: 1, why: 'סימן שהמים יורדים.' }],
+  journal: 'על מי או על מה {אתה רוצה|את רוצה} לשמור ולדאוג השבוע?',
+  fact: 'התיבה של נח הייתה באורך 300 אמה: בערך 150 מטר, כמו מגרש כדורגל וחצי!',
+  table: ['למה נח לא ויתר אפילו על אנשים שצחקו עליו?', 'מה אפשר ללמוד מנח, שהאכיל כל חיה בזמן שלה?']
+});
+
+ADV.push({ k: 'lech', p: 'לך לך', title: '{H} בדרך עם אברהם', sub: 'אחים לא רבים', total: 7,
+  pages: {
+    cover: { next: 'p1', art: () => S.night() + A.moon(330, 60, 22) + A.dunes(206) + A.tent(110, 222, .5) + A.elder(220, 236, .8, Object.assign({ point: true }, AV)) + A.hero(290, 242, .7, { wow: true }) },
+    p1: { n: 1, next: 'p2', art: () => A.room('night') + A.hero(140, 236, .9, { grumpy: true }) + A.sib(260, 236, .9, { grumpy: true, flip: true }),
+      t: [`"אני {הייתי ראשון|הייתי ראשונה}!" {צעק|צעקה} {H}. "לא, אני!" <צעק|צעקה> {S}.`, `{H} ו{S} רבו על המחשב כבר חצי שעה. בסוף {H} {טרק|טרקה} את הדלת, {ופתח|ופתחה} את החומש בפרשת לך לך. ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => S.desert() + A.camel(80, 236, .8, { bag: true }) + A.elder(200, 238, .8, Object.assign({ staff: true }, AV)) + A.woman(260, 240, .75, { dress: '#8a4fc1', scarf: '#f2b630' }) + A.hero(330, 244, .66),
+      t: [`{H} {הלך|הלכה} בשיירה ארוכה של גמלים וכבשים. בראש הלכו אברם ושרי.`, `"ה' אמר לי: [[לך לך]], ממקום הולדתך, אל הארץ אשר אראך," סיפר אברם. "הוא לא אמר לאן. אבל אני סומך עליו."`, `"ולא מפחיד?" {שאל|שאלה} {H}. "קצת," חייך אברם. "אבל כשה' איתך, הולכים."`] },
+    p3: { n: 3, ask: 'מה {H} {חושב|חושבת} שאברם צריך לעשות?', choices: [{ t: 'לקחת את השטח הכי טוב. הוא הגדול!', to: 'pA' }, { t: 'לתת ללוט לבחור ראשון', to: 'pB' }],
+      art: () => S.field() + A.sheep(60, 244, .9) + A.sheep(110, 248, .9) + A.sheep(300, 246, .9) + A.sheep(350, 250, .9) + A.young(150, 242, .7, { robe: '#6b8a3a', out: true }) + A.young(250, 242, .7, { robe: '#a8443a', out: true, flip: true }) + A.hero(200, 250, .55, { wow: true }),
+      t: [`בארץ כנען הייתה בעיה: לאברם וללוט, בן אחיו, היו כל כך הרבה כבשים, שלא היה מספיק עשב לכולם. הרועים שלהם התחילו לריב.`] },
+    pA: { n: 4, next: 'p4', art: () => S.field() + A.elder(170, 244, .8, AV) + A.young(250, 244, .75, { robe: '#6b8a3a' }) + A.hero(90, 248, .66),
+      t: [`"אבל אתה הגדול," {אמר|אמרה} {H}. "מגיע לך!"`, `אברם חייך: "אולי. אבל לוט הוא כמו אח שלי. שלום בינינו שווה יותר מכל השדות שבעולם."`] },
+    pB: { n: 4, next: 'p4', art: () => S.field() + A.elder(170, 244, .8, AV) + A.young(250, 244, .75, { robe: '#6b8a3a' }) + A.hero(90, 248, .66, { cheer: true }),
+      t: [`"אולי לתת ללוט לבחור?" {הציע|הציעה} {H}.`, `אברם הסתכל {עליו|עליה} בהפתעה ושמחה: "בדיוק מה שחשבתי! {אתה|את} {מבין|מבינה} את הדבר החשוב באמת."`] },
+    p4: { n: 5, next: 'p5', art: () => S.field() + A.tree(330, 212, .9) + A.elder(150, 244, .82, Object.assign({ out: true }, AV)) + A.young(240, 244, .75, { robe: '#6b8a3a', point: true }),
+      t: [`אברם אמר ללוט: "[[אל נא תהי מריבה]] ביני ובינך, כי אנשים אחים אנחנו. אם [[השמאל]] ואימינה, ואם הימין ואשמאילה."`, `"כלומר," {הסביר|הסבירה} {H} {לעצמו|לעצמה}, "{תבחר|תבחר} {אתה|אתה}, ואני אקח את מה שנשאר."`, `לוט בחר את השטח הירוק ליד סדום. ואברם? הוא נשאר רגוע ושמח.`] },
+    p5: { n: 6, next: 'p6', art: () => S.night() + A.dunes(214) + A.elder(160, 248, .8, Object.assign({ point: true }, AV)) + A.hero(250, 250, .75, { wow: true }),
+      t: [`בלילה, ה' הוציא את אברם החוצה: "[[הבט]] נא השמימה, וספור את הכוכבים. כה יהיה זרעך."`, `{H} {ניסה|ניסתה} לספור: אחד, שניים, מאה... אי אפשר! "ככה יהיו הילדים של אברהם," {לחש|לחשה}. "זה אנחנו! עם ישראל!"`] },
+    p6: { n: 7, next: 'quiz', art: () => A.room('night') + A.hero(150, 236, .9, { wave: true }) + A.sib(260, 236, .9, { cheer: true, flip: true }),
+      t: [`ווּש! {H} {חזר|חזרה} לחדר. {S} עוד <ישב|ישבה> ליד המחשב, עם פרצוף כועס.`, `{H} {נשם|נשמה} עמוק. "{S}, <תבחר|תבחרי>: <אתה רוצה|את רוצה> לשחק ראשון, או שני?"`, `{S} <הופתע|הופתעה>. "באמת? אז... {בוא|בואי} נשחק ביחד!"`] }
+  },
+  quiz: [{ q: 'מה אמר ה\' לאברם בתחילת הפרשה?', a: ['"לך לך"', '"שב בבית"', '"בנה תיבה"'], ok: 0, why: 'ה\' אמר לו לצאת לארץ חדשה.' },
+    { q: 'איך אברם פתר את הריב עם לוט?', a: ['נתן ללוט לבחור ראשון', 'לקח את הכי טוב', 'שלח את לוט רחוק'], ok: 0, why: '"אם השמאל ואימינה".' },
+    { q: 'למה ה\' הראה לאברם את הכוכבים?', a: ['ללמד אותו אסטרונומיה', 'כדי להראות כמה ילדים יהיו לו', 'כי היה חושך'], ok: 1, why: '"כה יהיה זרעך".' }],
+  journal: 'עם מי {רבת|רבת} לאחרונה? מה היה קורה אם {היית נותן|היית נותנת} לו או לה לבחור ראשון?',
+  fact: 'אברהם עבר עשרה ניסיונות, ו"לך לך" היה אחד הראשונים. בכולם הוא עמד!',
+  table: ['למה לדעתכם אברם ויתר על השטח הטוב?', 'מה יותר חשוב: לנצח בוויכוח, או לשמור על שלום?']
+});
+
+ADV.push({ k: 'vayera', p: 'וירא', title: '{H} באוהל של אברהם', sub: 'אומרים מעט ועושים הרבה', total: 7,
+  pages: {
+    cover: { next: 'p1', art: () => S.desert() + A.palm(40, 200, .8) + A.tent(230, 214, .8) + A.elder(220, 226, .7, Object.assign({ out: true }, AV)) + A.hero(130, 234, .66, { wave: true }) },
+    p1: { n: 1, next: 'p2', art: () => A.room('night') + A.shabbat(200, 160) + A.woman(310, 236, .92, { apron: true }) + A.hero(100, 238, .82, { grumpy: true }),
+      t: [`"בשבת יבואו אלינו אורחים," אמרה אמא. "{תוכל|תוכלי} לעזור לסדר?"`, `"שוב אורחים?" {רטן|רטנה} {H}. "הם תמיד לוקחים את הכיסא שלי." {הוא|היא} {נכנס|נכנסה} לחדר {ופתח|ופתחה} את פרשת וירא. ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => S.desert(false) + A.sun(70, 50, 36) + A.tree(60, 214, .9) + A.tent(265, 214, .85) + A.elder(265, 226, .78, AV) + A.hero(140, 240, .72),
+      t: [`במדבר היה חם כמו בתנור. בפתח אוהל, פתוח לארבעת הצדדים, ישב אברהם.`, `"היום היום השלישי אחרי [[הברית]] שלי, וזה היום הכי כואב," אמר. "ה' הוציא שמש חזקה כדי שאורחים לא יטרידו אותי. אבל אני מתגעגע לאורחים!"`, `{H} {הסתכל|הסתכלה} עליו בפליאה. מי מתגעגע לאורחים?`] },
+    p3: { n: 3, ask: 'במה {H} {עוזר|עוזרת}?', choices: [{ t: 'לעזור לשרה לאפות', to: 'pA' }, { t: 'לרוץ עם אברהם אל הבקר', to: 'pB' }],
+      art: () => S.desert(false) + A.sun(200, 40, 22) + A.tent(420, 214, .8) + [[52, 228], [92, 232], [132, 236]].map(([x, y]) => A.elder(x, y, .58, { staff: true, robe: '#efe6d2', cloth: '#fff', halo: true })).join('') + A.elder(230, 240, .76, Object.assign({ out: true, flip: true }, AV)) + A.hero(318, 244, .7, { wow: true }),
+      t: [`פתאום הופיעו שלושה אנשים. אברהם קפץ ממקומו ו[[רץ]] לקראתם, למרות הכאב!`, `"בבקשה, נוחו בצל העץ. אביא לכם מעט מים ופת לחם." ואז הסתובב אל {H}: "מהר! יש עבודה!"`] },
+    pA: { n: 4, next: 'p4', art: () => S.tentIn() + A.glow(330, 80, 90) + A.bowl(200, 230, 1.1) + A.woman(300, 244, .95, { knead: true, dress: '#8a4fc1', scarf: '#f2b630', apron: true }) + A.hero(105, 246, .85, { flour: true }),
+      t: [`שרה לשה בצק, ו{H} {עזר|עזרה} לה לגלגל עוגות, עד שהידיים {שלו|שלה} היו לבנות מקמח.`, `"למה את עושה כל כך הרבה?" {שאל|שאלה}. "אברהם הבטיח רק פת לחם."`, `שרה חייכה: "אצלנו [[אומרים]] מעט, ועושים הרבה."`] },
+    pB: { n: 4, next: 'p4', art: () => S.desert() + A.calf(70, 236, 1) + A.calf(150, 244, 1.2, { flip: true }) + A.elder(250, 244, .82, Object.assign({ give: true }, AV)) + A.hero(320, 248, .74, { cheer: true }),
+      t: [`אברהם רץ אל הבקר, ובחר עגל רך וטוב, הכי טוב שהיה לו.`, `"למה לא עגל רגיל?" {שאל|שאלה} {H}, {מתנשף|מתנשפת}.`, `"לאורח נותנים את הכי טוב," ענה אברהם. "ומהר, לפני שהוא מחכה."`] },
+    p4: { n: 5, next: 'p5', art: () => S.desert() + A.tree(200, 176, 1.3) + A.elder(130, 228, .62, { robe: '#efe6d2', cloth: '#fff' }) + A.elder(200, 224, .62, { robe: '#d9cbb0', cloth: '#fff' }) + A.elder(270, 228, .62, { robe: '#e8dcc4', cloth: '#fff' }) + A.feast(200, 196, 230) + A.elder(358, 250, .78, AV) + A.hero(44, 252, .72),
+      t: [`האורחים אכלו, ואברהם עמד לידם ודאג לכל דבר. "בשנה הבאה, תהיה לשרה בן," אמר אחד מהם. מתוך האוהל נשמע צחוק.`, `ואז {הבין|הבינה} {H}: הם [[מלאכים]]!`] },
+    p5: { n: 6, next: 'p6', art: () => A.sky('gDusk') + A.dunes(196) + A.elder(150, 240, .8, Object.assign({ out: true }, AV)) + A.glow(320, 60, 90) + A.hero(250, 246, .7, { wow: true }),
+      t: [`אברהם ליווה את האורחים בדרך. ואז ה' סיפר לו: העיר סדום רעה מאוד, והיא עומדת להיחרב.`, `ואברהם... התחיל להתווכח עם ה'! "אולי יש שם חמישים צדיקים? אולי ארבעים? אולי עשרה?"`, `"למה להתפלל על אנשים רעים?" {שאל|שאלה} {H}. אברהם ענה: "כל אדם יכול להשתנות. ואני אוהב את כולם."`] },
+    p6: { n: 7, next: 'quiz', art: () => `<rect width="400" height="205" fill="url(#gWall)"/><rect y="200" width="400" height="60" fill="#c98f5a"/>` + A.door(250, 30, true) + A.elder(296, 214, .66, { kippah: true, robe: '#3b4a6b', beard: '#4a3426' }) + A.woman(334, 216, .6, { dress: '#2f8a8a', scarf: '#d1495b' }) + A.hero(176, 246, .86, { wave: true }) + A.woman(70, 240, .9, { apron: true, wave: true }),
+      t: [`ווּש! בדיוק אז נשמעה דפיקה בדלת. {H} {רץ|רצה} ראשון: "שבת שלום! ברוכים הבאים! {רוצים|רוצים} לשתות?"`, `ואחרי הסעודה, {הוא|היא} {ליווה|ליוותה} את האורחים עד הדלת, ממש כמו אברהם.`] }
+  },
+  quiz: [{ q: 'למה ה\' הוציא שמש חזקה ביום הזה?', a: ['כדי שאברהם יתחמם', 'כדי שאורחים לא יטרידו את אברהם החולה', 'כי היה קיץ'], ok: 1, why: 'אבל אברהם התגעגע לאורחים.' },
+    { q: 'מה הבטיח אברהם לאורחים, ומה נתן בסוף?', a: ['הבטיח הרבה ונתן מעט', 'הבטיח מעט ונתן הרבה', 'לא הבטיח כלום'], ok: 1, why: 'אומרים מעט ועושים הרבה.' },
+    { q: 'מה עשה אברהם כשה\' סיפר לו על סדום?', a: ['התפלל והתווכח כדי להציל אותם', 'שמח', 'ברח'], ok: 0, why: 'אברהם אהב את כל בני האדם.' }],
+  journal: 'איך {אתה יכול|את יכולה} לגרום לאורח הבא שלנו להרגיש בבית?',
+  fact: 'האוהל של אברהם היה פתוח לארבעת הצדדים, כדי שאורחים מכל כיוון ימצאו את הכניסה מיד.',
+  table: ['למה אברהם רץ לאורחים, למרות שכאב לו?', 'מה זה ללוות אורח, ולמה זה חשוב?']
+});
+// Chayei Sarah, Toldot, Vayetze, Vayishlach.
+ADV.push({ k: 'chayei', p: 'חיי שרה', title: '{H} ורבקה בבאר', sub: 'חסד שעושים בלי שמבקשים', total: 7,
+  pages: {
+    cover: { next: 'p1', art: () => S.desert() + A.well(200, 230, 1) + A.woman(270, 240, .8, { dress: '#2f8a8a', scarf: '#ff5d8f' }) + A.jug(292, 190, .8) + A.camel(90, 236, .8) + A.hero(340, 246, .66, { wave: true }) },
+    p1: { n: 1, next: 'p2', art: () => S.home('night'),
+      t: [`בכיתה של {H} הייתה תחרות: מי הכי {עוזר|עוזרת}. "אבל אף אחד לא רואה כשאני {עוזר|עוזרת} באמת," {חשב|חשבה} {H}.`, `{הוא|היא} {פתח|פתחה} את פרשת חיי שרה, ו... ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => S.desert() + `<path d="M260 200 Q300 150 360 200Z" fill="#8a7a5a"/><rect x="292" y="182" width="16" height="18" fill="#3b2410"/>` + A.elder(140, 240, .82, Object.assign({ out: true }, AV)) + A.elder(220, 242, .72, { robe: '#8a6a3a', cloth: '#d9cbb0' }) + A.hero(70, 246, .66),
+      t: [`שרה נפטרה, ואברהם היה עצוב מאוד. הוא רצה לקנות לה מקום קבורה: [[מערת המכפלה]].`, `"קח אותה במתנה," אמר עפרון. אבל אברהם התעקש לשלם את המחיר המלא, ארבע מאות שקל כסף.`, `"למה לשלם, אם נותנים בחינם?" {שאל|שאלה} {H}. "כדי שאף אחד לא יוכל לומר שזה לא שלנו," ענה אברהם.`] },
+    p3: { n: 3, ask: 'איזה סימן {H} {היה בוחר|הייתה בוחרת}?', choices: [{ t: 'שתהיה הכי יפה', to: 'pA' }, { t: 'שתהיה טובת לב', to: 'pB' }],
+      art: () => S.desert() + A.camel(70, 236, .7, { bag: true }) + A.camel(150, 240, .7, { bag: true }) + A.elder(250, 242, .78, { staff: true, robe: '#6b8a3a' }) + A.hero(330, 246, .66),
+      t: [`אברהם שלח את עבדו, אליעזר, למצוא אשה ליצחק. {H} {הצטרף|הצטרפה} למסע, עם עשרה גמלים עמוסים מתנות.`, `ליד באר בעיר חרן, אליעזר עצר והתפלל: "ה', תן לי סימן איך אדע מי הכלה הנכונה."`] },
+    pA: { n: 4, next: 'p4', art: () => S.desert() + A.well(220, 230, 1) + A.elder(120, 244, .78, { staff: true, robe: '#6b8a3a' }) + A.hero(310, 248, .7),
+      t: [`"שתהיה הכי יפה!" {אמר|אמרה} {H}.`, `אליעזר חייך: "יופי נעים לעין. אבל יופי של לב, זה מה שבונה משפחה. אני אבקש סימן של חסד."`] },
+    pB: { n: 4, next: 'p4', art: () => S.desert() + A.well(220, 230, 1) + A.elder(120, 244, .78, { staff: true, robe: '#6b8a3a' }) + A.hero(310, 248, .7, { cheer: true }),
+      t: [`"שתהיה טובת לב!" {אמר|אמרה} {H}.`, `"בדיוק," אמר אליעזר. "אבקש ממנה קצת מים. אם תיתן לי, וגם תציע מעצמה להשקות את הגמלים, זה הסימן."`] },
+    p4: { n: 5, next: 'p5', art: () => S.desert() + A.well(150, 232, 1.1) + A.woman(250, 242, .9, { dress: '#2f8a8a', scarf: '#ff5d8f' }) + A.jug(272, 190, .9) + A.elder(70, 244, .75, { staff: true, robe: '#6b8a3a' }) + A.hero(340, 248, .66, { wow: true }),
+      t: [`עוד לפני שגמר להתפלל, הגיעה נערה עם כד: רבקה. "אפשר קצת מים?" ביקש אליעזר.`, `"שתה, אדוני," אמרה. ואז, בלי שאף אחד ביקש: "וגם [[לגמליך]] [[אשאב]], עד שיגמרו לשתות!"`] },
+    p5: { n: 6, next: 'p6', art: () => S.desert() + A.well(330, 232, .9) + [[50, 222], [120, 228], [190, 234], [260, 240]].map(([x, y]) => A.camel(x, y, .55)).join('') + A.woman(360, 250, .7, { dress: '#2f8a8a', scarf: '#ff5d8f' }) + A.hero(150, 254, .5, { hay: true }),
+      t: [`רבקה רצה הלוך וחזור, שוב ושוב. {H} {ספר|ספרה} את הכדים: עשרים, חמישים, מאה... עשרה גמלים צמאים שותים המון!`, `"היא לא עושה את זה בשביל שיראו," {הבין|הבינה} {H}. "היא פשוט רואה מי צריך עזרה, ועוזרת."`, `רבקה הסכימה לבוא, ואמרה בפשטות: "[[אלך]]."`] },
+    p6: { n: 7, next: 'quiz', art: () => S.home('night', { wave: true }) + A.girl(300, 238, .8, { cheer: true }),
+      t: [`בשדה, לפנות ערב, יצחק יצא [[להתפלל]]. כשראה את רבקה, הבין שה' שלח לו את האשה הנכונה.`, `ווּש! {H} {חזר|חזרה} הביתה, {וראה|וראתה} שמיכל מנסה להגיע לכוס על השולחן. בלי שאף אחד ביקש, {הוא|היא} {מזג|מזגה} לה מים. ואף אחד לא ראה, חוץ מה'.`] }
+  },
+  quiz: [{ q: 'למה אברהם שילם על מערת המכפלה, למרות שהציעו לו אותה במתנה?', a: ['כי היה עשיר', 'כדי שאף אחד לא יוכל לטעון שהמקום לא שלו', 'כי לא אהב מתנות'], ok: 1 },
+    { q: 'מה היה הסימן של אליעזר?', a: ['שהנערה תיתן מים גם לגמלים, מעצמה', 'שהנערה תהיה גבוהה', 'שהנערה תשיר'], ok: 0, why: 'סימן של חסד.' },
+    { q: 'מה ענתה רבקה כששאלו אם תלך?', a: ['"אחשוב על זה"', '"אלך"', '"לא"'], ok: 1 }],
+  journal: 'איזה חסד {אתה יכול|את יכולה} לעשות השבוע, בלי שאף אחד יבקש?',
+  fact: 'גמל צמא יכול לשתות יותר ממאה ליטר מים! רבקה השקתה עשרה גמלים: אולי אלף ליטר!',
+  table: ['למה אליעזר חיפש דווקא סימן של חסד?', 'מה ההבדל בין לעזור כשמבקשים, לבין לעזור מעצמך?']
+});
+
+ADV.push({ k: 'toldot', p: 'תולדות', title: '{H} והבארות של יצחק', sub: 'לא לוותר, ולא לריב', total: 8,
+  pages: {
+    cover: { next: 'p1', art: () => S.desert() + A.well(120, 232, .9) + A.well(290, 236, .8) + A.elder(200, 240, .8, { robe: '#3a5f9f' }) + A.hero(350, 246, .66, { wave: true }) },
+    p1: { n: 1, next: 'p2', art: () => A.room('rain') + A.blocks(270, 236, .9) + A.hero(150, 236, .9, { grumpy: true }),
+      t: [`{H} {בנה|בנתה} עיר שלמה מקוביות, וחתול השכנים קפץ עליה והרס הכל. "אני לא בונה יותר כלום. אף פעם!" {צעק|צעקה}.`, `{הוא|היא} {פתח|פתחה} את פרשת תולדות, ו... ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => S.field() + A.tree(60, 210, .8) + A.young(130, 238, .78, Object.assign({ out: true }, ESAV)) + A.bow(170, 200, .8) + A.tent(300, 214, .55) + A.young(300, 232, .7, { robe: '#2f5fa8', give: true }) + A.scroll(320, 180, .8),
+      t: [`{H} {פגש|פגשה} שני תאומים שונים מאוד: עשו, צייד שאוהב לרוץ בשדות, ויעקב, שאוהב ללמוד באוהל.`, `יום אחד עשו חזר עייף ורעב. יעקב בדיוק בישל מרק עדשים אדום. "[[הלעיטני]] נא מן האדום הזה!" צעק עשו.`] },
+    p3: { n: 3, next: 'p4', art: () => S.desert() + A.palm(60, 210, .7) + A.pot(200, 230, 1.2) + A.young(110, 240, .75, ESAV) + A.young(300, 240, .75, { robe: '#2f5fa8' }) + A.hero(360, 250, .5),
+      t: [`"תמכור לי את [[הבכורה]] שלך," אמר יעקב. הבכורה היא הזכות לעבוד את ה' במקדש.`, `"מה אכפת לי!" אמר עשו. הוא אכל, שתה, קם והלך.`, `{H} לא {האמין|האמינה}: "למכור דבר כל כך יקר, בשביל צלחת מרק?"`] },
+    p4: { n: 4, next: 'p5', art: () => A.sky('gDay') + `<rect y="180" width="400" height="80" fill="#e8c35a"/>` + [40, 90, 140, 190, 240, 290, 340].map(x => A.sheaf(x, 240, .8)).join('') + A.elder(200, 250, .8, { robe: '#3a5f9f' }) + A.hero(90, 254, .6, { cheer: true }),
+      t: [`שנים עברו. יצחק גדל והיה לאבא בעצמו. היה רעב בארץ, אבל ה' אמר ליצחק להישאר.`, `יצחק זרע את השדה, וה' בירך אותו: היבול היה פי מאה! [[מאה שערים]]!`] },
+    p5: { n: 5, ask: 'מה {H} {היה מציע|הייתה מציעה} ליצחק?', choices: [{ t: 'להילחם על הבאר', to: 'pA' }, { t: 'ללכת ולחפור באר חדשה', to: 'pB' }],
+      art: () => S.desert() + A.well(200, 232, 1) + A.young(80, 244, .75, { robe: '#6b6b6b', out: true }) + A.young(130, 244, .75, { robe: '#7a5a3a', out: true }) + A.elder(290, 244, .8, { robe: '#3a5f9f' }) + A.hero(350, 250, .6, { wow: true }),
+      t: [`הפלשתים קינאו, וסתמו בעפר את כל הבארות שחפר אברהם. יצחק חפר אותן מחדש, וקרא להן באותם שמות שאבא שלו נתן.`, `ואז חפרו באר חדשה, ומצאו מים חיים! אבל רועי גרר צעקו: "המים שלנו!"`] },
+    pA: { n: 6, next: 'p6', art: () => S.desert() + A.well(200, 232, 1) + A.elder(270, 244, .8, { robe: '#3a5f9f' }) + A.hero(120, 248, .7),
+      t: [`"צריך להילחם!" {אמר|אמרה} {H}. "זה שלכם!"`, `יצחק חייך בעדינות: "ואז נריב, ואנשים ייפגעו, ושם הבאר יהיה מלחמה. אני מעדיף לחפור עוד פעם."`, `הוא קרא לבאר "עשק" (ריב), ואחרי זה "שטנה" (שנאה). ושוב חפר.`] },
+    pB: { n: 6, next: 'p6', art: () => S.desert() + A.well(200, 232, 1) + A.elder(270, 244, .8, { robe: '#3a5f9f' }) + A.hero(120, 248, .7, { cheer: true }),
+      t: [`"אולי פשוט לחפור עוד אחת?" {הציע|הציעה} {H}.`, `"בדיוק," אמר יצחק. גם על הבאר הבאה רבו. הוא קרא לבאר הראשונה "עשק" (ריב), ולשנייה "שטנה" (שנאה). ושוב חפר.`] },
+    p6: { n: 7, next: 'p7', art: () => A.sky('gDay') + A.hill(200, '#9fd36a', '#7fc05a') + A.well(200, 230, 1.1) + A.tree(60, 210, .8) + A.tree(340, 212, .8) + A.elder(280, 244, .8, Object.assign({ out: true }, { robe: '#3a5f9f' })) + A.hero(120, 248, .72, { cheer: true }),
+      t: [`ובבאר השלישית: שקט. אף אחד לא רב. "[[רחובות]]!" קרא יצחק. "כי עכשיו ה' הרחיב לנו."`, `{H} {הבין|הבינה}: יצחק לא ויתר אף פעם. אבל גם לא רב. הוא פשוט המשיך לחפור, עד שהגיע למקום של שלום.`] },
+    p7: { n: 8, next: 'quiz', art: () => A.room('rainbow') + A.blocks(200, 236, 1.2) + A.hero(90, 236, .9, { cheer: true }) + A.girl(320, 238, .8, { wow: true }),
+      t: [`ווּש! {H} {הסתכל|הסתכלה} על הקוביות המפוזרות, {ונשם|ונשמה} עמוק. ואז {התחיל|התחילה} לבנות מחדש.`, `הפעם {הוא|היא} {בנה|בנתה} עיר עוד יותר גדולה, {וקרא|וקראה} לרחוב הראשי "רחובות".`, `"יפה!" אמרה מיכל. {H} {חייך|חייכה}: "וגם אם יהרסו, אני אבנה שוב."`] }
+  },
+  quiz: [{ q: 'מה מכר עשו ליעקב?', a: ['את הבכורה', 'את הבית', 'את הקשת'], ok: 0, why: 'בשביל מרק עדשים!' },
+    { q: 'מה עשה יצחק עם הבארות שהפלשתים סתמו?', a: ['עזב אותן', 'חפר אותן מחדש וקרא להן באותם שמות', 'מכר אותן'], ok: 1 },
+    { q: 'למה יצחק קרא לבאר השלישית "רחובות"?', a: ['כי היא הייתה ברחוב', 'כי ה\' הרחיב לו ולא רבו עליה', 'כי היא הייתה רחבה'], ok: 1 }],
+  journal: 'מה {ניסית|ניסית} לעשות ולא הצליח? איך {תוכל|תוכלי} לנסות שוב, כמו יצחק?',
+  fact: 'העיר רחובות בישראל נקראת על שם הבאר של יצחק!',
+  table: ['איך יצחק הצליח לא לוותר, וגם לא לריב?', 'למה עשו מכר דבר יקר כל כך בשביל מרק?']
+});
+
+ADV.push({ k: 'vayetze', p: 'ויצא', title: '{H} והסולם של יעקב', sub: 'לחכות, ולהגיד תודה', total: 8,
+  pages: {
+    cover: { next: 'p1', art: () => S.night() + A.ladder(200, 240, 210, 10) + A.angel(170, 140, .6) + A.angel(240, 90, .5) + A.dunes(222) + A.hero(310, 248, .66, { wow: true }) },
+    p1: { n: 1, next: 'p2', art: () => S.home('night', { grumpy: true }),
+      t: [`עוד שבועיים ליום ההולדת של {H}. "זה נצח!" {רטן|רטנה}. "אני לא {יכול|יכולה} לחכות!"`, `{הוא|היא} {פתח|פתחה} את פרשת ויצא. ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => S.night() + A.moon(320, 50, 20) + A.dunes(206) + A.rocks(150, 232, 1.2) + `<g transform="translate(240 226)"><ellipse rx="56" ry="14" fill="#3a6b8a"/><circle cx="-60" cy="-6" r="13" fill="#e9b892"/><path d="M-72 -10 Q-60 -26 -48 -12" fill="#5a3a26"/></g>` + A.hero(340, 240, .6),
+      t: [`יעקב ברח מעשו, אחיו הכועס. בלילה הוא שם אבנים מסביב לראש, ונרדם.`, `"שמעתי שהאבנים התווכחו," לחש מישהו בחושך. "כל אחת רצתה שהצדיק יניח את הראש עליה! ובבוקר, הן הפכו לאבן אחת."`] },
+    p3: { n: 3, next: 'p4', art: () => S.night() + A.ladder(200, 250, 210, 0, 60) + A.dunes(236) + A.angel(166, 200, .6) + A.angel(236, 140, .55, { flip: true }) + A.angel(176, 80, .5) + A.hero(330, 250, .6, { wow: true }),
+      t: [`יעקב חלם: [[סולם]] מוצב בארץ, וראשו מגיע השמיימה. ומלאכים עולים ויורדים בו.`, `וה' עמד עליו ואמר: "אני איתך, [[ושמרתיך]] בכל אשר תלך."`, `יעקב התעורר: "[[אכן]] יש ה' במקום הזה, ואני לא ידעתי!"`] },
+    p4: { n: 4, next: 'p5', art: () => S.field() + A.well(230, 230, 1.1) + A.bigstone(120, 236, 1) + A.young(170, 244, .8, Object.assign({ out: true }, { robe: '#2f5fa8' })) + A.woman(330, 244, .8, { dress: '#ff9f1c', scarf: '#3a8ee0' }) + A.sheep(300, 252, .8),
+      t: [`בחרן, ליד באר, היתה אבן ענקית. רק כל הרועים ביחד יכלו להזיז אותה.`, `ואז הגיעה רחל עם הכבשים, ויעקב הזיז את האבן לבד! בקלות, כמו שמוציאים פקק מבקבוק.`] },
+    p5: { n: 5, next: 'p6', art: () => S.field() + A.sheep(60, 240, .9) + A.sheep(110, 246, .9) + A.sheep(300, 246, .9) + A.young(200, 244, .82, { robe: '#2f5fa8', staff: true }) + A.hero(250, 250, .55),
+      t: [`יעקב עבד אצל לבן, אבא של רחל, שבע שנים, כדי להתחתן איתה.`, `"שבע שנים?!" {נבהל|נבהלה} {H}. אבל התורה אומרת שהן היו בעיני יעקב "[[כימים אחדים]], [[באהבתו]] אותה".`, `{H} {חשב|חשבה} על שבועיים עד יום ההולדת, {והתבייש|והתביישה} קצת.`] },
+    p6: { n: 6, ask: 'מה {H} {היה עושה|הייתה עושה} במקום יעקב?', choices: [{ t: 'לכעוס ולעזוב', to: 'pA' }, { t: 'להמשיך לעבוד ביושר', to: 'pB' }],
+      art: () => S.night() + A.dunes(214) + A.elder(130, 244, .8, { robe: '#7a5a3a', beard: '#9a9a9a' }) + A.young(250, 244, .8, { robe: '#2f5fa8', out: true }) + A.hero(330, 250, .55, { wow: true }),
+      t: [`אבל לבן [[רימה]]! בחתונה הוא נתן ליעקב את לאה, האחות הגדולה, במקום רחל. "תעבוד עוד שבע שנים," אמר.`] },
+    pA: { n: 7, next: 'p7', art: () => S.field() + A.young(200, 244, .82, { robe: '#2f5fa8' }) + A.hero(110, 248, .7),
+      t: [`"הייתי כועס, ועוזב!" {אמר|אמרה} {H}.`, `"גם לי היה קשה," הודה יעקב. "אבל ה' רואה את הכל. אני אמשיך לעבוד ביושר, גם כשאחרים לא."`] },
+    pB: { n: 7, next: 'p7', art: () => S.field() + A.young(200, 244, .82, { robe: '#2f5fa8' }) + A.hero(110, 248, .7, { cheer: true }),
+      t: [`"להמשיך ביושר," {אמר|אמרה} {H}.`, `יעקב הנהן: "לבן מרמה, אבל אני לא אהפוך לרמאי. ה' יעזור." וה' באמת עזר, ויעקב הצליח מאוד.`] },
+    p7: { n: 8, next: 'quiz', art: () => A.room('night') + A.hero(150, 236, .9, { wave: true }) + A.woman(270, 236, .9, { apron: true }),
+      t: [`ללאה נולד בן, והיא קראה לו יהודה: "[[הפעם אודה]] את ה'." כלומר: הפעם אגיד תודה.`, `ווּש! {H} {חזר|חזרה} הביתה {ורץ|ורצה} לאמא. "תודה," {אמר|אמרה}. "על מה?" שאלה אמא. "סתם. על הכל."`] }
+  },
+  quiz: [{ q: 'מה ראה יעקב בחלום?', a: ['סולם ומלאכים עולים ויורדים', 'שבע פרות', 'כוכבים'], ok: 0 },
+    { q: 'כמה זמן היו שבע השנים בעיני יעקב?', a: ['נצח', 'כמו ימים אחדים', 'כמו שבוע'], ok: 1, why: 'כי אהב את רחל.' },
+    { q: 'למה לאה קראה לבנה יהודה?', a: ['כי הוא היה חזק', 'כדי להודות לה\'', 'על שם סבא'], ok: 1, why: '"הפעם אודה את ה\'".' }],
+  journal: 'על מה {אתה רוצה|את רוצה} להגיד תודה היום? {כתוב|כתבי} לפחות שלושה דברים.',
+  fact: 'אנחנו נקראים "יהודים" על שם יהודה, ושם יהודה בא מ"תודה". יהודי הוא מי שיודע להגיד תודה!',
+  table: ['איך יעקב נשאר ישר, למרות שלבן רימה אותו?', 'למה לחכות למשהו שאוהבים נראה פתאום קצר?']
+});
+
+ADV.push({ k: 'vayishlach', p: 'וישלח', title: '{H} ויעקב בלילה', sub: 'איך עושים שלום', total: 7,
+  pages: {
+    cover: { next: 'p1', art: () => S.desert() + A.young(170, 240, .8, Object.assign({ out: true }, { robe: '#2f5fa8' })) + A.young(230, 240, .8, Object.assign({ out: true, flip: true }, ESAV)) + A.sparkles([[200, 100, 10]]) + A.hero(320, 248, .66, { cheer: true }) },
+    p1: { n: 1, next: 'p2', art: () => S.home('night', { grumpy: true }),
+      t: [`{H} {רב|רבה} עם {חבר טוב|חברה טובה} בהפסקה, ועכשיו הם לא מדברים. "{הוא התחיל|היא התחילה}!" {אמר|אמרה} {לעצמו|לעצמה}. אבל בפנים, היה {לו|לה} עצוב.`, `{הוא|היא} {פתח|פתחה} את פרשת וישלח. ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => S.desert() + A.young(240, 244, .8, { robe: '#2f5fa8', out: true }) + A.young(110, 244, .7, { robe: '#8a6a3a', staff: true }) + A.hero(320, 250, .6, { wow: true }),
+      t: [`"עשו מגיע!" אמרו השליחים, "ואיתו ארבע מאות איש!"`, `יעקב פחד. אבל הוא לא [[נבהל]] וברח. הוא עשה שלושה דברים: שלח לעשו [[מנחה]], כלומר מתנה. התפלל לה'. והתכונן, למקרה שיצטרך להגן על המשפחה.`] },
+    p3: { n: 3, ask: 'איזו מתנה {H} {היה שולח|הייתה שולחת}?', choices: [{ t: 'הרבה עדרים, אחד אחרי השני', to: 'pA' }, { t: 'מכתב עם מילים טובות', to: 'pB' }],
+      art: () => S.desert() + A.goat(60, 240, 1.1) + A.sheep(130, 246, 1.1) + A.camel(220, 240, .65) + A.donkey(320, 244, 1),
+      t: [`יעקב בחר עיזים, כבשים, גמלים, פרות וחמורים. הוא שלח אותם בקבוצות, עם רווח בין קבוצה לקבוצה.`] },
+    pA: { n: 4, next: 'p4', art: () => S.desert() + A.goat(80, 240, 1) + A.sheep(160, 246, 1) + A.young(260, 244, .8, { robe: '#2f5fa8' }) + A.hero(340, 250, .6),
+      t: [`"בדיוק כמו יעקב!" {אמר|אמרה} {H}.`, `"למה ברווחים?" {שאל|שאלה}. יעקב הסביר: "כדי שעשו יפגוש עוד מתנה, ועוד מתנה, והכעס שלו יירגע לאט לאט."`] },
+    pB: { n: 4, next: 'p4', art: () => S.desert() + A.scroll(160, 220, 1.6) + A.young(260, 244, .8, { robe: '#2f5fa8' }) + A.hero(90, 250, .66),
+      t: [`"מילים טובות זה גם מתנה," אמר יעקב. "באמת שלחתי לו גם מילים: 'כה אמר עבדך יעקב'. דיברתי אליו בכבוד."`, `"לפעמים," הוסיף, "מילה רכה מרככת לב קשה."`] },
+    p4: { n: 5, next: 'p5', art: () => S.night() + A.dunes(214) + A.angel(140, 240, 1) + A.young(240, 246, .85, { robe: '#2f5fa8', out: true, flip: true }) + `<g transform="translate(330 232)"><path d="M-8 0 Q-12 -14 -6 -20 H6 Q12 -14 8 0Z" fill="#c0533a"/><path d="M8 0 q10 -8 16 0" fill="#c0533a"/></g>`,
+      t: [`בלילה, יעקב חזר לבד לעבור את הנחל, כדי להביא [[פכים]] קטנים ששכח. "גם דבר קטן שה' נתן לי, חשוב לי," אמר.`, `ושם, בחושך, נאבק איתו מלאך עד הבוקר. יעקב ניצח, אבל נפגע בירך. "מה שמך?" שאל המלאך. "יעקב." "לא עוד יעקב. [[ישראל]], כי ניצחת."`] },
+    p5: { n: 6, next: 'p6', art: () => S.desert() + A.glow(200, 160, 100) + A.young(178, 244, .9, Object.assign({ out: true }, { robe: '#2f5fa8' })) + A.young(222, 244, .9, Object.assign({ out: true, flip: true }, ESAV)) + A.sparkles([[200, 60, 10], [140, 90, 7], [260, 90, 7]]) + A.hero(340, 250, .6, { cheer: true }),
+      t: [`בבוקר יעקב ראה את עשו. הוא השתחווה שבע פעמים. ועשו... רץ לקראתו, [[חיבק]] אותו, ונישק אותו. והם בכו ביחד.`, `{H} {הרגיש|הרגישה} דמעות בעיניים. המתנות, התפילה והמילים הטובות: הכל עבד.`] },
+    p6: { n: 7, next: 'quiz', art: () => A.room('rainbow') + A.hero(160, 236, .9, { book: true }),
+      t: [`ווּש! {H} {לקח|לקחה} דף {וכתב|וכתבה}: "סליחה שצעקתי. {אתה חבר טוב|את חברה טובה} שלי."`, `{הוא|היא} {צירף|צירפה} את הסוכריה הכי טובה מהמגירה. "מתנה, תפילה, ומילים טובות," {חשב|חשבה}. "כמו יעקב."`] }
+  },
+  quiz: [{ q: 'אילו שלושה דברים עשה יעקב לפני הפגישה עם עשו?', a: ['ברח, התחבא ובכה', 'מתנה, תפילה והכנה', 'צעק, כעס ונלחם'], ok: 1 },
+    { q: 'למה יעקב חזר לבד בלילה?', a: ['להביא פכים קטנים ששכח', 'לישון', 'לחפש את עשו'], ok: 0, why: 'גם דברים קטנים חשובים.' },
+    { q: 'איזה שם חדש קיבל יעקב?', a: ['אברהם', 'ישראל', 'יוסף'], ok: 1 }],
+  journal: 'עם מי {אתה רוצה|את רוצה} לעשות שלום? איזו "מתנה" או מילה טובה {תוכל|תוכלי} לתת?',
+  fact: 'בגלל המאבק עם המלאך, שבו יעקב נפגע בירך, אנחנו לא אוכלים עד היום את "גיד הנשה".',
+  table: ['למה יעקב שלח את המתנות ברווחים?', 'מה יותר קשה: להגיד סליחה, או לסלוח?']
+});
+// Vayeshev, Miketz, Vayigash, Vayechi.
+const BROS = ['#6b8a3a', '#a8443a', '#3a6b8a', '#8a6a3a', '#6b4a8a'];
+ADV.push({ k: 'vayeshev', p: 'וישב', title: '{H} והכותונת של יוסף', sub: 'קנאה, ומה שה\' רואה', total: 8,
+  pages: {
+    cover: { next: 'p1', art: () => S.field() + A.young(200, 240, .95, { robe: 'url(#pCoat)', out: true }) + A.sheaf(80, 236, 1) + A.sheaf(320, 236, 1) + A.hero(130, 248, .62, { wow: true }) },
+    p1: { n: 1, next: 'p2', art: () => A.room('night') + A.sib(150, 236, .9, { cheer: true }) + A.hero(270, 236, .9, { grumpy: true, flip: true }),
+      t: [`{S} <קיבל|קיבלה> אופניים חדשים. {H} {הרגיש|הרגישה} משהו חם ולא נעים בבטן. "למה <לו|לה> ולא לי?"`, `{הוא|היא} {פתח|פתחה} את פרשת וישב. ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => S.field() + A.young(200, 244, 1, { robe: 'url(#pCoat)', out: true }) + A.elder(90, 244, .85, Object.assign({ give: true }, YAAKOV)) + A.young(310, 246, .7, { robe: BROS[0] }) + A.young(350, 246, .7, { robe: BROS[1] }),
+      t: [`יעקב אהב את יוסף במיוחד, ונתן לו [[כותונת פסים]] יפה. האחים ראו, והלב שלהם התמלא קנאה.`, `ואז יוסף סיפר חלומות: אלומות האחים [[משתחוות]] לאלומה שלו. השמש, הירח ואחד עשר כוכבים משתחווים לו.`, `"הוא חושב שהוא מלך עלינו?" כעסו האחים.`] },
+    p3: { n: 3, ask: 'מה {H} {היה אומר|הייתה אומרת} לאחים?', choices: [{ t: '"עצרו! הוא אח שלכם!"', to: 'pA' }, { t: 'לחפש את ראובן, שיעזור', to: 'pB' }],
+      art: () => S.desert() + `<ellipse cx="200" cy="230" rx="50" ry="14" fill="#5c3a20"/>` + BROS.map((c, k) => A.young(60 + k * 30 + (k > 2 ? 160 : 0), 240, .62, { robe: c, out: k === 1 })).join('') + A.hero(200, 210, .5, { wow: true }),
+      t: [`יעקב שלח את יוסף לבדוק מה שלום האחים. הם ראו אותו מרחוק: "הנה בעל החלומות!"`, `הם הורידו ממנו את הכותונת והשליכו אותו [[לבור]] ריק. {H} {עמד|עמדה} שם, {מבוהל|מבוהלת}.`] },
+    pA: { n: 4, next: 'p4', art: () => S.desert() + A.young(150, 244, .78, { robe: BROS[1] }) + A.young(230, 244, .78, { robe: '#5a7a9a' }) + A.hero(320, 248, .7, { cheer: true }),
+      t: [`"עצרו! הוא אח שלכם!" {צעק|צעקה} {H}.`, `ראובן, האח הגדול, שמע ואמר: "אל תשפכו דם. השאירו אותו בבור." בלב, הוא תכנן לחזור ולהציל אותו. ויהודה אמר: "מה נרוויח אם נפגע באח שלנו?"`] },
+    pB: { n: 4, next: 'p4', art: () => S.desert() + A.young(220, 244, .8, { robe: '#5a7a9a', out: true }) + A.hero(120, 248, .7, { wave: true }),
+      t: [`{H} {רץ|רצה} אל ראובן, האח הגדול. "ראובן, תעזור!"`, `ראובן אמר לאחים: "אל תפגעו בו. השאירו אותו בבור." בלב, הוא תכנן לחזור ולהציל אותו. אבל הוא הלך, ולא הספיק.`] },
+    p4: { n: 5, next: 'p5', art: () => S.desert() + A.pyramid(340, 196, .5) + A.camel(110, 236, .7, { bag: true }) + A.young(200, 240, .7, { robe: '#efe6d2' }) + A.camel(280, 240, .7, { bag: true }) + `<g opacity=".7">${A.sparkles([[110, 150, 5], [280, 150, 5]])}</g>`,
+      t: [`עברה שיירת [[ישמעאלים]] בדרך למצרים, והאחים מכרו את יוסף.`, `{H} {הריח|הריחה} משהו: [[בשמים]]! {הוא|היא} {נזכר|נזכרה} במה {שלמד|שלמדה} ברש"י: "בדרך כלל השיירות האלה סוחבות נפט מסריח. אבל הפעם, ה' דאג שיוסף יריח ריח טוב." גם ברגע הכי קשה, ה' איתו.`] },
+    p5: { n: 6, next: 'p6', art: () => S.palace() + A.young(160, 250, .85, YOSEF) + A.elder(260, 250, .8, { robe: '#d9a05b', beard: false, cloth: '#2f5fa8' }) + A.hero(340, 252, .55),
+      t: [`במצרים, יוסף היה עבד בבית של פוטיפר. וכל מה שעשה, הצליח. "ויהי ה' את יוסף," אומרת התורה.`, `אבל אשת פוטיפר [[העלילה]] עליו שקר, ויוסף נזרק לבית הסוהר.`] },
+    p6: { n: 7, next: 'p7', art: () => `<rect width="400" height="260" fill="#6b6255"/><path d="M0 60 H400 M0 120 H400 M0 180 H400" stroke="#4a4238" stroke-width="3"/><rect x="290" y="40" width="70" height="50" fill="#2a2620"/><path d="M305 40 V90 M325 40 V90 M345 40 V90" stroke="#888" stroke-width="4"/><rect y="220" width="400" height="40" fill="#544b40"/>` + A.young(120, 246, .78, { robe: '#d9cbb0' }) + A.young(200, 246, .78, { robe: '#f2c94c' }) + A.young(290, 246, .8, { robe: '#efe6d2', out: true }) + A.hero(360, 250, .5),
+      t: [`בבית הסוהר, יוסף ראה שני אסירים, שר המשקים ושר האופים, עם פנים עצובות. "[[מדוע]] פניכם רעים היום?" שאל.`, `{H} {התפלא|התפלאה}: "יוסף בעצמו בכלא, ועדיין אכפת לו מאחרים!"`, `הם סיפרו חלומות, ויוסף פתר אותם. "לא אני," אמר. "[[הלוא]] לאלוקים פתרונים."`] },
+    p7: { n: 8, next: 'quiz', art: () => A.room('rainbow') + A.sib(140, 236, .9, { cheer: true }) + A.hero(260, 236, .9, { wave: true, flip: true }),
+      t: [`ווּש! {H} {חזר|חזרה} הביתה. התחושה החמה והלא נעימה עוד הייתה שם, אבל עכשיו {ידע|ידעה} את השם שלה: קנאה.`, `"{S}," {אמר|אמרה}, "האופניים <שלך|שלך> ממש יפים. <תלמד|תלמדי> אותי לרכוב עליהם?"`, `<הוא|היא> <חייך|חייכה>. והקנאה התחילה להתמוסס.`] }
+  },
+  quiz: [{ q: 'מה גרם לאחים לקנא ביוסף?', a: ['הכותונת והחלומות', 'שהוא היה גבוה', 'שהוא שר יפה'], ok: 0 },
+    { q: 'מה היה מיוחד בשיירה שלקחה את יוסף?', a: ['היא נסעה מהר', 'היא נשאה בשמים ריחניים', 'היו בה פילים'], ok: 1, why: 'ה\' דאג ליוסף גם ברגע קשה.' },
+    { q: 'מה שאל יוסף את האסירים?', a: ['"מה השעה?"', '"מדוע פניכם רעים היום?"', '"מתי יוצאים?"'], ok: 1, why: 'גם בכלא, הוא שם לב לאחרים.' }],
+  journal: 'מתי {הרגשת|הרגשת} קנאה? מה {יכול|יכולה} לעזור {לך|לך} בפעם הבאה?',
+  fact: 'חנוכה חל בדרך כלל בשבוע של פרשת וישב או מקץ: שתי פרשות על אור שמגיע אחרי חושך.',
+  table: ['איך קנאה קטנה יכולה להפוך לדבר גדול?', 'למה יוסף אמר "לא אני, אלוקים פותר"?']
+});
+
+ADV.push({ k: 'miketz', p: 'מקץ', title: '{H} בארמון של פרעה', sub: 'מי מקבל את הקרדיט?', total: 8,
+  pages: {
+    cover: { next: 'p1', art: () => S.palace() + A.pharaoh(130, 250, .85) + A.young(250, 250, .85, Object.assign({ point: true }, YOSEF)) + A.hero(330, 252, .6, { wow: true }) },
+    p1: { n: 1, next: 'p2', art: () => A.room('night') + A.hero(190, 236, .95, { book: true }),
+      t: [`{H} {עשה|עשתה} עבודה בקבוצה עם עוד שלושה ילדים. המורה אמרה: "מצוין! מי עשה את החלק הזה?"`, `{H} כמעט {אמר|אמרה}: "אני!" למרות שעשו את זה ביחד. {הוא|היא} {פתח|פתחה} את פרשת מקץ. ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => A.sky('gDay') + A.hill(200, '#9fd36a', '#7fc05a') + [[60, 200], [120, 206], [180, 200]].map(([x, y]) => A.cow(x, y, .5)).join('') + [[250, 240], [310, 246], [370, 240]].map(([x, y]) => A.cow(x, y, .5, { thin: true })).join('') + A.hero(220, 256, .5, { wow: true }),
+      t: [`פרעה, מלך מצרים, חלם: שבע פרות שמנות עלו מהיאור. ואחריהן שבע פרות רזות, שבלעו את השמנות, ונשארו רזות!`, `כל החכמים של מצרים לא ידעו מה זה אומר. ואז שר המשקים נזכר: "יש בכלא נער עברי, שפותר חלומות!"`] },
+    p3: { n: 3, next: 'p4', art: () => S.palace() + A.pharaoh(120, 250, .85) + A.young(260, 250, .85, Object.assign({ out: true }, YOSEF)) + A.hero(340, 252, .55),
+      t: [`הביאו את יוסף, מגולח ובבגדים חדשים. "שמעתי שאתה פותר חלומות," אמר פרעה.`, `"[[בלעדי]]," ענה יוסף. "זה לא אני. אלוקים ייתן לפרעה תשובה טובה."`, `{H} {הרגיש|הרגישה} משהו נוגע בלב. יוסף יכול היה לקחת את כל הכבוד לעצמו. אבל הוא לא לקח.`] },
+    p4: { n: 4, next: 'p5', art: () => S.desert() + A.granary(310, 230, 1) + A.granary(220, 232, .8) + [[50, 240], [100, 244], [150, 240]].map(([x, y]) => A.sheaf(x, y, .8)).join('') + A.young(120, 254, .5, YOSEF),
+      t: [`"שבע שנות שובע, ואחריהן שבע שנות רעב," הסביר יוסף. "צריך לאסוף אוכל עכשיו, לשנים הקשות."`, `פרעה מינה את יוסף [[למשנה]] למלך, וקרא לו "צפנת פענח". יוסף בנה [[אסמים]] ענקיים, ומילא אותם חיטה.`] },
+    p5: { n: 5, ask: 'מה {H} {חושב|חושבת} שיוסף צריך לעשות?', choices: [{ t: 'לגלות להם מיד: "אני יוסף!"', to: 'pA' }, { t: 'לבדוק קודם אם הם השתנו', to: 'pB' }],
+      art: () => S.palace() + A.young(200, 250, .9, YOSEF) + BROS.slice(0, 4).map((c, k) => A.young(60 + k * 40 + (k > 1 ? 200 : 0), 252, .6, { robe: c })).join('') + A.hero(140, 254, .45, { wow: true }),
+      t: [`הרעב הגיע, וגם לארץ כנען. עשרה אחים ירדו למצרים לקנות אוכל, [[והשתחוו]] לשליט: ליוסף! בדיוק כמו בחלום.`, `יוסף הכיר אותם מיד. אבל הם לא הכירו אותו.`] },
+    pA: { n: 6, next: 'p6', art: () => S.palace() + A.young(200, 250, .9, YOSEF) + A.hero(320, 252, .6),
+      t: [`"תגיד להם עכשיו!" {לחש|לחשה} {H}.`, `יוסף הסתכל {עליו|עליה}: "אני רוצה. כל כך. אבל קודם אני צריך לדעת: האם הם עדיין יכולים לפגוע באח? או שהם השתנו?"`] },
+    pB: { n: 6, next: 'p6', art: () => S.palace() + A.young(200, 250, .9, YOSEF) + A.hero(320, 252, .6, { cheer: true }),
+      t: [`"אולי קודם לבדוק אם הם השתנו?" {לחש|לחשה} {H}.`, `יוסף הנהן: "בדיוק. אני צריך לדעת אם הם ישמרו על בנימין, האח הצעיר, כמו שלא שמרו עליי."`] },
+    p6: { n: 7, next: 'p7', art: () => S.desert() + A.donkey(90, 244, 1) + A.donkey(300, 244, 1, { flip: true }) + A.young(200, 248, .8, { robe: '#5a7a9a', out: true }) + `<g transform="translate(150 214)"><path d="M-8 0 L8 0 L6 -16 Q10 -24 0 -26 Q-10 -24 -6 -16Z" fill="#f2c94c"/></g>`,
+      t: [`יוסף החביא [[גביע]] כסף בשק של בנימין, ואז "מצא" אותו: "בנימין יישאר עבד אצלי! כל השאר, לכו הביתה."`, `אבל האחים קרעו את הבגדים, וכולם חזרו ביחד. אף אחד לא הסכים להשאיר את בנימין לבד.`, `"הם השתנו," {לחש|לחשה} {H}. "הם באמת השתנו!"`] },
+    p7: { n: 8, next: 'quiz', art: () => A.room('rainbow') + A.hero(190, 236, .95, { cheer: true }),
+      t: [`ווּש! למחרת בכיתה, המורה שאלה שוב: "מי עשה את החלק הזה?"`, `{H} {קם|קמה}: "עשינו את זה ביחד, כל הקבוצה. כל אחד תרם משהו."`, `{הוא|היא} {הרגיש|הרגישה} {גבוה|גבוהה} מאי פעם.`] }
+  },
+  quiz: [{ q: 'מה ענה יוסף לפרעה כששאל אם הוא פותר חלומות?', a: ['"כן, אני הכי טוב"', '"בלעדי, אלוקים יענה"', '"אולי"'], ok: 1, why: 'יוסף נתן את הכבוד לה\'.' },
+    { q: 'מה סימלו שבע הפרות הרזות?', a: ['שבע שנות רעב', 'שבעה ימים', 'שבעה אחים'], ok: 0 },
+    { q: 'איך יוסף בדק אם האחים השתנו?', a: ['שאל אותם', 'החביא גביע בשק של בנימין', 'שלח מכתב'], ok: 1, why: 'וכולם חזרו בשביל בנימין.' }],
+  journal: 'מתי מישהו אחר {עזר|עזר} {לך|לך} להצליח? איך {תוכל|תוכלי} להגיד {לו|לו} תודה?',
+  fact: 'פרעה קרא ליוסף "צפנת פענח": מי שמגלה דברים נסתרים.',
+  table: ['למה יוסף אמר "בלעדי", ולא לקח את הכבוד?', 'איך יודעים שמישהו באמת השתנה?']
+});
+
+ADV.push({ k: 'vayigash', p: 'ויגש', title: '{H} ו"אני יוסף"', sub: 'לעמוד בשביל מישהו אחר', total: 7,
+  pages: {
+    cover: { next: 'p1', art: () => S.desert() + A.pyramid(330, 196, .5) + A.wagon(120, 236, .8, { load: true }) + A.young(230, 240, .8, Object.assign({ out: true }, YOSEF)) + A.hero(300, 248, .62, { cheer: true }) },
+    p1: { n: 1, next: 'p2', art: () => A.room('night') + A.hero(190, 236, .95, { grumpy: true }),
+      t: [`היום בהפסקה, האשימו את דני, ילד חדש בכיתה, בשבירת חלון. {H} {ידע|ידעה} שזה לא הוא. אבל {שתק|שתקה}. "זה לא העניין שלי," {אמר|אמרה} {לעצמו|לעצמה}.`, `{הוא|היא} {פתח|פתחה} את פרשת ויגש. ווּש!`] },
+    p2: { n: 2, ask: 'מה {H} {היה עושה|הייתה עושה} במקום יהודה?', choices: [{ t: 'לעמוד ולדבר, גם אם מפחיד', to: 'pA' }, { t: 'לשתוק, כדי לא להסתבך', to: 'pB' }],
+      art: () => S.palace() + A.young(260, 250, .9, YOSEF) + A.young(150, 250, .85, { robe: BROS[1], out: true }) + A.hero(60, 252, .55, { wow: true }),
+      t: [`"[[ויגש]] אליו יהודה." יהודה התקרב אל המושל החזק של מצרים, בלי פחד.`, `"אני [[ערב]] לנער," אמר. "הבטחתי לאבא שלי שאשמור על בנימין. קח אותי לעבד, במקומו."`] },
+    pA: { n: 3, next: 'p3', art: () => S.palace() + A.young(160, 250, .85, { robe: BROS[1] }) + A.hero(260, 252, .7, { cheer: true }),
+      t: [`"לעמוד ולדבר," {אמר|אמרה} {H}. "גם אם מפחיד."`, `יהודה הסתכל {עליו|עליה}: "נכון. מי שיכול לעזור, ושותק, הוא קצת שותף. ערבות זה: אני אחראי גם עליך."`] },
+    pB: { n: 3, next: 'p3', art: () => S.palace() + A.young(160, 250, .85, { robe: BROS[1] }) + A.hero(260, 252, .7),
+      t: [`"אולי לשתוק? זה מסוכן," {אמר|אמרה} {H}.`, `יהודה חייך בעצב: "פעם, כשמכרנו את יוסף, אני שתקתי, ואפילו הצעתי למכור אותו. מאז אני יודע: מי שיכול לעזור ושותק, הוא קצת שותף."`] },
+    p3: { n: 4, next: 'p4', art: () => S.palace() + A.glow(200, 160, 110) + A.young(200, 250, .95, Object.assign({ out: true }, YOSEF)) + A.young(80, 252, .65, { robe: BROS[0] }) + A.young(320, 252, .65, { robe: BROS[1], flip: true }),
+      t: [`יוסף לא יכל להתאפק יותר. הוא הוציא את כולם, ובכה בקול: "אני יוסף! [[העוד]] אבי חי?"`, `האחים נבהלו. אבל יוסף אמר: "אל תצטערו. לא אתם שלחתם אותי לכאן, אלא האלוקים, כדי להציל חיים."`, `{H} {הבין|הבינה}: יוסף סלח. באמת, מכל הלב.`] },
+    p4: { n: 5, next: 'p5', art: () => S.desert() + A.wagon(110, 236, .9, { load: true }) + A.wagon(270, 242, .9, { load: true }) + A.hero(360, 250, .55),
+      t: [`יוסף שלח [[עגלות]] להביא את יעקב. כשהאחים אמרו ליעקב שיוסף חי, הוא לא האמין.`, `אבל אז ראה את העגלות, ו"ותחי רוח יעקב". "{אתה יודע|את יודעת} למה דווקא עגלות?" {שאל|שאלה} {H} את {עצמו|עצמה}. רש"י מסביר: בעברית "עגלה" מזכירה את "עגלה ערופה", הנושא האחרון שיעקב ויוסף למדו ביחד לפני שנפרדו. זה היה סימן סודי!`] },
+    p5: { n: 6, next: 'p6', art: () => S.desert() + A.glow(200, 160, 100) + A.elder(170, 246, .9, Object.assign({ out: true }, YAAKOV)) + A.young(232, 246, .85, Object.assign({ out: true, flip: true }, YOSEF)) + A.sparkles([[200, 70, 10]]) + A.hero(330, 250, .55),
+      t: [`יעקב ירד למצרים עם כל המשפחה: שבעים נפש. יוסף רץ לקראתו, נפל על צווארו, ובכה.`, `ויעקב? באותו רגע הוא קרא "[[שמע]] ישראל". את כל האהבה הגדולה שהרגיש, הוא נתן קודם לה'.`] },
+    p6: { n: 7, next: 'quiz', art: () => A.room('rainbow') + A.hero(150, 236, .9, { wave: true }) + A.young(270, 236, .7, { robe: '#3a8ee0', out: true, flip: true }),
+      t: [`ווּש! למחרת, {H} {ניגש|ניגשה} למורה. "המורה, זה לא היה דני. ראיתי מה קרה."`, `דני הסתכל על {H} כאילו {הוא|היא} {גיבור|גיבורה}. "תודה," לחש. ו{H} {הרגיש|הרגישה} קצת כמו יהודה.`] }
+  },
+  quiz: [{ q: 'מה הציע יהודה ליוסף?', a: ['כסף', 'להיות עבד במקום בנימין', 'לברוח'], ok: 1, why: '"כי עבדך ערב את הנער".' },
+    { q: 'מה אמר יוסף כשהתגלה?', a: ['"אני יוסף! העוד אבי חי?"', '"אתם בעונש"', '"לכו מכאן"'], ok: 0 },
+    { q: 'כמה נפשות ירדו עם יעקב למצרים?', a: ['שבעים', 'עשר', 'אלף'], ok: 0 }],
+  journal: 'מתי {ראית|ראית} שמישהו צריך שיעמדו לצדו? מה {תוכל|תוכלי} לעשות בפעם הבאה?',
+  fact: 'כל עם ישראל, מיליוני יהודים, התחיל משבעים אנשים שירדו למצרים עם יעקב!',
+  table: ['מה זה "ערבות"? מה הקשר ל"כל ישראל ערבים זה לזה"?', 'איך יוסף הצליח לסלוח לאחים?']
+});
+
+ADV.push({ k: 'vayechi', p: 'ויחי', title: '{H} והברכה של יעקב', sub: 'כל אחד מיוחד', total: 7,
+  pages: {
+    cover: { next: 'p1', art: () => A.room('night') + A.candles(110, 180, .9) + A.elder(230, 244, .85, { kippah: true, robe: '#3b4a6b', beard: '#4a3426', out: true }) + A.hero(310, 246, .75, { cheer: true }) },
+    p1: { n: 1, next: 'p2', art: () => A.room('night') + `<rect x="40" y="170" width="140" height="90" fill="#fff"/><path d="M40 170 H180" stroke="#ffd23f" stroke-width="5"/>` + A.candles(110, 172, .9) + A.elder(250, 246, .9, { kippah: true, robe: '#3b4a6b', beard: '#4a3426', out: true }) + A.hero(330, 250, .7),
+      t: [`בליל שבת, אבא שם ידיים על הראש של {H}, ובירך: "[[ישימך]] אלוקים {כאפרים וכמנשה|כשרה, רבקה, רחל ולאה}."`, `"אבא, למה {מברכים אותי|את חיים מברכים} כאפרים וכמנשה, ולא כאברהם, יצחק ויעקב?" {שאל|שאלה} {H}. אבא חייך: "{תקרא|תקראי} בפרשה." ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => S.tentIn() + A.glow(200, 120, 100) + A.elder(200, 246, .95, Object.assign({ out: true }, YAAKOV, { beard: '#ddd' })) + A.young(320, 248, .8, YOSEF) + A.haim(130, 248, .6) + A.haim(260, 248, .6, { flip: true }) + A.hero(50, 250, .55),
+      t: [`יעקב היה זקן וחולה. יוסף הביא אליו את שני בניו: מנשה, הגדול, ואפרים, הצעיר.`, `יוסף העמיד את מנשה ליד יד ימין של יעקב, ואת אפרים ליד יד שמאל. אבל יעקב... [[שיכל]] את ידיו! שם את יד ימין על אפרים, הצעיר.`] },
+    p3: { n: 3, ask: 'למה {H} {חושב|חושבת} שיעקב עשה את זה?', choices: [{ t: 'כי אפרים יהיה גדול יותר', to: 'pA' }, { t: 'כי לכל אחד יש תפקיד אחר', to: 'pB' }],
+      art: () => S.tentIn() + A.glow(200, 120, 100) + A.elder(200, 246, .95, Object.assign({ out: true }, YAAKOV, { beard: '#ddd' })) + A.haim(130, 248, .6) + A.haim(260, 248, .6, { flip: true }) + A.hero(340, 250, .6, { wow: true }),
+      t: [`"לא כן, אבי," אמר יוסף. "זה הבכור!"`, `"[[ידעתי]], בני, ידעתי," ענה יעקב.`] },
+    pA: { n: 4, next: 'p4', art: () => S.tentIn() + A.elder(200, 246, .95, Object.assign({}, YAAKOV, { beard: '#ddd' })) + A.hero(320, 250, .7),
+      t: [`"כי אפרים יהיה גדול יותר?" {ניחש|ניחשה} {H}.`, `"נכון," אמר יעקב. "אבל גם מנשה יהיה גדול. אין כאן מי שטוב ומי שרע. לכל אחד יש דרך משלו, וה' צריך את שניהם."`] },
+    pB: { n: 4, next: 'p4', art: () => S.tentIn() + A.elder(200, 246, .95, Object.assign({}, YAAKOV, { beard: '#ddd' })) + A.hero(320, 250, .7, { cheer: true }),
+      t: [`"כי לכל אחד יש תפקיד אחר?" {ניחש|ניחשה} {H}.`, `יעקב חייך: "בדיוק. ובכל זאת, הם אחים שלא רבו מי יהיה ראשון. לכן מברכים את כל הילדים: שתהיו כמו אפרים ומנשה."`] },
+    p4: { n: 5, next: 'p5', art: () => S.tentIn() + A.lion(70, 248, .6) + `<g transform="translate(170 230)"><path d="M-30 0 L30 0 L20 14 L-20 14Z" fill="#8a5a32"/><path d="M0 0 V-40 L22 -10Z" fill="#fff"/></g>` + A.scroll(250, 210, 1.2) + `<g transform="translate(340 240)">${A.goat(0, 0, .9)}</g>` + A.hero(200, 254, .5, { wow: true }),
+      t: [`ואז יעקב בירך את כל שנים עשר בניו. וכל ברכה הייתה אחרת!`, `יהודה: [[גור אריה]], מלך. זבולון: ליד הים, סוחר בספינות. יששכר: לומד תורה. נפתלי: מהיר כמו [[אילה]]. "כמו שבט ישראל," {חשב|חשבה} {H}, "כל אחד עם הכוח {שלו|שלו}."`] },
+    p5: { n: 6, next: 'p6', art: () => S.palace() + A.young(200, 250, .9, Object.assign({ out: true }, YOSEF)) + BROS.slice(0, 4).map((c, k) => A.young(60 + k * 40 + (k > 1 ? 200 : 0), 252, .6, { robe: c })).join('') + A.hero(150, 254, .45),
+      t: [`אחרי שיעקב נפטר, האחים פחדו: "אולי עכשיו יוסף ינקום בנו?"`, `אבל יוסף בכה, ואמר: "אתם [[חשבתם]] עליי רעה. אלוקים חשב אותה לטובה." והוא המשיך לדאוג להם ולילדים שלהם.`] },
+    p6: { n: 7, next: 'quiz', art: () => A.room('night') + A.glow(250, 150, 110) + A.elder(220, 246, .95, { kippah: true, robe: '#3b4a6b', beard: '#4a3426', out: true }) + A.hero(300, 250, .8, { cheer: true }) + A.sparkles([[260, 70, 9], [190, 80, 7]]),
+      t: [`ווּש! זה היה שוב ליל שבת. אבא שם ידיים על הראש של {H}, ו{H} {הקשיב|הקשיבה} לכל מילה.`, `"עכשיו אני {מבין|מבינה}," {לחש|לחשה}. "שאהיה אני. {ושאהיה טוב|ושאהיה טובה} עם האחים שלי."`, `וכל המשפחה קראה ביחד: "[[חזק]], חזק, ונתחזק!" סיימנו את ספר בראשית!`] }
+  },
+  quiz: [{ q: 'על מי שם יעקב את יד ימין?', a: ['מנשה', 'אפרים', 'יוסף'], ok: 1, why: 'הוא שיכל את ידיו.' },
+    { q: 'למי נמשל יהודה בברכה?', a: ['לגור אריה', 'לנשר', 'לדג'], ok: 0 },
+    { q: 'מה אמר יוסף לאחים אחרי שיעקב נפטר?', a: ['"עכשיו אנקום"', '"אתם חשבתם רעה, אלוקים חשבה לטובה"', '"לכו הביתה"'], ok: 1 }],
+  journal: 'מה הכוח המיוחד {שלך|שלך}? {כתוב|כתבי} גם כוח מיוחד של כל אחד מהאחים {שלך|שלך}.',
+  fact: 'פרשת ויחי היא "פרשה סתומה": בספר התורה אין לפניה רווח, כמו שאר הפרשות.',
+  table: ['למה מברכים את הילדים דווקא שיהיו כמו אפרים ומנשה?', 'מה הכוח המיוחד של כל אחד מבני המשפחה שלנו?']
+});
+// Prateleira do Haim / da Ma'ayan: as 12 parashot de Bereshit, com estrelas nas que terminaram.
+{
+  const shelf = document.getElementById('shelf'), lib = document.getElementById('lib'), rd = document.getElementById('reader');
+  document.getElementById('hero').innerHTML = svg(A.sky('gNight') + A.stars(50, 200) + A.moon(330, 54, 22) + G('translate(-60 0)', A.ark(160, 120, .22)) + A.tent(300, 150, .22) + `<path d="M0 230 Q200 190 400 230 V260 H0Z" fill="#1b2f6e"/>` + A.glow(200, 160, 110) + A.hero(200, 236, 1.05, { book: true }) + A.sparkles([[120, 140, 8], [280, 130, 7], [150, 90, 5], [250, 80, 6]]));
+  const done = () => store.get(`${HERO.key}-done`, []);
+  function draw() {
+    const d = done(), nextK = (ADV.find(b => !d.includes(b.k)) || {}).k;
+    document.getElementById('prog').textContent = `${d.length} מתוך ${ADV.length} פרשות`;
+    document.getElementById('bar').style.width = (100 * d.length / ADV.length) + '%';
+    shelf.innerHTML = ADV.map((b, n) => `<article class="ep${d.includes(b.k) ? ' done' : ''}"><div class="cov">${svg(b.pages.cover.art())}${b.k === nextK ? '<span class="new">הבא בתור</span>' : ''}${d.includes(b.k) ? '<span class="star" aria-label="סיימתי">★</span>' : ''}</div>
+      <div class="meta"><span class="num">פרשה ${n + 1} · ${esc(b.p)}</span><h3>${esc(tpl(b.title))}</h3><p class="tag">${esc(tpl(b.sub))}</p><button class="read" type="button" data-open="${b.k}">${d.includes(b.k) ? 'לקרוא שוב' : 'לקריאה'}</button></div></article>`).join('');
+  }
+  let r = null;
+  const key = () => location.hash.slice(1), find = k => ADV.find(b => b.k === k);
+  const close = () => { r && r.destroy(); r = null; rd.hidden = true; rd.innerHTML = ''; lib.hidden = false; document.body.classList.remove('reading'); draw(); if (location.hash) history.replaceState(null, '', location.pathname); };
+  const open = (k, d) => {
+    const b = find(k); if (!b) return;
+    r && r.destroy();
+    lib.hidden = true; rd.hidden = false; document.body.classList.add('reading');
+    r = Reader2(rd, b, { id: d && d.book === k ? d.id : null, hist: d && d.book === k ? d.hist : null, onClose: close });
+    if (key() !== k) location.hash = k;
+  };
+  shelf.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) open(b.dataset.open); });
+  addEventListener('hashchange', () => { if (find(key())) { if (!r || rd.hidden) open(key()); } else if (!rd.hidden) close(); });
+  draw();
+  const h = window.claude?.hot;
+  const boot = d => { if (find(key())) open(key(), d); };
+  h?.ready ? h.ready(boot) : boot(h?.data);
+}
+}</script></body></html>

@@ -1,5 +1,6 @@
 // Desenhos para as histórias de Bereshit (usados pelos três filhos).
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5acd"/><stop offset="1" stop-color="#ffb07a"/></linearGradient>
 <pattern id="pCoat" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#e84a3c"/><rect y="7" width="40" height="7" fill="#f7d23c"/><rect y="14" width="40" height="6" fill="#3a8ee0"/><rect y="20" width="40" height="7" fill="#58b34a"/><rect y="27" width="40" height="6" fill="#8a4fc1"/><rect y="33" width="40" height="7" fill="#f39a2e"/></pattern>
 <pattern id="pNemes" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f2c94c"/><rect width="8" height="4" fill="#2f5fa8"/></pattern>
 <pattern id="pStone" width="30" height="20" patternUnits="userSpaceOnUse"><rect width="30" height="20" fill="#a39686"/><path d="M0 10 H30 M15 0 V10 M5 10 V20 M25 10 V20" stroke="#7d7062" stroke-width="2"/></pattern>
