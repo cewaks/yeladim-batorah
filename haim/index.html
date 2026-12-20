@@ -172,7 +172,8 @@ A.haim = (x, y, s = 1, o = {}) => {
   if (o.leaf) R = [30, -82];
   if (o.cheer) { L = [-34, -104]; R = [34, -104]; }
   const arm = (sx, [hx, hy]) => `<path d="M${sx} -68 L${hx} ${hy}" stroke="${sl}" stroke-width="9" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5.5" fill="${sk}"/>`;
-  const hair = [[-17, -101, 8], [-11, -110, 8], [-2, -114, 8], [8, -112, 8], [16, -105, 8], [19, -97, 6], [-20, -94, 5]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#4a2c1a"/>`).join('');
+  const hair = `<path d="M-21 -92 Q-24 -117 0 -118 Q24 -117 21 -92 Q18 -104 8 -106 Q2 -101 -6 -105 Q-14 -104 -21 -92Z" fill="#8a5d38"/><path d="M-12 -112 Q0 -118 12 -112" stroke="#a87a4e" stroke-width="2" fill="none"/>`;
+  const specs = `<g fill="#ffffff22" stroke="#1f2a4a" stroke-width="2.2"><circle cx="-7.5" cy="-93" r="6.2"/><circle cx="7.5" cy="-93" r="6.2"/></g><path d="M-1.5 -93 H1.5 M-13.7 -94 L-19 -96 M13.7 -94 L19 -96" stroke="#1f2a4a" stroke-width="2"/>`;
   const mouth = o.grumpy ? `<path d="M-6 -79 Q0 -84 6 -79" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
     : o.wow ? `<ellipse cy="-81" rx="4" ry="5" fill="#7a3b2a"/>`
       : `<path d="M-7 -84 Q0 -76 7 -84" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
@@ -187,8 +188,8 @@ A.haim = (x, y, s = 1, o = {}) => {
   <circle cx="-20" cy="-92" r="4.5" fill="${sk}"/><circle cx="20" cy="-92" r="4.5" fill="${sk}"/>
   <circle cy="-94" r="20" fill="${sk}"/>${hair}
   <path d="M-12 -112 Q0 -125 12 -112 Q0 -115 -12 -112Z" fill="#1f5fbf"/><path d="M-11 -113 Q0 -116 11 -113" stroke="#fff" stroke-width="1.5" fill="none"/>
-  <circle cx="-7" cy="-93" r="2.6" fill="#2a1a10"/><circle cx="7" cy="-93" r="2.6" fill="#2a1a10"/>
-  <circle cx="-12" cy="-85" r="4" fill="#f08a7a" opacity=".45"/><circle cx="12" cy="-85" r="4" fill="#f08a7a" opacity=".45"/>${mouth}
+  <circle cx="-7.5" cy="-93" r="2.4" fill="#2a1a10"/><circle cx="7.5" cy="-93" r="2.4" fill="#2a1a10"/>${specs}
+  <circle cx="-12" cy="-84" r="4" fill="#f08a7a" opacity=".45"/><circle cx="12" cy="-84" r="4" fill="#f08a7a" opacity=".45"/>${mouth}
   ${o.book ? `${A.glow(0, -66, 46)}<path d="M0 -58 L-24 -63 L-24 -80 L0 -75Z" fill="#fffdf4" stroke="#b08a50"/><path d="M0 -58 L24 -63 L24 -80 L0 -75Z" fill="#fffdf4" stroke="#b08a50"/><path d="M-20 -68 L-5 -65 M-20 -73 L-5 -70 M5 -65 L20 -68 M5 -70 L20 -73" stroke="#6b5a3a" stroke-width="1"/>` : ''}
   ${o.leaf ? `<g transform="translate(34 -88) rotate(-35)"><ellipse rx="5" ry="12" fill="#5a9a3c"/><path d="M0 -11 V11" stroke="#3d7028" stroke-width="1.2"/></g>` : ''}
   ${o.hay ? `<ellipse cx="0" cy="-60" rx="20" ry="9" fill="#e8c35a"/><path d="M-16 -62 L16 -58 M-14 -57 L14 -63 M-18 -60 L18 -60" stroke="#c99b2e" stroke-width="1.5"/>` : ''}
@@ -330,23 +331,26 @@ A.door = (x, y, open) => `<rect x="${x - 4}" y="${y - 4}" width="98" height="184
 // Desenhos extras para os livros da Michal (3 anos).
 // Michal: menina pequena, cabeça grande, marias-chiquinhas castanhas com laços amarelos, vestido rosa.
 A.girl = (x, y, s = 1, o = {}) => {
-  const sk = '#f6cfae', dr = o.dress || '#ff5d8f';
+  const sk = '#f6d3b6', dr = '#fffdf6', ln = '#e3d6c2', hair = '#a8784a';
   let L = [-24, -36], R = [24, -36];
   if (o.wave) R = [30, -82];
   if (o.cheer) { L = [-30, -84]; R = [30, -84]; }
   if (o.point) R = [34, -70];
-  const arm = (sx, [hx, hy]) => `<path d="M${sx} -52 L${hx} ${hy}" stroke="${dr}" stroke-width="8" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5" fill="${sk}"/>`;
+  if (o.hips) { L = [-20, -44]; R = [20, -44]; }
+  const arm = (sx, [hx, hy]) => `<path d="M${sx} -52 L${hx} ${hy}" stroke="${ln}" stroke-width="9.5" stroke-linecap="round"/><path d="M${sx} -52 L${hx} ${hy}" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5" fill="${sk}"/>`;
+  const braid = (sx) => [0, 1, 2, 3].map(k => `<ellipse cx="${sx * (22 + k * 1.2)}" cy="${-84 + k * 7}" rx="4.6" ry="4.2" fill="${hair}" stroke="#8a5d38" stroke-width=".8"/>`).join('') + `<circle cx="${sx * 22}" cy="-88" r="3" fill="#ff7aa8"/><path d="M${sx * 26} -58 l${sx * 2} 7" stroke="${hair}" stroke-width="3" stroke-linecap="round"/>`;
   return G(T(x, y, s, o.flip), `${shadow(20)}
-  <rect x="-9" y="-26" width="7" height="24" rx="3" fill="${sk}"/><rect x="2" y="-26" width="7" height="24" rx="3" fill="${sk}"/>
-  <ellipse cx="-6" cy="-3" rx="7" ry="4.5" fill="#e23b4e"/><ellipse cx="6" cy="-3" rx="7" ry="4.5" fill="#e23b4e"/>
-  <path d="M-12 -58 Q0 -62 12 -58 L24 -22 Q0 -16 -24 -22Z" fill="${dr}"/>
-  <path d="M4 -61 Q12 -60 12 -58 L24 -22 Q16 -19 10 -19Z" fill="#000" opacity=".1"/>
-  ${[[-10, -40], [6, -34], [-2, -50], [14, -44], [-14, -28], [2, -26]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2" fill="#fff" opacity=".8"/>`).join('')}
+  <rect x="-9" y="-26" width="7" height="24" rx="3" fill="#fbf7f2" stroke="${ln}" stroke-width=".8"/><rect x="2" y="-26" width="7" height="24" rx="3" fill="#fbf7f2" stroke="${ln}" stroke-width=".8"/>
+  <ellipse cx="-6" cy="-3" rx="7" ry="4.5" fill="#d4b06a"/><ellipse cx="6" cy="-3" rx="7" ry="4.5" fill="#d4b06a"/><circle cx="-7" cy="-4" r="1" fill="#fff"/><circle cx="5" cy="-4" r="1" fill="#fff"/>
+  <path d="M-12 -42 Q0 -46 12 -42 L28 -18 Q0 -10 -28 -18Z" fill="${dr}" stroke="${ln}" stroke-width="1.2"/>
+  <path d="M-8 -40 L-16 -16 M0 -42 L0 -13 M8 -40 L16 -16" stroke="${ln}" stroke-width=".8" opacity=".8"/>
+  <path d="M-12 -58 Q0 -62 12 -58 L13 -42 Q0 -38 -13 -42Z" fill="#fff" stroke="${ln}" stroke-width="1.2"/>
+  ${[[-6, -52], [-1, -48], [5, -53], [7, -46], [-7, -45], [1, -55]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.3" fill="#e8c9d6"/>`).join('')}
+  <path d="M-6 -50 q2 2 4 0 M2 -50 q2 2 4 0" stroke="#5a5a7a" stroke-width=".9" fill="none"/>
   ${arm(-11, L)}${arm(11, R)}
-  <circle cx="-25" cy="-82" r="9" fill="#5a3420"/><circle cx="25" cy="-82" r="9" fill="#5a3420"/>
-  <path d="M-30 -94 l-8 -5 v10Z M-30 -94 l8 -5 v10Z" fill="#ffd23f" transform="translate(4 0)"/><path d="M30 -94 l-8 -5 v10Z M30 -94 l8 -5 v10Z" fill="#ffd23f" transform="translate(-4 0)"/>
+  ${braid(-1)}${braid(1)}
   <circle cy="-78" r="21" fill="${sk}"/>
-  <path d="M-21 -80 Q-22 -102 0 -102 Q22 -102 21 -80 Q16 -92 6 -92 Q-2 -86 -12 -90 Q-18 -88 -21 -80Z" fill="#5a3420"/>
+  <path d="M-21 -80 Q-22 -102 0 -102 Q22 -102 21 -80 Q18 -92 2 -94 L0 -100 L-2 -94 Q-18 -92 -21 -80Z" fill="${hair}"/>
   <circle cx="-7" cy="-77" r="3" fill="#2a1a10"/><circle cx="7" cy="-77" r="3" fill="#2a1a10"/><circle cx="-6" cy="-78" r="1" fill="#fff"/><circle cx="8" cy="-78" r="1" fill="#fff"/>
   <circle cx="-13" cy="-69" r="4.5" fill="#ff8a9a" opacity=".5"/><circle cx="13" cy="-69" r="4.5" fill="#ff8a9a" opacity=".5"/>
   ${o.wow ? `<ellipse cy="-66" rx="3.5" ry="4.5" fill="#8a3b2a"/>` : `<path d="M-6 -68 Q0 -61 6 -68" stroke="#8a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`}`);
@@ -362,6 +366,17 @@ A.orb = (x, y, r = 30) => `<circle cx="${x}" cy="${y}" r="${r * 2.6}" fill="url(
 A.candles = (x, y, s = 1) => G(T(x, y, s), `${[-16, 16].map(k => `<rect x="${k - 5}" y="-46" width="10" height="46" fill="#d9a441"/><rect x="${k - 9}" y="-6" width="18" height="6" rx="2" fill="#b8862e"/><rect x="${k - 4}" y="-70" width="8" height="24" fill="#fffdf4"/><circle cx="${k}" cy="-82" r="16" fill="url(#gGlow)"/><path d="M${k} -90 q7 9 0 16 q-7 -7 0 -16Z" fill="#ffb020"/>`).join('')}`);
 A.challah = (x, y, s = 1) => G(T(x, y, s), `<ellipse cy="0" rx="52" ry="8" fill="#000" opacity=".1"/><path d="M-46 -4 Q-50 -30 -26 -30 Q-14 -40 0 -32 Q14 -40 26 -30 Q50 -30 46 -4Z" fill="#d9903e"/>
   <path d="M-30 -10 Q-22 -26 -12 -12 M-8 -12 Q0 -28 8 -12 M12 -12 Q22 -26 30 -10" stroke="#b86f26" stroke-width="3" fill="none"/><path d="M-36 -24 Q0 -36 36 -24" stroke="#f2c07a" stroke-width="3" fill="none" opacity=".7"/>`);
+
+A.bella = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(34)}
+  ${[-22, -12, 14, 24].map(lx => `<rect x="${lx - 4}" y="-30" width="9" height="30" rx="4" fill="#ecd3a6"/>`).join('')}
+  <path d="M-30 -38 Q-46 -46 ${o.wag ? '-44 -66' : '-48 -54'}" stroke="#ecd3a6" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <ellipse cy="-36" rx="32" ry="16" fill="#f5e2bd"/><path d="M-26 -46 Q0 -56 26 -46" stroke="#fff" stroke-width="4" opacity=".35" fill="none"/>
+  <path d="M18 -44 L26 -62 L40 -58 L34 -38Z" fill="#f5e2bd"/>
+  <circle cx="36" cy="-62" r="14" fill="#f5e2bd"/><ellipse cx="49" cy="-56" rx="11" ry="7.5" fill="#f9ecd2"/><ellipse cx="58" cy="-58" rx="4" ry="3.2" fill="#3a2a22"/>
+  <path d="M42 -50 Q48 -47 54 -51" stroke="#8a6a4a" stroke-width="1.5" fill="none"/>${o.tongue === false ? '' : `<path d="M46 -50 q2 9 7 6 q2 -3 0 -7" fill="#ff7a9a"/>`}
+  <path d="M30 -72 Q20 -70 22 -52 Q28 -54 32 -62Z" fill="#d9a05b"/>
+  <circle cx="42" cy="-66" r="2.3" fill="#2a1a10"/>
+  <path d="M22 -50 Q30 -42 38 -48" stroke="#c2185b" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="31" cy="-44" r="2.4" fill="#c0c4cc"/>`);
 // Desenhos para as histórias de Bereshit (usados pelos três filhos).
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5acd"/><stop offset="1" stop-color="#ffb07a"/></linearGradient>
@@ -414,30 +429,29 @@ A.granary = (x, y, s = 1) => G(T(x, y, s), `<path d="M-40 0 V-60 Q0 -100 40 -60 
 A.bow = (x, y, s = 1) => G(T(x, y, s), `<path d="M0 -40 Q22 0 0 40" stroke="#8a5a32" stroke-width="4" fill="none"/><path d="M0 -40 V40" stroke="#ddd" stroke-width="1.5"/>`);
 A.scroll = (x, y, s = 1) => G(T(x, y, s), `<rect x="-20" y="-14" width="40" height="24" fill="#fffdf0"/><rect x="-26" y="-18" width="8" height="32" rx="4" fill="#8a5a32"/><rect x="18" y="-18" width="8" height="32" rx="4" fill="#8a5a32"/><path d="M-14 -6 H14 M-14 0 H14 M-14 6 H10" stroke="#888" stroke-width="1.5"/>`);
 A.blocks = (x, y, s = 1) => G(T(x, y, s), `<rect x="-60" y="-30" width="40" height="30" fill="#c98f5a"/><rect x="-18" y="-30" width="40" height="30" fill="#b07a48"/><rect x="24" y="-30" width="40" height="30" fill="#c98f5a"/><rect x="-40" y="-60" width="40" height="30" fill="#b07a48"/><rect x="2" y="-60" width="40" height="30" fill="#c98f5a"/><rect x="-18" y="-90" width="40" height="30" fill="#b07a48"/>`);
-// Ma'ayan: 10 anos, cabelo castanho comprido num rabo de cavalo, tiara, saia.
+// Ma'ayan: 10 anos, cabelo comprido castanho-claro solto, óculos transparentes cor de pêssego, blusa branca com florzinhas.
 A.mayan = (x, y, s = 1, o = {}) => {
-  const sk = '#f3c9a2', top = '#2fa39a', skirt = '#3b4a8a', hair = '#5a3420';
+  const sk = '#f3c9a2', top = '#fbf7ef', skirt = '#3b4a6a', hair = '#a5763f';
   let L = [-26, -46], R = [26, -46];
   if (o.wave) R = [34, -106];
   if (o.book || o.hay) { L = [-15, -60]; R = [15, -60]; }
   if (o.leaf) R = [30, -84];
   if (o.cheer) { L = [-34, -106]; R = [34, -106]; }
-  const arm = (sx, [hx, hy]) => `<path d="M${sx} -70 L${hx} ${hy}" stroke="${top}" stroke-width="8" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5" fill="${sk}"/>`;
+  const arm = (sx, [hx, hy]) => `<path d="M${sx} -70 L${hx} ${hy}" stroke="#e3d6c2" stroke-width="10" stroke-linecap="round"/><path d="M${sx} -70 L${hx} ${hy}" stroke="${top}" stroke-width="7.5" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5" fill="${sk}"/>`;
   const mouth = o.grumpy ? `<path d="M-6 -82 Q0 -87 6 -82" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
     : o.wow ? `<ellipse cy="-83" rx="3.5" ry="4.5" fill="#7a3b2a"/>` : `<path d="M-7 -86 Q0 -78 7 -86" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
   return G(T(x, y, s, o.flip), `${shadow(22)}
-  <path d="M10 -112 Q34 -104 28 -66 Q24 -76 18 -80Z" fill="${hair}"/>
+  <path d="M-22 -100 Q-30 -60 -22 -44 L-12 -60 L-12 -84Z M22 -100 Q32 -60 24 -40 L12 -58 L12 -84Z" fill="${hair}"/>
   <rect x="-10" y="-36" width="8" height="32" rx="3" fill="#2d2a3a"/><rect x="2" y="-36" width="8" height="32" rx="3" fill="#2d2a3a"/>
   <ellipse cx="-8" cy="-4" rx="8" ry="4.5" fill="#7a2a3a"/><ellipse cx="8" cy="-4" rx="8" ry="4.5" fill="#7a2a3a"/>
   <path d="M-14 -52 L14 -52 L24 -22 Q0 -16 -24 -22Z" fill="${skirt}"/>
-  <path d="M-17 -50 Q-19 -74 0 -76 Q19 -74 17 -50Z" fill="${top}"/><path d="M6 -75 Q19 -72 17 -50 L8 -50Z" fill="#000" opacity=".1"/>
+  <path d="M-17 -50 Q-19 -74 0 -76 Q19 -74 17 -50Z" fill="${top}" stroke="#e3d6c2" stroke-width="1.2"/>${[[-8, -66], [4, -70], [9, -58], [-3, -56], [-11, -57], [2, -63]].map(([a, b]) => `<path d="M${a} ${b} l2 -3 M${a} ${b} l-2 -2" stroke="#a88a7a" stroke-width="1"/>`).join('')}<path d="M-8 -75 q2 2 4 0 q2 2 4 0 q2 2 4 0 q2 2 4 0" stroke="#e3d6c2" stroke-width="1" fill="none"/><path d="M6 -75 Q19 -72 17 -50 L8 -50Z" fill="#000" opacity=".1"/>
   ${o.grumpy ? `<rect x="-20" y="-66" width="40" height="11" rx="5" fill="${top}"/><circle cx="-17" cy="-60" r="4.5" fill="${sk}"/><circle cx="17" cy="-60" r="4.5" fill="${sk}"/>` : arm(-14, L) + arm(14, R)}
   <rect x="-4.5" y="-82" width="9" height="8" fill="${sk}"/>
-  <path d="M-20 -98 Q-24 -70 -16 -66 L-10 -80Z M20 -98 Q24 -70 16 -66 L10 -80Z" fill="${hair}"/>
   <circle cy="-96" r="19" fill="${sk}"/>
-  <path d="M-20 -96 Q-22 -118 0 -118 Q22 -118 20 -96 Q14 -108 2 -108 Q-10 -104 -20 -96Z" fill="${hair}"/>
-  <path d="M-17 -106 Q0 -118 17 -106" stroke="#e84a6a" stroke-width="3.5" fill="none"/>
-  <circle cx="-7" cy="-95" r="2.5" fill="#2a1a10"/><circle cx="7" cy="-95" r="2.5" fill="#2a1a10"/>
+  <path d="M-21 -94 Q-23 -118 0 -118 Q23 -118 21 -94 Q16 -108 3 -110 L0 -116 L-3 -110 Q-16 -108 -21 -94Z" fill="${hair}"/>
+  <path d="M18 -98 Q26 -80 20 -62 L14 -66 Q18 -82 14 -94Z" fill="${hair}"/>
+  <circle cx="-7" cy="-95" r="2.5" fill="#2a1a10"/><circle cx="7" cy="-95" r="2.5" fill="#2a1a10"/><g fill="#ffffff30" stroke="#e8b48a" stroke-width="2"><circle cx="-7.5" cy="-95" r="6.4"/><circle cx="7.5" cy="-95" r="6.4"/></g><path d="M-1.2 -95 H1.2 M-13.9 -96 L-19 -98 M13.9 -96 L19 -98" stroke="#e8b48a" stroke-width="1.8"/>
   <circle cx="-12" cy="-87" r="3.8" fill="#f08a7a" opacity=".45"/><circle cx="12" cy="-87" r="3.8" fill="#f08a7a" opacity=".45"/>${mouth}
   ${o.book ? `${A.glow(0, -68, 46)}<path d="M0 -60 L-24 -65 L-24 -82 L0 -77Z" fill="#fffdf4" stroke="#b08a50"/><path d="M0 -60 L24 -65 L24 -82 L0 -77Z" fill="#fffdf4" stroke="#b08a50"/><path d="M-20 -70 L-5 -67 M-20 -75 L-5 -72 M5 -67 L20 -70 M5 -72 L20 -75" stroke="#6b5a3a" stroke-width="1"/>` : ''}
   ${o.leaf ? `<g transform="translate(34 -90) rotate(-35)"><ellipse rx="5" ry="12" fill="#5a9a3c"/><path d="M0 -11 V11" stroke="#3d7028" stroke-width="1.2"/></g>` : ''}
@@ -637,8 +651,8 @@ ADV.push({ k: 'noach', p: 'נח', title: '{H} ותיבת נח', sub: 'לא לו�
       t: [`אחרי חודשים, נח שלח את העורב, אבל הוא רק הסתובב הלוך ושוב. אז שלח את היונה, והיא חזרה עם עלה [[זית]] במקור.`,
         `"למה דווקא זית? הוא מר!" {התפלא|התפלאה} {H}.`,
         `"היונה כאילו אומרת," חייך נח, "עדיף אוכל מר מה', מאשר אוכל מתוק מבני אדם."`] },
-    p7: { n: 8, next: 'quiz', art: () => A.room('rainbow') + A.hero(190, 236, .95, { leaf: true }) + A.woman(300, 236, .9, { apron: true }),
-      t: [`ווּש! {H} {חזר|חזרה} הביתה. בחוץ, אחרי הגשם, הופיעה קשת.`, `{הוא|היא} כבר לא {חשב|חשבה} שמשעמם. {הוא|היא} {הלך|הלכה} להאכיל את הדגים, {והשקה|והשקתה} את העציצים של אמא.`, `"כולם צריכים מישהו שידאג להם," {אמר|אמרה}. "גם דג קטן."`] }
+    p7: { n: 8, next: 'quiz', art: () => A.room('rainbow') + A.hero(170, 236, .95, { leaf: true }) + A.bella(270, 240, .8, { wag: true }),
+      t: [`ווּש! {H} {חזר|חזרה} הביתה. בחוץ, אחרי הגשם, הופיעה קשת.`, `{הוא|היא} כבר לא {חשב|חשבה} שמשעמם. {הוא|היא} {מילא|מילאה} מים בקערה של בלה, הכלבה, {והשקה|והשקתה} את העציצים של אמא.`, `"כולם צריכים מישהו שידאג להם," {אמר|אמרה}, {וליטף|וליטפה} את בלה. בלה ליקקה {לו|לה} את היד, כאילו הסכימה.`] }
   },
   quiz: [{ q: 'למה נח בנה את התיבה 120 שנה?', a: ['כי לא היו לו כלים', 'כדי שאנשים ישאלו ויחזרו בתשובה', 'כי התיבה הייתה ענקית'], ok: 1, why: 'ה\' רצה לתת לאנשים זמן להשתנות.' },
     { q: 'מה אכלה הזיקית?', a: ['תולעת מתוך רימון', 'עשב', 'גבינה'], ok: 0, why: 'כך מספרת הגמרא.' },
@@ -695,8 +709,8 @@ ADV.push({ k: 'vayera', p: 'וירא', title: '{H} באוהל של אברהם', 
       t: [`האורחים אכלו, ואברהם עמד לידם ודאג לכל דבר. "בשנה הבאה, תהיה לשרה בן," אמר אחד מהם. מתוך האוהל נשמע צחוק.`, `ואז {הבין|הבינה} {H}: הם [[מלאכים]]!`] },
     p5: { n: 6, next: 'p6', art: () => A.sky('gDusk') + A.dunes(196) + A.elder(150, 240, .8, Object.assign({ out: true }, AV)) + A.glow(320, 60, 90) + A.hero(250, 246, .7, { wow: true }),
       t: [`אברהם ליווה את האורחים בדרך. ואז ה' סיפר לו: העיר סדום רעה מאוד, והיא עומדת להיחרב.`, `ואברהם... התחיל להתווכח עם ה'! "אולי יש שם חמישים צדיקים? אולי ארבעים? אולי עשרה?"`, `"למה להתפלל על אנשים רעים?" {שאל|שאלה} {H}. אברהם ענה: "כל אדם יכול להשתנות. ואני אוהב את כולם."`] },
-    p6: { n: 7, next: 'quiz', art: () => `<rect width="400" height="205" fill="url(#gWall)"/><rect y="200" width="400" height="60" fill="#c98f5a"/>` + A.door(250, 30, true) + A.elder(296, 214, .66, { kippah: true, robe: '#3b4a6b', beard: '#4a3426' }) + A.woman(334, 216, .6, { dress: '#2f8a8a', scarf: '#d1495b' }) + A.hero(176, 246, .86, { wave: true }) + A.woman(70, 240, .9, { apron: true, wave: true }),
-      t: [`ווּש! בדיוק אז נשמעה דפיקה בדלת. {H} {רץ|רצה} ראשון: "שבת שלום! ברוכים הבאים! {רוצים|רוצים} לשתות?"`, `ואחרי הסעודה, {הוא|היא} {ליווה|ליוותה} את האורחים עד הדלת, ממש כמו אברהם.`] }
+    p6: { n: 7, next: 'quiz', art: () => `<rect width="400" height="205" fill="url(#gWall)"/><rect y="200" width="400" height="60" fill="#c98f5a"/>` + A.door(250, 30, true) + A.elder(296, 214, .66, { kippah: true, robe: '#3b4a6b', beard: '#4a3426' }) + A.woman(334, 216, .6, { dress: '#2f8a8a', scarf: '#d1495b' }) + A.hero(176, 246, .86, { wave: true }) + A.bella(80, 250, .7, { wag: true }),
+      t: [`ווּש! בדיוק אז נשמעה דפיקה בדלת. {H} {רץ|רצה} {ראשון|ראשונה} לפתוח, ובלה, הכלבה, אחרי {H}, עם זנב מכשכש. "שבת שלום! ברוכים הבאים! רוצים לשתות?"`, `ואחרי הסעודה, {הוא|היא} {ליווה|ליוותה} את האורחים עד הדלת, ממש כמו אברהם.`] }
   },
   quiz: [{ q: 'למה ה\' הוציא שמש חזקה ביום הזה?', a: ['כדי שאברהם יתחמם', 'כדי שאורחים לא יטרידו את אברהם החולה', 'כי היה קיץ'], ok: 1, why: 'אבל אברהם התגעגע לאורחים.' },
     { q: 'מה הבטיח אברהם לאורחים, ומה נתן בסוף?', a: ['הבטיח הרבה ונתן מעט', 'הבטיח מעט ונתן הרבה', 'לא הבטיח כלום'], ok: 1, why: 'אומרים מעט ועושים הרבה.' },
@@ -724,8 +738,8 @@ ADV.push({ k: 'chayei', p: 'חיי שרה', title: '{H} ורבקה בבאר', su
       t: [`עוד לפני שגמר להתפלל, הגיעה נערה עם כד: רבקה. "אפשר קצת מים?" ביקש אליעזר.`, `"שתה, אדוני," אמרה. ואז, בלי שאף אחד ביקש: "וגם [[לגמליך]] [[אשאב]], עד שיגמרו לשתות!"`] },
     p5: { n: 6, next: 'p6', art: () => S.desert() + A.well(330, 232, .9) + [[50, 222], [120, 228], [190, 234], [260, 240]].map(([x, y]) => A.camel(x, y, .55)).join('') + A.woman(360, 250, .7, { dress: '#2f8a8a', scarf: '#ff5d8f' }) + A.hero(150, 254, .5, { hay: true }),
       t: [`רבקה רצה הלוך וחזור, שוב ושוב. {H} {ספר|ספרה} את הכדים: עשרים, חמישים, מאה... עשרה גמלים צמאים שותים המון!`, `"היא לא עושה את זה בשביל שיראו," {הבין|הבינה} {H}. "היא פשוט רואה מי צריך עזרה, ועוזרת."`, `רבקה הסכימה לבוא, ואמרה בפשטות: "[[אלך]]."`] },
-    p6: { n: 7, next: 'quiz', art: () => S.home('night', { wave: true }) + A.girl(300, 238, .8, { cheer: true }),
-      t: [`בשדה, לפנות ערב, יצחק יצא [[להתפלל]]. כשראה את רבקה, הבין שה' שלח לו את האשה הנכונה.`, `ווּש! {H} {חזר|חזרה} הביתה, {וראה|וראתה} שמיכל מנסה להגיע לכוס על השולחן. בלי שאף אחד ביקש, {הוא|היא} {מזג|מזגה} לה מים. ואף אחד לא ראה, חוץ מה'.`] }
+    p6: { n: 7, next: 'quiz', art: () => S.home('night', { wave: true }) + A.girl(300, 238, .8, { cheer: true }) + A.bella(90, 246, .6, { wag: true }),
+      t: [`בשדה, לפנות ערב, יצחק יצא [[להתפלל]]. כשראה את רבקה, הבין שה' שלח לו את האשה הנכונה.`, `ווּש! {H} {חזר|חזרה} הביתה, {וראה|וראתה} שמיכל מנסה להגיע לכוס על השולחן. בלי שאף אחד ביקש, {הוא|היא} {מזג|מזגה} לה מים. וגם {מילא|מילאה} את קערת המים של בלה, הכלבה. ממש כמו רבקה, שהשקתה גם את הגמלים. ואף אחד לא ראה, חוץ מה'.`] }
   },
   quiz: [{ q: 'למה אברהם שילם על מערת המכפלה, למרות שהציעו לו אותה במתנה?', a: ['כי היה עשיר', 'כדי שאף אחד לא יוכל לטעון שהמקום לא שלו', 'כי לא אהב מתנות'], ok: 1 },
     { q: 'מה היה הסימן של אליעזר?', a: ['שהנערה תיתן מים גם לגמלים, מעצמה', 'שהנערה תהיה גבוהה', 'שהנערה תשיר'], ok: 0, why: 'סימן של חסד.' },
@@ -738,8 +752,8 @@ ADV.push({ k: 'chayei', p: 'חיי שרה', title: '{H} ורבקה בבאר', su
 ADV.push({ k: 'toldot', p: 'תולדות', title: '{H} והבארות של יצחק', sub: 'לא לוותר, ולא לריב', total: 8,
   pages: {
     cover: { next: 'p1', art: () => S.desert() + A.well(120, 232, .9) + A.well(290, 236, .8) + A.elder(200, 240, .8, { robe: '#3a5f9f' }) + A.hero(350, 246, .66, { wave: true }) },
-    p1: { n: 1, next: 'p2', art: () => A.room('rain') + A.blocks(270, 236, .9) + A.hero(150, 236, .9, { grumpy: true }),
-      t: [`{H} {בנה|בנתה} עיר שלמה מקוביות, וחתול השכנים קפץ עליה והרס הכל. "אני לא בונה יותר כלום. אף פעם!" {צעק|צעקה}.`, `{הוא|היא} {פתח|פתחה} את פרשת תולדות, ו... ווּש!`] },
+    p1: { n: 1, next: 'p2', art: () => A.room('rain') + A.blocks(300, 236, .7) + A.bella(220, 242, .75, { wag: true }) + A.hero(110, 236, .9, { grumpy: true }),
+      t: [`{H} {בנה|בנתה} עיר שלמה מקוביות. ואז בלה, הכלבה, כשכשה בזנב בשמחה, ובום! הכל התפרק. "אני לא בונה יותר כלום. אף פעם!" {צעק|צעקה}.`, `{הוא|היא} {פתח|פתחה} את פרשת תולדות, ו... ווּש!`] },
     p2: { n: 2, next: 'p3', art: () => S.field() + A.tree(60, 210, .8) + A.young(130, 238, .78, Object.assign({ out: true }, ESAV)) + A.bow(170, 200, .8) + A.tent(300, 214, .55) + A.young(300, 232, .7, { robe: '#2f5fa8', give: true }) + A.scroll(320, 180, .8),
       t: [`{H} {פגש|פגשה} שני תאומים שונים מאוד: עשו, צייד שאוהב לרוץ בשדות, ויעקב, שאוהב ללמוד באוהל.`, `יום אחד עשו חזר עייף ורעב. יעקב בדיוק בישל מרק עדשים אדום. "[[הלעיטני]] נא מן האדום הזה!" צעק עשו.`] },
     p3: { n: 3, next: 'p4', art: () => S.desert() + A.palm(60, 210, .7) + A.pot(200, 230, 1.2) + A.young(110, 240, .75, ESAV) + A.young(300, 240, .75, { robe: '#2f5fa8' }) + A.hero(360, 250, .5),
@@ -786,8 +800,8 @@ ADV.push({ k: 'vayetze', p: 'ויצא', title: '{H} והסולם של יעקב',
       t: [`"הייתי כועס, ועוזב!" {אמר|אמרה} {H}.`, `"גם לי היה קשה," הודה יעקב. "אבל ה' רואה את הכל. אני אמשיך לעבוד ביושר, גם כשאחרים לא."`] },
     pB: { n: 7, next: 'p7', art: () => S.field() + A.young(200, 244, .82, { robe: '#2f5fa8' }) + A.hero(110, 248, .7, { cheer: true }),
       t: [`"להמשיך ביושר," {אמר|אמרה} {H}.`, `יעקב הנהן: "לבן מרמה, אבל אני לא אהפוך לרמאי. ה' יעזור." וה' באמת עזר, ויעקב הצליח מאוד.`] },
-    p7: { n: 8, next: 'quiz', art: () => A.room('night') + A.hero(150, 236, .9, { wave: true }) + A.woman(270, 236, .9, { apron: true }),
-      t: [`ללאה נולד בן, והיא קראה לו יהודה: "[[הפעם אודה]] את ה'." כלומר: הפעם אגיד תודה.`, `ווּש! {H} {חזר|חזרה} הביתה {ורץ|ורצה} לאמא. "תודה," {אמר|אמרה}. "על מה?" שאלה אמא. "סתם. על הכל."`] }
+    p7: { n: 8, next: 'quiz', art: () => A.room('night') + A.hero(150, 236, .9, { wave: true }) + A.woman(270, 236, .9, { apron: true }) + A.bella(60, 246, .6, { wag: true }),
+      t: [`ללאה נולד בן, והיא קראה לו יהודה: "[[הפעם אודה]] את ה'." כלומר: הפעם אגיד תודה.`, `ווּש! {H} {חזר|חזרה} הביתה {ורץ|ורצה} לאמא. "תודה," {אמר|אמרה}. "על מה?" שאלה אמא. "סתם. על הכל." ובדרך חזרה {ליטף|ליטפה} את בלה: "וגם לך תודה, על שאת תמיד שמחה לראות אותי."`] }
   },
   quiz: [{ q: 'מה ראה יעקב בחלום?', a: ['סולם ומלאכים עולים ויורדים', 'שבע פרות', 'כוכבים'], ok: 0 },
     { q: 'כמה זמן היו שבע השנים בעיני יעקב?', a: ['נצח', 'כמו ימים אחדים', 'כמו שבוע'], ok: 1, why: 'כי אהב את רחל.' },

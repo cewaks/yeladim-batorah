@@ -131,7 +131,8 @@ A.haim = (x, y, s = 1, o = {}) => {
   if (o.leaf) R = [30, -82];
   if (o.cheer) { L = [-34, -104]; R = [34, -104]; }
   const arm = (sx, [hx, hy]) => `<path d="M${sx} -68 L${hx} ${hy}" stroke="${sl}" stroke-width="9" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5.5" fill="${sk}"/>`;
-  const hair = [[-17, -101, 8], [-11, -110, 8], [-2, -114, 8], [8, -112, 8], [16, -105, 8], [19, -97, 6], [-20, -94, 5]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#4a2c1a"/>`).join('');
+  const hair = `<path d="M-21 -92 Q-24 -117 0 -118 Q24 -117 21 -92 Q18 -104 8 -106 Q2 -101 -6 -105 Q-14 -104 -21 -92Z" fill="#8a5d38"/><path d="M-12 -112 Q0 -118 12 -112" stroke="#a87a4e" stroke-width="2" fill="none"/>`;
+  const specs = `<g fill="#ffffff22" stroke="#1f2a4a" stroke-width="2.2"><circle cx="-7.5" cy="-93" r="6.2"/><circle cx="7.5" cy="-93" r="6.2"/></g><path d="M-1.5 -93 H1.5 M-13.7 -94 L-19 -96 M13.7 -94 L19 -96" stroke="#1f2a4a" stroke-width="2"/>`;
   const mouth = o.grumpy ? `<path d="M-6 -79 Q0 -84 6 -79" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
     : o.wow ? `<ellipse cy="-81" rx="4" ry="5" fill="#7a3b2a"/>`
       : `<path d="M-7 -84 Q0 -76 7 -84" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
@@ -146,8 +147,8 @@ A.haim = (x, y, s = 1, o = {}) => {
   <circle cx="-20" cy="-92" r="4.5" fill="${sk}"/><circle cx="20" cy="-92" r="4.5" fill="${sk}"/>
   <circle cy="-94" r="20" fill="${sk}"/>${hair}
   <path d="M-12 -112 Q0 -125 12 -112 Q0 -115 -12 -112Z" fill="#1f5fbf"/><path d="M-11 -113 Q0 -116 11 -113" stroke="#fff" stroke-width="1.5" fill="none"/>
-  <circle cx="-7" cy="-93" r="2.6" fill="#2a1a10"/><circle cx="7" cy="-93" r="2.6" fill="#2a1a10"/>
-  <circle cx="-12" cy="-85" r="4" fill="#f08a7a" opacity=".45"/><circle cx="12" cy="-85" r="4" fill="#f08a7a" opacity=".45"/>${mouth}
+  <circle cx="-7.5" cy="-93" r="2.4" fill="#2a1a10"/><circle cx="7.5" cy="-93" r="2.4" fill="#2a1a10"/>${specs}
+  <circle cx="-12" cy="-84" r="4" fill="#f08a7a" opacity=".45"/><circle cx="12" cy="-84" r="4" fill="#f08a7a" opacity=".45"/>${mouth}
   ${o.book ? `${A.glow(0, -66, 46)}<path d="M0 -58 L-24 -63 L-24 -80 L0 -75Z" fill="#fffdf4" stroke="#b08a50"/><path d="M0 -58 L24 -63 L24 -80 L0 -75Z" fill="#fffdf4" stroke="#b08a50"/><path d="M-20 -68 L-5 -65 M-20 -73 L-5 -70 M5 -65 L20 -68 M5 -70 L20 -73" stroke="#6b5a3a" stroke-width="1"/>` : ''}
   ${o.leaf ? `<g transform="translate(34 -88) rotate(-35)"><ellipse rx="5" ry="12" fill="#5a9a3c"/><path d="M0 -11 V11" stroke="#3d7028" stroke-width="1.2"/></g>` : ''}
   ${o.hay ? `<ellipse cx="0" cy="-60" rx="20" ry="9" fill="#e8c35a"/><path d="M-16 -62 L16 -58 M-14 -57 L14 -63 M-18 -60 L18 -60" stroke="#c99b2e" stroke-width="1.5"/>` : ''}
@@ -289,23 +290,26 @@ A.door = (x, y, open) => `<rect x="${x - 4}" y="${y - 4}" width="98" height="184
 // Desenhos extras para os livros da Michal (3 anos).
 // Michal: menina pequena, cabeça grande, marias-chiquinhas castanhas com laços amarelos, vestido rosa.
 A.girl = (x, y, s = 1, o = {}) => {
-  const sk = '#f6cfae', dr = o.dress || '#ff5d8f';
+  const sk = '#f6d3b6', dr = '#fffdf6', ln = '#e3d6c2', hair = '#a8784a';
   let L = [-24, -36], R = [24, -36];
   if (o.wave) R = [30, -82];
   if (o.cheer) { L = [-30, -84]; R = [30, -84]; }
   if (o.point) R = [34, -70];
-  const arm = (sx, [hx, hy]) => `<path d="M${sx} -52 L${hx} ${hy}" stroke="${dr}" stroke-width="8" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5" fill="${sk}"/>`;
+  if (o.hips) { L = [-20, -44]; R = [20, -44]; }
+  const arm = (sx, [hx, hy]) => `<path d="M${sx} -52 L${hx} ${hy}" stroke="${ln}" stroke-width="9.5" stroke-linecap="round"/><path d="M${sx} -52 L${hx} ${hy}" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5" fill="${sk}"/>`;
+  const braid = (sx) => [0, 1, 2, 3].map(k => `<ellipse cx="${sx * (22 + k * 1.2)}" cy="${-84 + k * 7}" rx="4.6" ry="4.2" fill="${hair}" stroke="#8a5d38" stroke-width=".8"/>`).join('') + `<circle cx="${sx * 22}" cy="-88" r="3" fill="#ff7aa8"/><path d="M${sx * 26} -58 l${sx * 2} 7" stroke="${hair}" stroke-width="3" stroke-linecap="round"/>`;
   return G(T(x, y, s, o.flip), `${shadow(20)}
-  <rect x="-9" y="-26" width="7" height="24" rx="3" fill="${sk}"/><rect x="2" y="-26" width="7" height="24" rx="3" fill="${sk}"/>
-  <ellipse cx="-6" cy="-3" rx="7" ry="4.5" fill="#e23b4e"/><ellipse cx="6" cy="-3" rx="7" ry="4.5" fill="#e23b4e"/>
-  <path d="M-12 -58 Q0 -62 12 -58 L24 -22 Q0 -16 -24 -22Z" fill="${dr}"/>
-  <path d="M4 -61 Q12 -60 12 -58 L24 -22 Q16 -19 10 -19Z" fill="#000" opacity=".1"/>
-  ${[[-10, -40], [6, -34], [-2, -50], [14, -44], [-14, -28], [2, -26]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2" fill="#fff" opacity=".8"/>`).join('')}
+  <rect x="-9" y="-26" width="7" height="24" rx="3" fill="#fbf7f2" stroke="${ln}" stroke-width=".8"/><rect x="2" y="-26" width="7" height="24" rx="3" fill="#fbf7f2" stroke="${ln}" stroke-width=".8"/>
+  <ellipse cx="-6" cy="-3" rx="7" ry="4.5" fill="#d4b06a"/><ellipse cx="6" cy="-3" rx="7" ry="4.5" fill="#d4b06a"/><circle cx="-7" cy="-4" r="1" fill="#fff"/><circle cx="5" cy="-4" r="1" fill="#fff"/>
+  <path d="M-12 -42 Q0 -46 12 -42 L28 -18 Q0 -10 -28 -18Z" fill="${dr}" stroke="${ln}" stroke-width="1.2"/>
+  <path d="M-8 -40 L-16 -16 M0 -42 L0 -13 M8 -40 L16 -16" stroke="${ln}" stroke-width=".8" opacity=".8"/>
+  <path d="M-12 -58 Q0 -62 12 -58 L13 -42 Q0 -38 -13 -42Z" fill="#fff" stroke="${ln}" stroke-width="1.2"/>
+  ${[[-6, -52], [-1, -48], [5, -53], [7, -46], [-7, -45], [1, -55]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.3" fill="#e8c9d6"/>`).join('')}
+  <path d="M-6 -50 q2 2 4 0 M2 -50 q2 2 4 0" stroke="#5a5a7a" stroke-width=".9" fill="none"/>
   ${arm(-11, L)}${arm(11, R)}
-  <circle cx="-25" cy="-82" r="9" fill="#5a3420"/><circle cx="25" cy="-82" r="9" fill="#5a3420"/>
-  <path d="M-30 -94 l-8 -5 v10Z M-30 -94 l8 -5 v10Z" fill="#ffd23f" transform="translate(4 0)"/><path d="M30 -94 l-8 -5 v10Z M30 -94 l8 -5 v10Z" fill="#ffd23f" transform="translate(-4 0)"/>
+  ${braid(-1)}${braid(1)}
   <circle cy="-78" r="21" fill="${sk}"/>
-  <path d="M-21 -80 Q-22 -102 0 -102 Q22 -102 21 -80 Q16 -92 6 -92 Q-2 -86 -12 -90 Q-18 -88 -21 -80Z" fill="#5a3420"/>
+  <path d="M-21 -80 Q-22 -102 0 -102 Q22 -102 21 -80 Q18 -92 2 -94 L0 -100 L-2 -94 Q-18 -92 -21 -80Z" fill="${hair}"/>
   <circle cx="-7" cy="-77" r="3" fill="#2a1a10"/><circle cx="7" cy="-77" r="3" fill="#2a1a10"/><circle cx="-6" cy="-78" r="1" fill="#fff"/><circle cx="8" cy="-78" r="1" fill="#fff"/>
   <circle cx="-13" cy="-69" r="4.5" fill="#ff8a9a" opacity=".5"/><circle cx="13" cy="-69" r="4.5" fill="#ff8a9a" opacity=".5"/>
   ${o.wow ? `<ellipse cy="-66" rx="3.5" ry="4.5" fill="#8a3b2a"/>` : `<path d="M-6 -68 Q0 -61 6 -68" stroke="#8a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`}`);
@@ -321,6 +325,17 @@ A.orb = (x, y, r = 30) => `<circle cx="${x}" cy="${y}" r="${r * 2.6}" fill="url(
 A.candles = (x, y, s = 1) => G(T(x, y, s), `${[-16, 16].map(k => `<rect x="${k - 5}" y="-46" width="10" height="46" fill="#d9a441"/><rect x="${k - 9}" y="-6" width="18" height="6" rx="2" fill="#b8862e"/><rect x="${k - 4}" y="-70" width="8" height="24" fill="#fffdf4"/><circle cx="${k}" cy="-82" r="16" fill="url(#gGlow)"/><path d="M${k} -90 q7 9 0 16 q-7 -7 0 -16Z" fill="#ffb020"/>`).join('')}`);
 A.challah = (x, y, s = 1) => G(T(x, y, s), `<ellipse cy="0" rx="52" ry="8" fill="#000" opacity=".1"/><path d="M-46 -4 Q-50 -30 -26 -30 Q-14 -40 0 -32 Q14 -40 26 -30 Q50 -30 46 -4Z" fill="#d9903e"/>
   <path d="M-30 -10 Q-22 -26 -12 -12 M-8 -12 Q0 -28 8 -12 M12 -12 Q22 -26 30 -10" stroke="#b86f26" stroke-width="3" fill="none"/><path d="M-36 -24 Q0 -36 36 -24" stroke="#f2c07a" stroke-width="3" fill="none" opacity=".7"/>`);
+
+A.bella = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(34)}
+  ${[-22, -12, 14, 24].map(lx => `<rect x="${lx - 4}" y="-30" width="9" height="30" rx="4" fill="#ecd3a6"/>`).join('')}
+  <path d="M-30 -38 Q-46 -46 ${o.wag ? '-44 -66' : '-48 -54'}" stroke="#ecd3a6" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <ellipse cy="-36" rx="32" ry="16" fill="#f5e2bd"/><path d="M-26 -46 Q0 -56 26 -46" stroke="#fff" stroke-width="4" opacity=".35" fill="none"/>
+  <path d="M18 -44 L26 -62 L40 -58 L34 -38Z" fill="#f5e2bd"/>
+  <circle cx="36" cy="-62" r="14" fill="#f5e2bd"/><ellipse cx="49" cy="-56" rx="11" ry="7.5" fill="#f9ecd2"/><ellipse cx="58" cy="-58" rx="4" ry="3.2" fill="#3a2a22"/>
+  <path d="M42 -50 Q48 -47 54 -51" stroke="#8a6a4a" stroke-width="1.5" fill="none"/>${o.tongue === false ? '' : `<path d="M46 -50 q2 9 7 6 q2 -3 0 -7" fill="#ff7a9a"/>`}
+  <path d="M30 -72 Q20 -70 22 -52 Q28 -54 32 -62Z" fill="#d9a05b"/>
+  <circle cx="42" cy="-66" r="2.3" fill="#2a1a10"/>
+  <path d="M22 -50 Q30 -42 38 -48" stroke="#c2185b" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="31" cy="-44" r="2.4" fill="#c0c4cc"/>`);
 // Desenhos para as histórias de Bereshit (usados pelos três filhos).
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5acd"/><stop offset="1" stop-color="#ffb07a"/></linearGradient>
@@ -486,7 +501,7 @@ const BRIA = {
     { t: ['ביום החמישי, דגים שוחים בים,', 'וציפורים עפות בשמיים.'], ref: "וה' ראה שזה טוב!", pr: 'געי בדגים ובציפורים!',
       art: () => A.sky('gDay') + tap('ציפור', A.bird(110, 60, 1.6), [110, 56, 34]) + tap('ציפור', A.bird(260, 40, 1.3, { color: '#4cc9f0', wing: '#2a9ac8', flip: true }), [260, 36, 30]) + A.sea(140) + tap('דג', A.fish(190, 200, 1.2), [190, 200, 32]) + tap('דג', A.fish(300, 228, 1.1, '#4cc9f0', true), [300, 228, 30]) + tap('דג', A.fish(340, 180, .9, '#ff5d8f'), [340, 180, 26]) + `<path d="M-10 270 L-10 214 Q50 200 100 222 Q118 246 122 270Z" fill="#f3d38a"/>` + mic(55, 250, .95, { point: true }) },
     { t: ["ביום השישי, ה' ברא את כל החיות,", 'וגם את האנשים.'], ref: "וה' ראה שזה טוב מאוד!", pr: 'געי בחיות!',
-      art: () => A.sky('gDay') + A.sun(60, 50, 22) + A.hill(196, '#9fd36a', '#7fc05a') + tap("ג'ירפה", A.giraffe(352, 236, .62), [362, 170, 50]) + tap('פיל', A.elephant(262, 234, .72), [272, 200, 46]) + tap('אריה', A.lion(78, 240, .85), [92, 204, 42]) + tap('ארנב', A.rabbit(206, 250, 1.1), [212, 226, 26]) + mic(150, 250, .95, { cheer: true }) },
+      art: () => A.sky('gDay') + A.sun(60, 50, 22) + A.hill(196, '#9fd36a', '#7fc05a') + tap("ג'ירפה", A.giraffe(352, 236, .62), [362, 170, 50]) + tap('פיל', A.elephant(262, 234, .72), [272, 200, 46]) + tap('אריה', A.lion(78, 240, .85), [92, 204, 42]) + tap('בלה! הב הב!', A.bella(200, 254, .6, { wag: true }), [212, 224, 30]) + mic(150, 250, .95, { cheer: true }) },
     { t: ["ביום השביעי, ה' נח.", 'זאת שבת!'], ref: 'שבת שלום, מיכל!', pr: 'געי בנרות ובחלה!',
       art: () => A.room('night') + `<rect x="60" y="164" width="250" height="110" fill="#fff"/><path d="M60 164 H310" stroke="#ffd23f" stroke-width="5"/>` + tap('נרות שבת', A.candles(120, 166, 1), [120, 120, 48]) + tap('חלה', A.challah(240, 162, 1), [240, 146, 50]) + tap('חיים!', A.haim(30, 248, .7, { wave: true }), [30, 186, 40]) + mic(350, 248, .95, { cheer: true }) },
     { end: true, t: ['סוף!'], pr: 'עוד פעם?',
@@ -497,7 +512,7 @@ const BRIA = {
 const cnt = (c, hit) => tap('', c, hit, 'count');
 const desert = () => A.sky('gDesert') + A.dunes(190);
 const field = () => A.sky('gDay') + A.hill(200, '#9fd36a', '#7fc05a');
-const endArt = () => A.sky('gDay') + A.rainbow(200, 270, 190, 10) + A.cloud(70, 60, .8) + A.cloud(330, 54, .7) + A.hill(214, '#9fd36a', '#7fc05a') + tap('פרח', A.flower(80, 242, 1.2), [80, 196, 30]) + tap('פרח', A.flower(320, 244, 1.2, '#ffd23f'), [320, 198, 30]) + mic(200, 246, 1.2, { cheer: true });
+const endArt = () => A.sky('gDay') + A.rainbow(200, 270, 190, 10) + A.cloud(70, 60, .8) + A.cloud(330, 54, .7) + A.hill(214, '#9fd36a', '#7fc05a') + tap('פרח', A.flower(80, 242, 1.2), [80, 196, 30]) + tap('בלה! הב הב!', A.bella(300, 252, .75, { wag: true }), [320, 214, 34]) + mic(190, 246, 1.2, { cheer: true });
 const END = { end: true, t: ['סוף!'], pr: 'עוד פעם?', art: endArt };
 const avraham = (x, y, s, o = {}) => tap('אברהם', A.elder(x, y, s, Object.assign({ robe: '#2f5fa8' }, o)), [x, y - 80 * s, 50 * s]);
 
@@ -526,7 +541,7 @@ const VAYERA_M = { title: 'מיכל והאורחים', pages: [
   { t: ['פתאום, שלושה אורחים!', 'אברהם רץ אליהם.'], ref: 'ברוכים הבאים!', pr: 'געי באורחים!', art: () => desert() + [[60, 228], [105, 232], [150, 236]].map(([x, y]) => tap('שלום!', A.elder(x, y, .58, { staff: true, robe: '#efe6d2', cloth: '#fff', halo: true }), [x, y - 50, 32])).join('') + avraham(260, 240, .78, { out: true, flip: true }) },
   { t: ['שרה אפתה', 'עוגות טעימות.'], pr: 'געי בעוגות!', art: () => `<rect width="400" height="260" fill="#e9b77a"/><rect width="400" height="40" fill="url(#pTent)"/>` + A.glow(330, 80, 90) + `<rect y="214" width="400" height="46" fill="#c98f5a"/>` + tap('מממ, עוגה!', A.bowl(170, 230, 1.1), [170, 190, 50]) + tap('שרה', A.woman(270, 244, .95, { knead: true, dress: '#8a4fc1', scarf: '#f2b630', apron: true }), [270, 170, 50]) + mic(70, 248, .9, { cheer: true }) },
   { t: ['אברהם הביא לאורחים', 'מים, לחם וחלב.'], pr: 'געי באוכל!', art: () => desert() + A.tree(200, 176, 1.2) + A.elder(140, 228, .6, { robe: '#efe6d2', cloth: '#fff' }) + A.elder(260, 228, .6, { robe: '#d9cbb0', cloth: '#fff' }) + tap('לחם, מים וחלב!', A.feast(200, 196, 240), [200, 222, 70]) + avraham(352, 250, .78) },
-  { t: ['וגם מיכל אומרת לאורחים:', 'ברוכים הבאים!'], pr: 'געי בדלת!', art: () => `<rect width="400" height="205" fill="url(#gWall)"/><rect y="200" width="400" height="60" fill="#c98f5a"/>` + tap('ברוכים הבאים!', A.door(250, 30, true) + A.elder(296, 214, .66, { kippah: true, robe: '#3b4a6b', beard: '#4a3426' }) + A.woman(334, 216, .6, { dress: '#2f8a8a', scarf: '#d1495b' }), [300, 120, 70]) + mic(150, 248, 1.05, { wave: true }) },
+  { t: ['וגם מיכל אומרת לאורחים:', 'ברוכים הבאים!'], pr: 'געי בדלת!', art: () => `<rect width="400" height="205" fill="url(#gWall)"/><rect y="200" width="400" height="60" fill="#c98f5a"/>` + tap('ברוכים הבאים!', A.door(250, 30, true) + A.elder(296, 214, .66, { kippah: true, robe: '#3b4a6b', beard: '#4a3426' }) + A.woman(334, 216, .6, { dress: '#2f8a8a', scarf: '#d1495b' }), [300, 120, 70]) + mic(150, 248, 1.05, { wave: true }) + tap('בלה! הב הב!', A.bella(60, 252, .7, { wag: true }), [76, 216, 32]) },
   END] };
 
 const CHAYEI_M = { title: 'מיכל ורבקה בבאר', pages: [
@@ -593,7 +608,7 @@ const VAYECHI_M = { title: 'מיכל והברכה', pages: [
   { cover: true, art: () => A.room('night') + A.candles(110, 180, .9) + A.elder(230, 244, .85, { kippah: true, robe: '#3b4a6b', beard: '#4a3426', out: true }) + mic(300, 248, .95, { cheer: true }) },
   { t: ['יעקב גר במצרים', 'עם כל המשפחה.'], pr: 'געי במשפחה!', art: () => field() + A.pyramid(340, 200, .5) + tap('יעקב', A.elder(120, 244, .85, { robe: '#2f5fa8', staff: true }), [120, 168, 50]) + tap('יוסף', A.young(200, 244, .8, { robe: '#fff', belt: '#f2c94c' }), [200, 174, 46]) + tap('נכד', A.haim(260, 246, .55), [260, 200, 30]) },
   { t: ['יעקב בירך את הנכדים:', 'אפרים ומנשה.'], pr: 'געי באפרים ובמנשה!', art: () => `<rect width="400" height="260" fill="#f3d9a4"/><rect y="206" width="400" height="54" fill="#c98f5a"/>` + A.glow(200, 120, 100) + A.elder(200, 244, .95, { robe: '#2f5fa8', out: true }) + tap('אפרים', A.haim(140, 248, .6), [140, 196, 34]) + tap('מנשה', A.haim(260, 248, .6, { flip: true }), [260, 196, 34]) },
-  { t: ['גם בבית שלנו, בליל שבת,', 'אבא מברך את הילדים.'], pr: 'געי בנרות!', art: () => A.room('night') + `<rect x="40" y="170" width="140" height="90" fill="#fff"/><path d="M40 170 H180" stroke="#ffd23f" stroke-width="5"/><path d="M40 196 H180" stroke="#3a8ee0" stroke-width="3" opacity=".5"/>` + tap('נרות שבת', A.candles(110, 172, .9), [110, 130, 44]) + tap('אבא', A.elder(250, 246, .9, { kippah: true, robe: '#3b4a6b', beard: '#4a3426', out: true }), [250, 160, 54]) + mic(320, 250, .85, { wow: true }) },
+  { t: ['גם בבית שלנו, בליל שבת,', 'אבא מברך את הילדים.'], pr: 'געי בנרות!', art: () => A.room('night') + `<rect x="40" y="170" width="140" height="90" fill="#fff"/><path d="M40 170 H180" stroke="#ffd23f" stroke-width="5"/><path d="M40 196 H180" stroke="#3a8ee0" stroke-width="3" opacity=".5"/>` + tap('נרות שבת', A.candles(110, 172, .9), [110, 130, 44]) + tap('בלה! הב הב!', A.bella(190, 254, .5, { wag: true }), [200, 230, 24]) + tap('אבא', A.elder(260, 246, .9, { kippah: true, robe: '#3b4a6b', beard: '#4a3426', out: true }), [260, 160, 54]) + mic(330, 250, .85, { wow: true }) },
   { t: ['ישימך אלוקים,', 'כשרה, רבקה, רחל ולאה.'], ref: 'אמן!', pr: 'געי באבא!', art: () => A.room('night') + A.glow(250, 150, 110) + tap('אבא', A.elder(220, 246, .95, { kippah: true, robe: '#3b4a6b', beard: '#4a3426', out: true }), [220, 160, 54]) + mic(290, 250, .95, { cheer: true }) + A.sparkles([[260, 70, 9], [190, 80, 7]]) },
   { t: ['סיימנו את ספר בראשית!', 'חזק, חזק ונתחזק!'], pr: 'געי במיכל!', art: () => A.sky('gDay') + A.rainbow(200, 270, 190, 10) + A.hill(214, '#9fd36a', '#7fc05a') + A.sparkles([[80, 60, 10], [320, 60, 10], [200, 40, 8], [140, 110, 7], [270, 110, 7]]) + mic(200, 248, 1.2, { cheer: true }) },
   END] };

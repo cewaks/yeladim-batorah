@@ -63,7 +63,8 @@ A.haim = (x, y, s = 1, o = {}) => {
   if (o.leaf) R = [30, -82];
   if (o.cheer) { L = [-34, -104]; R = [34, -104]; }
   const arm = (sx, [hx, hy]) => `<path d="M${sx} -68 L${hx} ${hy}" stroke="${sl}" stroke-width="9" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5.5" fill="${sk}"/>`;
-  const hair = [[-17, -101, 8], [-11, -110, 8], [-2, -114, 8], [8, -112, 8], [16, -105, 8], [19, -97, 6], [-20, -94, 5]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#4a2c1a"/>`).join('');
+  const hair = `<path d="M-21 -92 Q-24 -117 0 -118 Q24 -117 21 -92 Q18 -104 8 -106 Q2 -101 -6 -105 Q-14 -104 -21 -92Z" fill="#8a5d38"/><path d="M-12 -112 Q0 -118 12 -112" stroke="#a87a4e" stroke-width="2" fill="none"/>`;
+  const specs = `<g fill="#ffffff22" stroke="#1f2a4a" stroke-width="2.2"><circle cx="-7.5" cy="-93" r="6.2"/><circle cx="7.5" cy="-93" r="6.2"/></g><path d="M-1.5 -93 H1.5 M-13.7 -94 L-19 -96 M13.7 -94 L19 -96" stroke="#1f2a4a" stroke-width="2"/>`;
   const mouth = o.grumpy ? `<path d="M-6 -79 Q0 -84 6 -79" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
     : o.wow ? `<ellipse cy="-81" rx="4" ry="5" fill="#7a3b2a"/>`
       : `<path d="M-7 -84 Q0 -76 7 -84" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
@@ -78,8 +79,8 @@ A.haim = (x, y, s = 1, o = {}) => {
   <circle cx="-20" cy="-92" r="4.5" fill="${sk}"/><circle cx="20" cy="-92" r="4.5" fill="${sk}"/>
   <circle cy="-94" r="20" fill="${sk}"/>${hair}
   <path d="M-12 -112 Q0 -125 12 -112 Q0 -115 -12 -112Z" fill="#1f5fbf"/><path d="M-11 -113 Q0 -116 11 -113" stroke="#fff" stroke-width="1.5" fill="none"/>
-  <circle cx="-7" cy="-93" r="2.6" fill="#2a1a10"/><circle cx="7" cy="-93" r="2.6" fill="#2a1a10"/>
-  <circle cx="-12" cy="-85" r="4" fill="#f08a7a" opacity=".45"/><circle cx="12" cy="-85" r="4" fill="#f08a7a" opacity=".45"/>${mouth}
+  <circle cx="-7.5" cy="-93" r="2.4" fill="#2a1a10"/><circle cx="7.5" cy="-93" r="2.4" fill="#2a1a10"/>${specs}
+  <circle cx="-12" cy="-84" r="4" fill="#f08a7a" opacity=".45"/><circle cx="12" cy="-84" r="4" fill="#f08a7a" opacity=".45"/>${mouth}
   ${o.book ? `${A.glow(0, -66, 46)}<path d="M0 -58 L-24 -63 L-24 -80 L0 -75Z" fill="#fffdf4" stroke="#b08a50"/><path d="M0 -58 L24 -63 L24 -80 L0 -75Z" fill="#fffdf4" stroke="#b08a50"/><path d="M-20 -68 L-5 -65 M-20 -73 L-5 -70 M5 -65 L20 -68 M5 -70 L20 -73" stroke="#6b5a3a" stroke-width="1"/>` : ''}
   ${o.leaf ? `<g transform="translate(34 -88) rotate(-35)"><ellipse rx="5" ry="12" fill="#5a9a3c"/><path d="M0 -11 V11" stroke="#3d7028" stroke-width="1.2"/></g>` : ''}
   ${o.hay ? `<ellipse cx="0" cy="-60" rx="20" ry="9" fill="#e8c35a"/><path d="M-16 -62 L16 -58 M-14 -57 L14 -63 M-18 -60 L18 -60" stroke="#c99b2e" stroke-width="1.5"/>` : ''}
