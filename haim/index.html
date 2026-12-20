@@ -190,9 +190,9 @@ A.elder = (x, y, s = 1, o = {}) => {
   <path d="M-28 -52 Q0 -45 28 -52" stroke="${o.belt || '#d9a441'}" stroke-width="6" fill="none"/>
   ${arm(-20, L)}${arm(20, R)}
   ${o.hammer ? `<path d="M40 -100 L52 -122" stroke="#6b4423" stroke-width="4"/><rect x="44" y="-132" width="20" height="10" rx="2" fill="#7d8694" transform="rotate(-30 54 -127)"/>` : ''}
-  ${o.kippah ? '' : `<path d="M-21 -116 Q-22 -144 0 -145 Q22 -144 21 -116 L26 -92 L-26 -92Z" fill="${cloth}"/>`}
+  ${o.kippah || o.short ? '' : `<path d="M-21 -116 Q-22 -144 0 -145 Q22 -144 21 -116 L26 -92 L-26 -92Z" fill="${cloth}"/>`}
   <circle cy="-118" r="16" fill="${sk}"/>
-  ${o.kippah ? `<path d="M-16 -122 Q-14 -138 0 -138 Q14 -138 16 -122 Q0 -128 -16 -122Z" fill="${o.hair || '#3a2618'}"/><path d="M-9 -134 Q0 -142 9 -134Z" fill="#222"/>` : `<path d="M-18 -122 Q-16 -142 0 -142 Q16 -142 18 -122 Q0 -131 -18 -122Z" fill="${cloth}"/><path d="M-18 -124 Q0 -132 18 -124" stroke="${o.band || '#6b4423'}" stroke-width="3" fill="none"/>`}
+  ${o.kippah || o.short ? `<path d="M-17 -118 Q-18 -140 0 -140 Q18 -140 17 -118 Q14 -128 4 -129 Q-6 -126 -14 -128 Q-16 -124 -17 -118Z" fill="${o.hair || '#3a2618'}"/>${o.kippah ? `<path d="M-9 -134 Q0 -142 9 -134Z" fill="#222"/>` : ''}` : `<path d="M-18 -122 Q-16 -142 0 -142 Q16 -142 18 -122 Q0 -131 -18 -122Z" fill="${cloth}"/><path d="M-18 -124 Q0 -132 18 -124" stroke="${o.band || '#6b4423'}" stroke-width="3" fill="none"/>`}
   ${beard ? `<path d="M-15 -118 Q-17 -95 0 -84 Q17 -95 15 -118 Q8 -107 0 -109 Q-8 -107 -15 -118Z" fill="${beard}"/><path d="M-5 -108 Q0 -105 5 -108" stroke="#8a6a5a" stroke-width="1.6" fill="none"/>` : `<path d="M-6 -110 Q0 -104 6 -110" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/>`}
   <circle cx="-6" cy="-122" r="2.3" fill="#2a1a10"/><circle cx="6" cy="-122" r="2.3" fill="#2a1a10"/>`);
 };

@@ -46,3 +46,16 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
   .tnav{grid-column:2;padding-bottom:max(4px,env(safe-area-inset-bottom,0px))}
   .tline p{font-size:22px}.tline .pr{font-size:19px}.tline h1{font-size:32px}
 }
+.home{position:fixed;top:max(10px,env(safe-area-inset-top,0px));inset-inline-end:max(10px,env(safe-area-inset-right,0px));z-index:3;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--frame);display:grid;place-items:center;box-shadow:0 4px 0 #0002}
+.home svg{width:28px;height:28px}
+.tap.done .in{opacity:.55}
+#lib{height:100%;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 24px max(14px,env(safe-area-inset-left,0px))}
+#lib h1{font:400 clamp(32px,6vw,52px)/1.05 "Secular One","Varela Round",sans-serif;color:#fff;text-align:center;margin:6px 0 16px}
+#shelf{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}
+.mcov{padding:0;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 5px 0 #0002;color:#2b1d1d;display:flex;flex-direction:column}
+.mcov svg{width:100%;aspect-ratio:400/260;display:block}
+.mcov span{display:flex;align-items:center;justify-content:center;gap:6px;font:400 22px/1.2 "Secular One","Varela Round",sans-serif;padding:8px 6px 10px}
+.mcov span svg{width:24px;aspect-ratio:1}
+:root[data-theme=dark] .mcov{background:#3a1f2b;color:#fff3ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mcov{background:#3a1f2b;color:#fff3ec}}
+#reader{position:fixed;inset:0;background:var(--frame)}
