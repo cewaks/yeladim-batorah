@@ -16,3 +16,16 @@ H
 echo '<script>{'; cat src/art.js src/nikud.js src/reader.js src/noach.js src/vayera.js src/hub.js; echo '}</script></body></html>'
 } > haim/index.html
 echo "built haim/index.html"
+
+# ---- Michal ----
+{
+echo '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+echo "<title>מיכל בתורה</title>"
+echo '<meta name="claude:search" content="ספר ילדים דיגיטלי בעברית לגיל שלוש, על בריאת העולם: יום אחרי יום, עם ציור גדול, משפט קצר שנאמר בקול, ודברים שנוגעים בהם והם קופצים ומדברים. Interactive Hebrew picture book for toddlers about the seven days of creation.">'
+echo '<meta name="theme-color" content="#ff7759"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="מיכל בתורה"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
+echo "$FONTS<style>"; cat src/toddler.css; echo '</style></head><body><div id="app"></div>'
+echo '<script>{'; cat src/art.js src/art-michal.js src/toddler.js src/michal-bria.js
+echo 'Toddler(document.getElementById("app"), BRIA);'
+echo '}</script></body></html>'
+} > michal/index.html
+echo "built michal/index.html"
