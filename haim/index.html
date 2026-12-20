@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ההרפתקאות של חיים בתורה</title>
+<meta name="claude:search" content="ספרייה של ספרי ילדים דיגיטליים בעברית, סדרה שבה ילד בן שמונה נכנס בכל שבוע לסיפור מפרשת השבוע. מדף של כריכות מאוירות: תיבת נח, האורחים של אברהם, וסיפורים שיגיעו בקרוב. אפשר לפתוח את הפרק החדש ולקרוא אותו עמוד אחרי עמוד, עם בחירות לאורך הדרך. Hebrew weekly Torah portion storybook series for kids.">
+<meta name="theme-color" content="#1d3f8f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="חיים בתורה"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@500&family=Secular+One&family=Varela+Round&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--frame:light-dark(#1d3f8f,#0b1630);--paper:light-dark(#fffaf0,#16213f);--ink:light-dark(#1c2333,#f3eee2);--soft:light-dark(#5b6478,#b9c0d3);--gold:#f5b72e;--deep:light-dark(#1d3f8f,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body,#app{height:100%;margin:0}
+body{background:var(--frame);color:var(--ink);font:18px/1.6 "Varela Round","Rubik",system-ui,sans-serif;overflow:hidden}
+h1,h2,.ttl{font-family:"Secular One","Rubik",system-ui,sans-serif;font-weight:400}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:46px;padding:0 22px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.book{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:1240px;margin:0 auto;padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0)}
+.book header{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#fff}
+.book header .ttl{font-size:19px;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{font-size:14px;opacity:.8;flex:none}
+.book header .ic{flex:none}
+@media(max-width:480px){.cnt{display:none}}
+.ic{display:inline-flex;align-items:center;gap:6px;background:#ffffff1f;color:#fff;min-height:42px;padding:0 16px;font-size:15px}
+.ic.on{background:var(--gold);color:#1c2333}
+.stage{display:grid;grid-template-rows:auto minmax(0,1fr);padding:0 16px}
+.art{border-radius:24px 24px 0 0;overflow:hidden;background:#9fd0f0;touch-action:pan-y;aspect-ratio:400/260;max-height:46vh;width:100%;margin:0 auto}
+.art svg{width:100%;height:100%;display:block}
+.txt{background:var(--paper);border-radius:0 0 24px 24px;padding:20px clamp(18px,3vw,36px);overflow:auto}
+.txt p{margin:0 0 .65em;font-size:clamp(19px,2.1vw,22px);line-height:1.75;max-width:32em}
+.txt h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:4px 0 10px;color:var(--deep)}
+.txt .sub{font-size:20px;color:var(--soft);margin:0 0 4px}
+.txt .ded{font-size:18px;color:var(--soft)}
+.go{background:var(--gold);color:#1c2333;font-size:21px;min-height:54px;padding:0 34px;margin-top:6px}
+.ask{font-family:"Secular One","Rubik",sans-serif;color:var(--deep);margin-top:.9em!important}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;max-width:32em}
+.choice{background:var(--frame);color:#fff;min-height:56px;font-size:19px;border-radius:18px;padding:8px 18px}
+:root[data-theme=dark] .choice{background:#2a4aa8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .choice{background:#2a4aa8}}
+.book nav{display:flex;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.prev{background:transparent;color:#fff;border:2px solid #ffffff66}
+.next{background:var(--gold);color:#1c2333;margin-inline-start:auto;font-size:19px;padding:0 34px}
+.end h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 12px;color:var(--deep)}
+.end h3{font-family:"Secular One","Rubik",sans-serif;font-weight:400;font-size:20px;margin:18px 0 6px;color:var(--deep)}
+.end ul{margin:0;padding-inline-start:22px;font-size:19px;line-height:1.7;max-width:32em}
+.bracha{background:light-dark(#fff1c9,#2a2a3e);border-radius:16px;padding:12px 16px;font-size:20px;max-width:32em}
+.again{background:var(--gold);color:#1c2333;margin-top:18px}
+.turn .art svg,.turn .txt>*{animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.turn .art svg,.turn .txt>*{animation:none}}
+@media(min-width:820px){
+  .stage{grid-template-rows:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .art{aspect-ratio:auto;max-height:none;border-radius:0;border-start-start-radius:24px;border-end-start-radius:24px}
+  .txt{border-radius:0;border-start-end-radius:24px;border-end-end-radius:24px;padding-top:32px;display:flex;flex-direction:column}
+  .txt>*{flex:none}.txt>:first-child{margin-top:auto}.txt>:last-child{margin-bottom:auto}
+}
+.w{font:inherit;color:inherit;background:none;border:0;border-radius:4px;padding:0 1px;min-height:0;line-height:inherit;cursor:pointer;border-bottom:2.5px dotted var(--gold)}
+.w.on{background:light-dark(#ffe9a8,#3a3a5a)}
+.tip{position:fixed;z-index:20;background:var(--paper);color:var(--ink);border:3px solid var(--gold);border-radius:18px;padding:6px 20px 10px;font:500 40px/1.5 "Noto Sans Hebrew","Arial Hebrew",sans-serif;box-shadow:0 6px 20px #0004;pointer-events:none}
+.hint{font-size:16px!important;color:var(--soft)}
+body.lib{overflow:auto;height:auto;min-height:100%}
+body.lib.reading{overflow:hidden;height:100%}
+#reader{position:fixed;inset:0;background:var(--frame);z-index:5}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(16px,4vw,48px);max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.top h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;margin:0 0 14px;color:#fff}
+.top p{color:#dfe7ff;font-size:18px;margin:0 0 8px;max-width:30em}
+.top .how{font-size:15px;color:#b9c8f5}
+#hero{border-radius:28px;overflow:hidden;aspect-ratio:400/260}
+#hero svg{width:100%;height:100%;display:block}
+.shelfband{background:var(--paper);padding:clamp(24px,4vw,48px) max(5vw,16px) 48px;border-radius:28px 28px 0 0}
+.shelfband h2{max-width:1240px;margin:0 auto 18px;font-size:clamp(26px,3.4vw,34px);color:var(--deep)}
+#shelf{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.ep{background:light-dark(#fff,#1d2a4d);border-radius:22px;overflow:hidden;box-shadow:0 2px 0 light-dark(#e8dcc0,#0b1630);display:flex;flex-direction:column}
+.cov{position:relative;aspect-ratio:400/260}
+.cov svg{width:100%;height:100%;display:block}
+.new{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold);color:#1c2333;border-radius:999px;padding:4px 12px;font-size:14px}
+.meta{padding:14px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.num{font-size:14px;color:var(--soft)}
+.meta h3{font-family:"Secular One","Rubik",sans-serif;font-weight:400;font-size:22px;line-height:1.2;margin:0 0 6px}
+.read{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:46px;padding:0 26px;border-radius:999px;background:var(--gold);color:#1c2333;text-decoration:none;font-size:18px}
+.read:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.soon{margin-top:auto;align-self:flex-start;font-size:15px;color:var(--soft);border:2px dashed currentColor;border-radius:999px;padding:6px 16px}
+.lock .cov{filter:saturate(.35) brightness(.9)}
+.lock h3{color:var(--soft)}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}#hero{order:-1}}
+</style></head><body class="lib">
+<div id="lib"><header class="top"><div><h1>ההרפתקאות של חיים בתורה</h1><p>בכל שבוע חיים נכנס לסיפור מפרשת השבוע, פוגש את הגיבורים ועוזר להם.</p><p class="how">פרק חדש לפי הפרשה, עם בחירות ושאלות לשיחה בשולחן השבת.</p></div><div id="hero"></div></header>
+<section class="shelfband"><h2>המדף של חיים</h2><div id="shelf"></div></section></div>
+<section id="reader" hidden></section>
+<script>{
+// Ilustrações em SVG. Cada função recebe a posição dos pés (x,y) e a escala.
+const A = {};
+const T = (x, y, s = 1, flip) => `translate(${x} ${y}) scale(${flip ? -s : s} ${s})`;
+const G = (t, c) => `<g transform="${t}">${c}</g>`;
+const shadow = (rx) => `<ellipse cy="2" rx="${rx}" ry="${rx / 5}" fill="#000" opacity=".15"/>`;
+
+const DEFS = `<defs>
+<linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5db7ee"/><stop offset="1" stop-color="#d4efff"/></linearGradient>
+<linearGradient id="gStorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3a52"/><stop offset="1" stop-color="#6f7f99"/></linearGradient>
+<linearGradient id="gDesert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa94d"/><stop offset="1" stop-color="#ffe7a8"/></linearGradient>
+<linearGradient id="gCalm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5"/><stop offset="1" stop-color="#ffe3c2"/></linearGradient>
+<linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1c46"/><stop offset="1" stop-color="#2b3f86"/></linearGradient>
+<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f86c9"/><stop offset="1" stop-color="#174a86"/></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6c8"/><stop offset="1" stop-color="#eccf9f"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4426"/><stop offset="1" stop-color="#8a5a32"/></linearGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#fff2a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>
+<pattern id="pStripe" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="8" height="4" fill="#3d7fd9"/></pattern>
+<pattern id="pTent" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#b94a32"/><rect width="14" height="28" fill="#e3a043"/></pattern>
+</defs>`;
+
+// as definições ficam uma vez só, fora de qualquer área oculta, para todos os desenhos
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${DEFS}</svg>`);
+const svg = (c) => `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">${c}</svg>`;
+
+// ---------- cenário ----------
+A.sky = (id) => `<rect width="400" height="260" fill="url(#${id})"/>`;
+A.sun = (x, y, r = 26) => `<circle cx="${x}" cy="${y}" r="${r * 1.9}" fill="url(#gGlow)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffd93b"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .55}" fill="#ffe98a"/>`;
+A.cloud = (x, y, s = 1, f = '#fff') => G(T(x, y, s), `<circle cx="-26" cy="0" r="16" fill="${f}"/><circle cx="0" cy="-10" r="22" fill="${f}"/><circle cx="26" cy="-2" r="17" fill="${f}"/><rect x="-42" y="0" width="86" height="14" rx="7" fill="${f}"/>`);
+A.rain = (n = 46, h = 230) => { let s = ''; for (let i = 0; i < n; i++) { const x = (i * 37) % 410, y = (i * 53) % h; s += `M${x} ${y} l-5 14 `; } return `<path d="${s}" stroke="#cfe3ff" stroke-width="2" stroke-linecap="round" opacity=".75"/>`; };
+A.rainbow = (cx, cy, r, w = 9) => ['#e84a3c', '#f39a2e', '#f7d23c', '#58b34a', '#3a8ee0', '#4b55c4', '#8a4fc1'].map((c, i) => `<circle cx="${cx}" cy="${cy}" r="${r - i * w}" fill="none" stroke="${c}" stroke-width="${w + .5}"/>`).join('');
+A.stars = (n = 30, h = 140) => { let s = ''; for (let i = 0; i < n; i++) { const x = (i * 71) % 400, y = (i * 29) % h + 6, r = i % 3 ? 1.3 : 2.2; s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${i % 2 ? .7 : 1}"/>`; } return s; };
+A.sea = (y = 180, calm) => `<path d="M0 ${y} Q25 ${y - 8} 50 ${y} T100 ${y} T150 ${y} T200 ${y} T250 ${y} T300 ${y} T350 ${y} T400 ${y} V260 H0Z" fill="url(#gSea)"/>` + (calm ? '' : `<path d="M10 ${y + 22} q15 -8 30 0 M120 ${y + 34} q15 -8 30 0 M240 ${y + 18} q15 -8 30 0 M320 ${y + 44} q15 -8 30 0" stroke="#bfe3ff" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+A.hill = (y, f, f2) => `<path d="M-10 ${y} Q100 ${y - 40} 210 ${y - 6} T420 ${y - 14} V270 H-10Z" fill="${f}"/>` + (f2 ? `<path d="M-10 ${y + 30} Q140 ${y} 260 ${y + 24} T420 ${y + 18} V270 H-10Z" fill="${f2}"/>` : '');
+A.sparkles = (pts) => pts.map(([x, y, r = 6]) => `<path d="M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r}Z" fill="#ffe27a"/>`).join('');
+A.glow = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gGlow)"/>`;
+A.tree = (x, y, s = 1) => G(T(x, y, s), `${shadow(40)}<path d="M-6 0 Q-4 -50 -10 -80 L6 -80 Q4 -40 8 0Z" fill="#6b4423"/><circle cx="-26" cy="-92" r="26" fill="#4e8f3a"/><circle cx="16" cy="-100" r="30" fill="#4e8f3a"/><circle cx="-4" cy="-122" r="26" fill="#5fa046"/><circle cx="-14" cy="-104" r="16" fill="#6fb455" opacity=".8"/>`);
+A.palm = (x, y, s = 1) => G(T(x, y, s), `<path d="M-4 0 Q4 -60 -4 -120 L4 -120 Q12 -60 6 0Z" fill="#8a5a32"/>${[[-50, -100], [-40, -136], [40, -136], [52, -100], [0, -150]].map(([a, b]) => `<path d="M0 -120 Q${a / 2} ${b - 14} ${a} ${b}" stroke="#4e8f3a" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}`);
+
+// quarto de casa
+A.room = (win = 'rain') => {
+  const inside = {
+    rain: `<rect width="110" height="90" fill="#8ea6c0"/><circle cx="20" cy="22" r="14" fill="#c9d6e4"/><circle cx="42" cy="16" r="16" fill="#c9d6e4"/><path d="M10 40 l-4 10 M30 55 l-4 10 M52 38 l-4 10 M74 60 l-4 10 M90 34 l-4 10 M66 20 l-4 10 M18 70 l-4 10" stroke="#e6eef7" stroke-width="2"/>`,
+    rainbow: `<rect width="110" height="90" fill="#8fd0f5"/>${A.rainbow(55, 100, 70, 6)}<circle cx="18" cy="70" r="14" fill="#fff"/><circle cx="96" cy="74" r="12" fill="#fff"/>`,
+    night: `<rect width="110" height="90" fill="#1c2b5e"/><circle cx="80" cy="24" r="11" fill="#fff6c8"/><circle cx="20" cy="18" r="1.6" fill="#fff"/><circle cx="44" cy="40" r="1.4" fill="#fff"/><circle cx="30" cy="62" r="1.6" fill="#fff"/>`
+  }[win];
+  return `<rect width="400" height="205" fill="url(#gWall)"/>
+  <rect x="248" y="34" width="116" height="96" fill="#8a5a32" rx="3"/><svg x="251" y="37" width="110" height="90" viewBox="0 0 110 90">${inside}</svg>
+  <path d="M306 37 V127 M251 82 H361" stroke="#8a5a32" stroke-width="4"/>
+  <rect x="18" y="48" width="78" height="118" fill="#8a5a32" rx="3"/><rect x="24" y="54" width="66" height="106" fill="#5c3a20"/>
+  ${[[28, 58, '#d1495b'], [40, 62, '#3a8ee0'], [52, 58, '#f2b630'], [64, 60, '#58b34a'], [76, 64, '#8a4fc1'], [30, 112, '#3a8ee0'], [42, 108, '#f39a2e'], [54, 112, '#d1495b'], [68, 110, '#f2b630']].map(([x, y, c]) => `<rect x="${x}" y="${y}" width="10" height="${y < 100 ? 40 - (y - 58) : 44 - (y - 108)}" fill="${c}"/>`).join('')}
+  <rect x="24" y="102" width="66" height="5" fill="#8a5a32"/>
+  <rect y="200" width="400" height="60" fill="#c98f5a"/><rect y="198" width="400" height="6" fill="#a8743f"/>
+  <ellipse cx="190" cy="232" rx="140" ry="24" fill="#2e5fb3"/><ellipse cx="190" cy="232" rx="118" ry="17" fill="none" stroke="#f2b630" stroke-width="3"/>`;
+};
+
+// ---------- personagens ----------
+// Chaim: 8 anos, cabelo cacheado, kipá azul, camisa listrada, tsitsit
+A.haim = (x, y, s = 1, o = {}) => {
+  const sk = '#f3c9a2', sl = '#3d7fd9';
+  let L = [-27, -44], R = [27, -44];
+  if (o.wave) R = [34, -104];
+  if (o.book || o.hay) { L = [-15, -58]; R = [15, -58]; }
+  if (o.leaf) R = [30, -82];
+  if (o.cheer) { L = [-34, -104]; R = [34, -104]; }
+  const arm = (sx, [hx, hy]) => `<path d="M${sx} -68 L${hx} ${hy}" stroke="${sl}" stroke-width="9" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5.5" fill="${sk}"/>`;
+  const hair = [[-17, -101, 8], [-11, -110, 8], [-2, -114, 8], [8, -112, 8], [16, -105, 8], [19, -97, 6], [-20, -94, 5]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#4a2c1a"/>`).join('');
+  const mouth = o.grumpy ? `<path d="M-6 -79 Q0 -84 6 -79" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+    : o.wow ? `<ellipse cy="-81" rx="4" ry="5" fill="#7a3b2a"/>`
+      : `<path d="M-7 -84 Q0 -76 7 -84" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return G(T(x, y, s, o.flip), `${shadow(24)}
+  <rect x="-12" y="-42" width="10" height="38" rx="4" fill="#2d3a5a"/><rect x="2" y="-42" width="10" height="38" rx="4" fill="#2d3a5a"/>
+  <ellipse cx="-9" cy="-4" rx="9" ry="5" fill="#3b2a20"/><ellipse cx="9" cy="-4" rx="9" ry="5" fill="#3b2a20"/>
+  <path d="M-17 -44 L-18 -24 M-14 -44 L-14 -22 M17 -44 L18 -24 M14 -44 L14 -22" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M-20 -42 Q-22 -72 0 -74 Q22 -72 20 -42 Z" fill="url(#pStripe)"/>
+  <path d="M8 -73 Q22 -70 20 -42 L10 -42Z" fill="#000" opacity=".1"/>
+  ${o.grumpy ? `<rect x="-22" y="-64" width="44" height="12" rx="6" fill="${sl}"/><circle cx="-18" cy="-58" r="5" fill="${sk}"/><circle cx="18" cy="-58" r="5" fill="${sk}"/>` : arm(-17, L) + arm(17, R)}
+  <rect x="-5" y="-80" width="10" height="8" fill="${sk}"/>
+  <circle cx="-20" cy="-92" r="4.5" fill="${sk}"/><circle cx="20" cy="-92" r="4.5" fill="${sk}"/>
+  <circle cy="-94" r="20" fill="${sk}"/>${hair}
+  <path d="M-12 -112 Q0 -125 12 -112 Q0 -115 -12 -112Z" fill="#1f5fbf"/><path d="M-11 -113 Q0 -116 11 -113" stroke="#fff" stroke-width="1.5" fill="none"/>
+  <circle cx="-7" cy="-93" r="2.6" fill="#2a1a10"/><circle cx="7" cy="-93" r="2.6" fill="#2a1a10"/>
+  <circle cx="-12" cy="-85" r="4" fill="#f08a7a" opacity=".45"/><circle cx="12" cy="-85" r="4" fill="#f08a7a" opacity=".45"/>${mouth}
+  ${o.book ? `${A.glow(0, -66, 46)}<path d="M0 -58 L-24 -63 L-24 -80 L0 -75Z" fill="#fffdf4" stroke="#b08a50"/><path d="M0 -58 L24 -63 L24 -80 L0 -75Z" fill="#fffdf4" stroke="#b08a50"/><path d="M-20 -68 L-5 -65 M-20 -73 L-5 -70 M5 -65 L20 -68 M5 -70 L20 -73" stroke="#6b5a3a" stroke-width="1"/>` : ''}
+  ${o.leaf ? `<g transform="translate(34 -88) rotate(-35)"><ellipse rx="5" ry="12" fill="#5a9a3c"/><path d="M0 -11 V11" stroke="#3d7028" stroke-width="1.2"/></g>` : ''}
+  ${o.hay ? `<ellipse cx="0" cy="-60" rx="20" ry="9" fill="#e8c35a"/><path d="M-16 -62 L16 -58 M-14 -57 L14 -63 M-18 -60 L18 -60" stroke="#c99b2e" stroke-width="1.5"/>` : ''}
+  ${o.flour ? `<circle cx="-10" cy="-86" r="2" fill="#fff"/><circle cx="9" cy="-101" r="2.4" fill="#fff"/><circle cx="-14" cy="-62" r="3" fill="#fff"/><circle cx="12" cy="-52" r="3" fill="#fff"/>` : ''}`);
+};
+
+// homem idoso de túnica (Noé, Abraão, visitantes)
+A.elder = (x, y, s = 1, o = {}) => {
+  const robe = o.robe || '#7b4a2a', cloth = o.cloth || '#efe6d2', sk = o.skin || '#e9b892', beard = o.beard === undefined ? '#f4f1ea' : o.beard;
+  let L = [-30, -50], R = [30, -50];
+  if (o.out) { L = [-46, -106]; R = [46, -106]; }
+  if (o.staff) R = [34, -74];
+  if (o.hammer) R = [40, -100];
+  if (o.point) R = [36, -126];
+  if (o.give) { L = [-8, -64]; R = [40, -72]; }
+  const arm = (sx, [hx, hy]) => `<path d="M${sx} -90 L${hx} ${hy}" stroke="${robe}" stroke-width="13" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="6.5" fill="${sk}"/>`;
+  return G(T(x, y, s, o.flip), `${o.halo ? A.glow(0, -80, 90) : ''}${shadow(34)}
+  ${o.staff ? `<path d="M36 -156 Q39 -80 38 2" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/>` : ''}
+  <path d="M-24 -96 Q-30 -48 -34 0 L34 0 Q30 -48 24 -96 Q0 -104 -24 -96Z" fill="${robe}"/>
+  <path d="M8 -99 Q18 -50 14 0 L34 0 Q30 -48 24 -96Z" fill="#000" opacity=".13"/>
+  <path d="M-28 -52 Q0 -45 28 -52" stroke="${o.belt || '#d9a441'}" stroke-width="6" fill="none"/>
+  ${arm(-20, L)}${arm(20, R)}
+  ${o.hammer ? `<path d="M40 -100 L52 -122" stroke="#6b4423" stroke-width="4"/><rect x="44" y="-132" width="20" height="10" rx="2" fill="#7d8694" transform="rotate(-30 54 -127)"/>` : ''}
+  ${o.kippah ? '' : `<path d="M-21 -116 Q-22 -144 0 -145 Q22 -144 21 -116 L26 -92 L-26 -92Z" fill="${cloth}"/>`}
+  <circle cy="-118" r="16" fill="${sk}"/>
+  ${o.kippah ? `<path d="M-16 -122 Q-14 -138 0 -138 Q14 -138 16 -122 Q0 -128 -16 -122Z" fill="${o.hair || '#3a2618'}"/><path d="M-9 -134 Q0 -142 9 -134Z" fill="#222"/>` : `<path d="M-18 -122 Q-16 -142 0 -142 Q16 -142 18 -122 Q0 -131 -18 -122Z" fill="${cloth}"/><path d="M-18 -124 Q0 -132 18 -124" stroke="${o.band || '#6b4423'}" stroke-width="3" fill="none"/>`}
+  ${beard ? `<path d="M-15 -118 Q-17 -95 0 -84 Q17 -95 15 -118 Q8 -107 0 -109 Q-8 -107 -15 -118Z" fill="${beard}"/><path d="M-5 -108 Q0 -105 5 -108" stroke="#8a6a5a" stroke-width="1.6" fill="none"/>` : `<path d="M-6 -110 Q0 -104 6 -110" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/>`}
+  <circle cx="-6" cy="-122" r="2.3" fill="#2a1a10"/><circle cx="6" cy="-122" r="2.3" fill="#2a1a10"/>`);
+};
+
+// mulher com lenço (Sara, a mãe de Chaim)
+A.woman = (x, y, s = 1, o = {}) => {
+  const dress = o.dress || '#b04a6a', scarf = o.scarf || '#2f5fa8', sk = o.skin || '#efc19c';
+  let L = [-28, -50], R = [28, -50];
+  if (o.knead) { L = [-14, -60]; R = [14, -60]; }
+  if (o.wave) R = [40, -110];
+  const arm = (sx, [hx, hy]) => `<path d="M${sx} -88 L${hx} ${hy}" stroke="${dress}" stroke-width="12" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="6" fill="${sk}"/>`;
+  return G(T(x, y, s, o.flip), `${shadow(32)}
+  <path d="M-20 -94 Q-28 -46 -34 0 L34 0 Q28 -46 20 -94 Q0 -100 -20 -94Z" fill="${dress}"/>
+  <path d="M6 -97 Q16 -50 14 0 L34 0 Q28 -46 20 -94Z" fill="#000" opacity=".12"/>
+  ${o.apron ? `<path d="M-16 -70 L16 -70 L20 -10 L-20 -10Z" fill="#fff" opacity=".9"/>` : ''}
+  ${arm(-17, L)}${arm(17, R)}
+  <circle cy="-114" r="16" fill="${sk}"/>
+  <path d="M-19 -114 Q-20 -138 0 -139 Q20 -138 19 -114 Q16 -126 0 -127 Q-16 -126 -19 -114Z" fill="${scarf}"/>
+  <path d="M15 -118 Q26 -112 22 -96 L16 -100Z" fill="${scarf}"/>
+  <circle cx="-6" cy="-116" r="2.3" fill="#2a1a10"/><circle cx="6" cy="-116" r="2.3" fill="#2a1a10"/>
+  <circle cx="-10" cy="-108" r="3.5" fill="#f08a7a" opacity=".45"/><circle cx="10" cy="-108" r="3.5" fill="#f08a7a" opacity=".45"/>
+  ${o.laugh ? `<path d="M-6 -106 Q0 -99 6 -106Z" fill="#7a3b2a"/>` : `<path d="M-6 -106 Q0 -100 6 -106" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/>`}`);
+};
+
+// ---------- animais ----------
+A.elephant = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(50)}
+  ${[-32, -12, 12, 30].map(lx => `<rect x="${lx - 7}" y="-36" width="15" height="36" rx="5" fill="#7d8694"/>`).join('')}
+  <path d="M-48 -44 Q-62 -40 -58 -24" stroke="#7d8694" stroke-width="4" fill="none"/>
+  <ellipse cy="-48" rx="48" ry="32" fill="#949dab"/><path d="M-36 -66 Q0 -86 36 -66 Q0 -76 -36 -66Z" fill="#fff" opacity=".2"/>
+  <circle cx="44" cy="-62" r="24" fill="#949dab"/>
+  <path d="M60 -56 ${o.up ? 'Q88 -70 80 -106' : 'Q74 -30 70 -6'}" stroke="#949dab" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <ellipse cx="32" cy="-60" rx="15" ry="21" fill="#7d8694"/>
+  <circle cx="52" cy="-69" r="3.2" fill="#222"/><path d="M57 -48 Q64 -42 70 -48" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+
+A.giraffe = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(30)}
+  ${[-22, -10, 10, 22].map(lx => `<rect x="${lx - 3}" y="-64" width="6" height="64" rx="3" fill="#d99b30"/>`).join('')}
+  <path d="M-30 -70 Q-40 -62 -38 -48" stroke="#d99b30" stroke-width="3" fill="none"/>
+  <ellipse cy="-68" rx="31" ry="16" fill="#f2b84b"/>
+  <path d="M14 -76 L30 -152 L44 -148 L30 -70Z" fill="#f2b84b"/>
+  <path d="M33 -160 L31 -172 M41 -160 L42 -172" stroke="#b8742a" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="-173" r="3" fill="#8a5a1f"/><circle cx="42" cy="-173" r="3" fill="#8a5a1f"/>
+  <ellipse cx="42" cy="-154" rx="14" ry="9" fill="#f2b84b"/><ellipse cx="54" cy="-151" rx="7" ry="5.5" fill="#e6a63d"/>
+  <circle cx="44" cy="-157" r="2.2" fill="#222"/>
+  ${[[-14, -72, 6], [2, -62, 5], [14, -74, 4], [-24, -62, 4], [24, -100, 4], [30, -126, 3.5], [21, -84, 3.5], [36, -110, 3]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#b8742a"/>`).join('')}`);
+
+A.lion = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(34)}
+  ${[-24, -12, 14, 26].map(lx => `<rect x="${lx - 4}" y="-30" width="9" height="30" rx="4" fill="#d99a3c"/>`).join('')}
+  <path d="M-32 -40 Q-50 -52 -46 -66" stroke="#d99a3c" stroke-width="4" fill="none"/><circle cx="-46" cy="-67" r="5" fill="#b8641f"/>
+  <ellipse cy="-40" rx="34" ry="18" fill="#e8ad4f"/>
+  ${o.f ? '' : `<circle cx="34" cy="-56" r="23" fill="#b8641f"/>`}
+  <circle cx="37" cy="-55" r="14" fill="#f0c063"/><circle cx="${o.f ? 27 : 26}" cy="-66" r="4" fill="#e8ad4f"/>
+  <circle cx="33" cy="-58" r="2" fill="#222"/><circle cx="42" cy="-58" r="2" fill="#222"/><path d="M36 -51 L40 -51 L38 -48Z" fill="#6b3a1a"/>`);
+
+A.turtle = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(30)}
+  <ellipse cx="-20" cy="-2" rx="8" ry="5" fill="#8cbf6a"/><ellipse cx="18" cy="-2" rx="8" ry="5" fill="#8cbf6a"/>
+  <circle cx="35" cy="-11" r="9" fill="#8cbf6a"/><circle cx="38" cy="-13" r="1.8" fill="#222"/><path d="M36 -7 Q40 -5 43 -8" stroke="#3d7028" stroke-width="1.4" fill="none"/>
+  <path d="M-30 -4 Q-30 -38 0 -38 Q30 -38 30 -4Z" fill="#4f9a52"/>
+  <path d="M-12 -4 L-8 -22 L8 -22 L12 -4 M-8 -22 L0 -36 L8 -22 M-22 -14 L-8 -22 M22 -14 L8 -22" stroke="#357a3a" stroke-width="2.4" fill="none"/>
+  <path d="M-18 -30 Q0 -40 18 -30" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>
+  <rect x="-33" y="-7" width="66" height="7" rx="3.5" fill="#357a3a"/>`);
+
+A.rabbit = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(16)}
+  <circle cx="-14" cy="-14" r="5" fill="#fff"/><ellipse cy="-14" rx="15" ry="12" fill="#e6ded4"/>
+  <ellipse cx="9" cy="-48" rx="4" ry="13" fill="#e6ded4"/><ellipse cx="18" cy="-46" rx="4" ry="13" fill="#e6ded4" transform="rotate(14 18 -46)"/>
+  <circle cx="14" cy="-28" r="10" fill="#e6ded4"/><circle cx="17" cy="-30" r="1.8" fill="#222"/><circle cx="23" cy="-26" r="2" fill="#e88a9a"/>`);
+
+A.bird = (x, y, s = 1, o = {}) => {
+  const b = o.color || '#f8f8f6', w = o.wing || '#d8dde3';
+  return G(T(x, y, s, o.flip), `<path d="M-14 0 L-28 -6 L-26 6Z" fill="${w}"/><ellipse rx="15" ry="9" fill="${b}"/>
+  <path d="M-6 -2 Q-2 -30 14 -34 Q8 -12 6 0Z" fill="${w}"/>
+  <circle cx="13" cy="-6" r="7" fill="${b}"/><circle cx="15" cy="-8" r="1.6" fill="#222"/><path d="M19 -7 L27 -5 L19 -3Z" fill="#f39a2e"/>
+  ${o.leaf ? `<g transform="translate(30 -4) rotate(20)"><ellipse rx="8" ry="3.5" fill="#5a9a3c"/><path d="M-8 0 H8" stroke="#3d7028" stroke-width="1"/></g>` : ''}`);
+};
+
+A.calf = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${shadow(28)}
+  ${[-18, -8, 10, 20].map(lx => `<rect x="${lx - 3}" y="-24" width="7" height="24" rx="3" fill="#a8693c"/>`).join('')}
+  <path d="M-26 -30 Q-36 -26 -34 -14" stroke="#a8693c" stroke-width="3" fill="none"/>
+  <ellipse cy="-30" rx="27" ry="14" fill="#c98b5a"/><ellipse cx="-8" cy="-32" rx="8" ry="6" fill="#fff" opacity=".85"/>
+  <circle cx="28" cy="-38" r="11" fill="#c98b5a"/><ellipse cx="34" cy="-33" rx="7" ry="5" fill="#f0c3a6"/>
+  <ellipse cx="20" cy="-46" rx="6" ry="3" fill="#a8693c" transform="rotate(-25 20 -46)"/><circle cx="29" cy="-41" r="1.8" fill="#222"/>`);
+
+// ---------- objetos ----------
+A.ark = (x, y, s = 1, o = {}) => G(T(x, y, s, o.flip), `${o.ramp ? `<path d="M64 -40 L176 28 L190 28 L80 -40Z" fill="#a8743f"/>` : ''}
+  <path d="M-150 -40 L150 -40 Q140 12 96 22 L-96 22 Q-140 12 -150 -40Z" fill="#8a5a32"/>
+  <path d="M-146 -26 L146 -26 M-138 -10 L138 -10 M-122 6 L122 6" stroke="#6e4426" stroke-width="2.4"/>
+  <path d="M40 -40 L150 -40 Q140 12 96 22 L60 22Z" fill="#000" opacity=".12"/>
+  <path d="M-150 -40 L150 -40" stroke="#c08a52" stroke-width="5"/>
+  <rect x="-95" y="-100" width="190" height="60" fill="#a8743f"/>
+  <path d="M-62 -100 V-40 M-30 -100 V-40 M2 -100 V-40 M34 -100 V-40 M66 -100 V-40" stroke="#8a5a32" stroke-width="2"/>
+  <rect x="30" y="-100" width="65" height="60" fill="#000" opacity=".1"/>
+  <path d="M-110 -98 L0 -134 L110 -98Z" fill="#6e4426"/><path d="M0 -134 L110 -98 L40 -98Z" fill="#000" opacity=".15"/>
+  <rect x="-16" y="-124" width="32" height="13" rx="2" fill="#3b2410"/>
+  <rect x="40" y="-86" width="30" height="46" rx="3" fill="${o.closed ? '#6e4426' : '#3b2410'}"/>${o.closed ? `<path d="M40 -86 h30 v46 h-30Z" fill="none" stroke="#4a2c14" stroke-width="2"/>` : ''}`);
+
+A.tent = (x, y, s = 1) => G(T(x, y, s), `<ellipse cy="4" rx="150" ry="14" fill="#000" opacity=".14"/>
+  <rect x="-118" y="-72" width="236" height="72" fill="#5c3a20" opacity=".25"/>
+  <ellipse cy="-4" rx="80" ry="10" fill="#c0533a" opacity=".7"/>
+  ${[-112, -40, 40, 112].map(px => `<rect x="${px - 3}" y="-76" width="6" height="76" fill="#6b4423"/>`).join('')}
+  <path d="M-128 -100 L128 -100 L146 -72 L-146 -72Z" fill="url(#pTent)"/>
+  <path d="M-146 -72 L146 -72" stroke="#7a2e1c" stroke-width="4"/>
+  ${Array.from({ length: 15 }, (_, i) => `<circle cx="${-140 + i * 20}" cy="-70" r="5" fill="#e3a043"/>`).join('')}
+  <path d="M-128 -100 L128 -100" stroke="#fff" stroke-width="3" opacity=".3"/>`);
+
+A.dunes = (y = 190) => `<path d="M-10 ${y} Q80 ${y - 30} 180 ${y - 4} T420 ${y - 10} V270 H-10Z" fill="#f3c97f"/><path d="M-10 ${y + 26} Q120 ${y + 2} 240 ${y + 22} T420 ${y + 16} V270 H-10Z" fill="#e8b264"/>`;
+A.bowl = (x, y, s = 1) => G(T(x, y, s), `<rect x="-40" y="-36" width="80" height="36" fill="#8a5a32"/><rect x="-44" y="-40" width="88" height="6" rx="3" fill="#a8743f"/><path d="M-30 -40 Q-30 -62 0 -62 Q30 -62 30 -40Z" fill="#c98f5a"/><ellipse cx="0" cy="-58" rx="22" ry="9" fill="#f6e7c8"/><circle cx="-34" cy="-46" r="6" fill="#fff"/><circle cx="34" cy="-47" r="5" fill="#fff"/>`);
+A.feast = (x, y, w) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${260 - y}" fill="#f6efe0"/><path d="M${x - w / 2} ${y} H${x + w / 2}" stroke="#c0533a" stroke-width="6"/>
+  ${[-0.36, -0.12, 0.12, 0.36].map((k, i) => `<ellipse cx="${x + k * w}" cy="${y + 18}" rx="15" ry="7" fill="${i % 2 ? '#d99b5a' : '#c98f5a'}"/><path d="M${x + k * w - 8} ${y + 16} q8 -6 16 0" stroke="#a8693c" stroke-width="2" fill="none"/>`).join('')}
+  ${[-0.24, 0.24].map(k => `<path d="M${x + k * w - 7} ${y + 4} h14 l-2 18 h-10Z" fill="#7d8694"/>`).join('')}`;
+A.shabbat = (x, y) => `<rect x="${x - 90}" y="${y}" width="180" height="12" fill="#fff"/><path d="M${x - 90} ${y + 12} h180 l-6 40 h-168Z" fill="#f4f1ea"/>
+  ${[-60, -36].map(k => `<rect x="${x + k - 4}" y="${y - 34}" width="8" height="34" fill="#d9a441"/><rect x="${x + k - 3}" y="${y - 52}" width="6" height="18" fill="#fffdf4"/><path d="M${x + k} ${y - 66} q6 8 0 14 q-6 -6 0 -14Z" fill="#ffb020"/>${A.glow(x + k, y - 58, 16)}`).join('')}
+  <path d="M${x + 10} ${y} q30 -34 60 0Z" fill="#2f5fa8"/><path d="M${x + 18} ${y - 8} h44" stroke="#f2b630" stroke-width="3"/>`;
+A.door = (x, y, open) => `<rect x="${x - 4}" y="${y - 4}" width="98" height="184" fill="#6e4426"/><rect x="${x}" y="${y}" width="90" height="176" fill="${open ? 'url(#gNight)' : '#a8743f'}"/>
+  ${open ? `<g opacity=".9">${[[x + 16, y + 20], [x + 60, y + 36], [x + 34, y + 54], [x + 74, y + 14]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.8" fill="#fff"/>`).join('')}</g><path d="M${x} ${y} L${x - 30} ${y + 12} L${x - 30} ${y + 188} L${x} ${y + 176}Z" fill="#a8743f"/>` : ''}`;
+// Palavras difíceis com nikud. A criança toca na palavra e vê esta forma.
+const NIK = {
+  'צהריים': 'צָהֳרַיִם', 'בחומש': 'בַּחֻמָּשׁ', 'לנצנץ': 'לְנַצְנֵץ',
+  'פקח': 'פָּקַח', 'גבעה': 'גִּבְעָה', 'ענקית': 'עֲנָקִית', 'בשקט': 'בְּשֶׁקֶט',
+  'צחקו': 'צָחֲקוּ', 'היבשה': 'הַיַּבָּשָׁה', 'נמאס': 'נִמְאַס', 'הכתף': 'הַכָּתֵף',
+  'וארנבים': 'וַאֲרָנָבִים', 'צבים': 'צַבִּים',
+  'רעדה': 'רָעֲדָה', 'רועד': 'רוֹעֵד', 'החדק': 'הַחֶדֶק', 'ליטף': 'לִיטֵּף', 'בנימוס': 'בְּנִימוּס',
+  'מיהר': 'מִיהֵר', 'ועודד': 'וְעוֹדֵד', 'סבלנות': 'סַבְלָנוּת', 'גבורה': 'גְּבוּרָה',
+  'שטף': 'שֶׁטֶף', 'לצוף': 'לָצוּף', 'סוער': 'סוֹעֵר', 'ובטוח': 'וּבָטוּחַ',
+  'עשב': 'עֵשֶׂב', 'וגרעינים': 'וְגַרְעִינִים', 'שמחזיק': 'שֶׁמַּחְזִיק',
+  'נעצר': 'נֶעֱצַר', 'היונה': 'הַיּוֹנָה', 'זית': 'זַיִת',
+  'המשפחה': 'הַמִּשְׁפָּחָה', 'סימן': 'סִימָן', 'מבול': 'מַבּוּל', 'שיחריב': 'שֶׁיַּחֲרִיב', 'ההבטחה': 'הַהַבְטָחָה',
+  'חלום': 'חֲלוֹם', 'בכיס': 'בַּכִּיס', 'וירוק': 'וְיָרוֹק',
+  'ערכה': 'עָרְכָה', 'לסעודת': 'לִסְעוּדַת', 'רטן': 'רָטַן', 'עטף': 'עָטַף',
+  'במדבר': 'בַּמִּדְבָּר', 'אוהל': 'אוֹהֶל', 'הצדדים': 'הַצְּדָדִים', 'וצמא': 'וְצָמֵא',
+  'הופיעו': 'הוֹפִיעוּ', 'וחלש': 'וְחַלָּשׁ', 'לקראתם': 'לִקְרָאתָם', 'הסתובב': 'הִסְתּוֹבֵב',
+  'ולשה': 'וְלָשָׁה', 'בצק': 'בָּצֵק', 'גלגל': 'גִּלְגֵּל', 'ושיטח': 'וְשִׁיטֵּחַ', 'מקמח': 'מִקֶּמַח',
+  'העדר': 'הָעֵדֶר', 'עגל': 'עֵגֶל', 'רך': 'רַךְ', 'התנשף': 'הִתְנַשֵּׁף',
+  'הוגשה': 'הוּגְּשָׁה', 'חמאה': 'חֶמְאָה', 'לחש': 'לָחַשׁ', 'יחסר': 'יֶחְסַר',
+  'בשנה': 'בַּשָּׁנָה', 'מלאכים': 'מַלְאָכִים',
+  'דפיקה': 'דְּפִיקָה', 'בהפתעה': 'בְּהַפְתָּעָה', 'פינה': 'פִּינָּה', 'לאורח': 'לָאוֹרֵחַ'
+};
+// Leitor de livro: uma página por vez, com escolhas e navegação (sem áudio, para a criança ler sozinha).
+function Reader(root, B, opt = {}) {
+  let id = opt.id && B.pages[opt.id] ? opt.id : 'cover', hist = opt.hist || [];
+  root.innerHTML = `<div class="book">
+    <header><span class="ttl">${B.title}</span><span class="cnt"></span>
+      ${opt.onClose ? '<button class="ic cls" type="button">לספרייה</button>' : ''}</header>
+    <main class="stage"><div class="art"></div><div class="txt" aria-live="polite"></div></main>
+    <nav><button class="prev" type="button">הקודם</button><button class="next" type="button">הבא</button></nav></div>`;
+  const q = (s) => root.querySelector(s), art = q('.art'), txt = q('.txt'), cnt = q('.cnt'), prev = q('.prev'), next = q('.next');
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; tip.setAttribute('role', 'status'); root.appendChild(tip);
+  let tw = null;
+  const stop = () => { tip.hidden = true; if (tw) tw.classList.remove('on'); tw = null; };
+  function nik(b) {
+    if (tw === b) return stop();
+    stop(); tw = b; b.classList.add('on');
+    tip.textContent = b.dataset.n; tip.hidden = false;
+    const r = b.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    const x = Math.min(Math.max(8, r.left + r.width / 2 - t.width / 2), innerWidth - t.width - 8);
+    const y = r.top - t.height - 10 < 8 ? r.bottom + 10 : r.top - t.height - 10;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  document.addEventListener('pointerdown', e => { if (tw && !e.target.closest('.w,.tip')) stop(); });
+
+  function show() {
+    stop();
+    const p = B.pages[id];
+    art.innerHTML = svg(p.art());
+    let h = '';
+    if (id === 'cover') h = `<h1>${B.title}</h1><p class="sub">${B.sub}</p><p class="ded">${B.ded}</p><p class="hint">מילה קשה? לוחצים על מילה עם קו מנוקד, והיא מופיעה עם ניקוד.</p><button class="go" type="button" data-to="${p.next}">מתחילים!</button>`;
+    else if (p.end) h = p.end;
+    else h = p.text.map(t => `<p>${t.replace(/\{\{(.+?)\}\}/g, (m, w) => NIK[w] ? `<button class="w" type="button" data-n="${NIK[w]}">${w}</button>` : w)}</p>`).join('');
+    if (p.choices) h += `<p class="ask">מה חיים בוחר?</p><div class="choices">${p.choices.map(c => `<button class="choice" type="button" data-to="${c.to}">${c.t}</button>`).join('')}</div>`;
+    txt.innerHTML = h; txt.scrollTop = 0;
+    cnt.textContent = p.n ? `עמוד ${p.n} מתוך ${B.total}` : '';
+    prev.hidden = !hist.length;
+    next.hidden = !p.next || id === 'cover';
+    root.querySelector('.stage').classList.remove('turn'); void art.offsetWidth; root.querySelector('.stage').classList.add('turn');
+    window.claude?.hot?.snapshot?.(() => ({ id, hist }));
+    opt.onPage && opt.onPage(id);
+  }
+  function go(to) { if (!B.pages[to]) return; hist.push(id); id = to; show(); }
+  function back() { if (!hist.length) return; id = hist.pop(); show(); }
+  function fwd() { const p = B.pages[id]; if (p.next) go(p.next); }
+
+  txt.addEventListener('scroll', stop);
+  txt.addEventListener('click', e => {
+    const w = e.target.closest('.w'); if (w) return nik(w);
+    const b = e.target.closest('[data-to]'); if (b) go(b.dataset.to);
+    if (e.target.closest('.again')) { hist = []; id = 'cover'; show(); }
+  });
+  next.onclick = fwd; prev.onclick = back;
+  if (opt.onClose) q('.cls').onclick = () => { stop(); opt.onClose(); };
+  document.addEventListener('keydown', e => {
+    if (root.closest('[hidden]')) return;
+    if (e.key === 'Escape') return stop();
+    if (e.target.closest && e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return;
+    if (e.key === 'ArrowLeft') fwd(); if (e.key === 'ArrowRight') back();
+  });
+  // deslizar: em hebraico, arrastar para a direita avança
+  let sx = null;
+  art.addEventListener('pointerdown', e => sx = e.clientX);
+  art.addEventListener('pointerup', e => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (d > 50) fwd(); else if (d < -50) back(); });
+  show();
+  return { stop, focus: () => root.querySelector('button:not([hidden])')?.focus() };
+}
+const NOACH = {
+  title: 'חיים ותיבת נח',
+  sub: 'הרפתקה בפרשת נח',
+  ded: 'לחיים, הגיבור של הסיפור הזה',
+  total: 10,
+  pages: {
+    cover: { next: 'p1', art: () => A.sky('gCalm') + A.rainbow(200, 250, 190, 10) + A.cloud(70, 60, 1) + A.cloud(330, 50, .8) + A.sea(196, true) + A.ark(200, 196, .85) + A.haim(150, 162, .62, { wave: true }) + A.elder(250, 162, .55, { out: true }) + A.giraffe(100, 162, .42) + A.bird(320, 92, 1.1, { leaf: true }) },
+    p1: { n: 1, next: 'p2', art: () => A.room('rain') + A.haim(190, 236, .95, { book: true }) + A.sparkles([[140, 120, 7], [245, 110, 6], [120, 170, 5], [260, 160, 8], [195, 90, 5]]),
+      text: [`אחר {{צהריים}} אחד, כשירד גשם בחוץ, ישב חיים על השטיח בחדר שלו וקרא {{בחומש}} את פרשת נח.`, `"איך זה היה בתוך התיבה?" חשב. "עם כל החיות האלה, ובלי לראות את השמיים?"`, `פתאום האותיות {{בחומש}} התחילו {{לנצנץ}}. אור זהוב מילא את החדר, ו... ווּש!`] },
+    p2: { n: 2, next: 'p3', art: () => A.sky('gDay') + A.sun(60, 50) + A.cloud(200, 50, .9) + A.hill(200, '#b7d68a', '#e2c27f') + A.ark(285, 196, .72) + A.elder(95, 236, .8) + A.haim(160, 240, .66, { wave: true }),
+      text: [`חיים {{פקח}} את העיניים. הוא עמד על {{גבעה}}, ומולו עמדה ספינה {{ענקית}} מעץ, גבוהה כמו בניין.`, `ליד הספינה עמד איש זקן עם זקן לבן וארוך. "שלום, ילד," אמר האיש וחייך. "אני נח. איך קוראים לך?"`, `"חיים," ענה חיים {{בשקט}}.`, `"חיים!" שמח נח. "איזה שם מתאים. אנחנו כאן בדיוק כדי לשמור על החיים."`] },
+    p3: { n: 3, next: 'p4', art: () => A.sky('gDay') + A.cloud(90, 46, .8) + A.hill(214, '#e2c27f') + A.ark(330, 226, 1.35) + A.elder(105, 246, .95, { hammer: true }) + A.haim(185, 248, .78),
+      text: [`"הרבה שנים בניתי את התיבה," סיפר נח. "האנשים פה {{צחקו}} עליי. הם אמרו: בשביל מה ספינה באמצע {{היבשה}}?"`, `"ולא {{נמאס}} לך?" שאל חיים.`, `נח שם יד על {{הכתף}} שלו. "כשה' מבקש ממך לעשות משהו טוב, ממשיכים עד הסוף. גם כשאחרים צוחקים."`] },
+    p4: { n: 4, choices: [{ t: 'לעזור עם הפילים הענקיים', to: 'pA' }, { t: 'לעזור עם הצבים האיטיים', to: 'pB' }],
+      art: () => A.sky('gDay') + A.cloud(70, 40, .7) + A.hill(186, '#b7d68a', '#e2c27f') + A.ark(320, 170, .55, { ramp: true }) + A.giraffe(52, 214, .55) + A.giraffe(92, 218, .5) + A.elephant(170, 230, .5) + A.lion(110, 246, .5) + A.lion(60, 250, .45, { f: true }) + A.turtle(240, 250, .55) + A.turtle(200, 254, .45) + A.rabbit(270, 240, .7) + A.haim(300, 248, .6, { wave: true }) + A.elder(345, 244, .58),
+      text: [`פתאום נשמע רעש גדול. מכל הכיוונים הגיעו חיות, שתיים שתיים: אריות וג'ירפות, פילים {{וארנבים}}, ואפילו {{צבים}} קטנים.`, `"חיים," אמר נח, "תעזור לי להכניס אותן לתיבה?"`] },
+    pA: { n: 5, next: 'p5', art: () => A.sky('gDay') + A.sun(340, 44, 20) + A.hill(200, '#b7d68a', '#e2c27f') + A.elephant(170, 244, 1.1, { up: true }) + A.elephant(40, 236, .7) + A.haim(272, 246, .82, { wow: true }),
+      text: [`חיים ניגש לפילים. הם היו כל כך גדולים, שהאדמה {{רעדה}} בכל צעד.`, `"אה... פילים יקרים," אמר חיים בקול {{רועד}}, "בבקשה, תיכנסו לתיבה."`, `הפיל הגדול הרים את {{החדק}}, {{ליטף}} לחיים את הכיפה, והלך אחריו {{בשקט}} עד הדלת.`, `"ראית?" צחק נח. "אפילו הענקיים ביותר מקשיבים, כשמדברים אליהם {{בנימוס}}."`] },
+    pB: { n: 5, next: 'p5', art: () => A.sky('gDay') + A.cloud(110, 46, .8) + A.hill(200, '#b7d68a', '#e2c27f') + A.ark(440, 190, .8, { ramp: true }) + A.turtle(70, 244, 1.05) + A.turtle(160, 250, .9) + A.haim(250, 248, .84, { wave: true }),
+      text: [`חיים ניגש לצבים. הם הלכו לאט. ממש, ממש לאט.`, `כל החיות כבר נכנסו, והצבים עוד היו באמצע הדרך. חיים לא כעס ולא {{מיהר}}. הוא הלך לידם, צעד אחרי צעד, {{ועודד}} אותם: "עוד קצת! אתם מצליחים!"`, `כשהצב האחרון נכנס, נח חייך: "{{סבלנות}}, חיים, זה גם סוג של {{גבורה}}."`] },
+    p5: { n: 6, next: 'p6', art: () => A.sky('gStorm') + A.cloud(70, 40, 1.2, '#55617a') + A.cloud(290, 30, 1.3, '#4a5670') + A.cloud(190, 60, .9, '#606d86') + `<path d="M330 60 l-14 30 h12 l-10 28" stroke="#ffd93b" stroke-width="4" fill="none" stroke-linejoin="round"/>` + A.rain(60) + A.ark(200, 176, .85, { closed: true }) + A.sea(178),
+      text: [`ואז התחיל הגשם. טיפ... טיפ... ואחר כך {{שטף}} ענקי!`, `ה' סגר את דלת התיבה, והתיבה התחילה {{לצוף}} על המים.`, `ארבעים יום וארבעים לילה ירד גשם. בחוץ היה {{סוער}}, אבל בתוך התיבה היה חם {{ובטוח}}.`] },
+    p6: { n: 7, next: 'p7', art: () => `<rect width="400" height="260" fill="url(#gWood)"/>` + `<path d="M0 40 H400 M0 90 H400 M0 140 H400 M0 190 H400" stroke="#5c3a20" stroke-width="3"/><rect y="56" width="400" height="10" fill="#4a2c14"/>` + A.glow(200, 30, 70) + `<path d="M200 0 V18" stroke="#3b2410" stroke-width="2"/><rect x="190" y="18" width="20" height="24" rx="4" fill="#f5b72e"/>` + A.bird(80, 48, .8) + A.bird(120, 50, .7, { color: '#e84a3c', wing: '#b8342a' }) + A.bird(300, 48, .8, { color: '#3a8ee0', wing: '#2a6ab8', flip: true }) + `<rect y="226" width="400" height="34" fill="#c9a15a"/>` + A.giraffe(330, 252, .8) + A.elephant(40, 256, .72, { flip: true }) + A.haim(150, 250, .85, { hay: true }) + A.elder(235, 248, .85),
+      text: [`בתוך התיבה לא נחו לרגע. לכל חיה היה אוכל משלה, ושעה משלה לאכול.`, `חיים עזר לנח: {{עשב}} לפרות, עלים לג'ירפות, {{וגרעינים}} לציפורים. בסוף היום הוא היה עייף מאוד.`, `"כאן כולם דואגים לכולם," אמר נח. "וזה מה {{שמחזיק}} את כל העולם בתוך תיבה אחת."`] },
+    p7: { n: 8, next: 'p8', art: () => `<rect width="400" height="260" fill="url(#gWood)"/><rect x="92" y="24" width="216" height="160" rx="6" fill="#4a2c14"/><svg x="100" y="32" width="200" height="144" viewBox="0 0 200 144"><rect width="200" height="144" fill="url(#gCalm)"/>${A.cloud(40, 30, .6)}<path d="M0 104 Q50 96 100 104 T200 104 V144 H0Z" fill="url(#gSea)"/><path d="M120 104 Q150 76 190 104Z" fill="#7aa356"/></svg>` + A.bird(204, 92, 1.5, { leaf: true, flip: true }) + `<rect y="200" width="400" height="60" fill="#c9a15a"/>` + A.elder(70, 252, .85, { point: true }) + A.haim(330, 252, .85, { cheer: true }),
+      text: [`אחרי הרבה זמן, הגשם {{נעצר}}. נח פתח את החלון ושלח את {{היונה}}.`, `חיים חיכה וחיכה. ובערב, {{היונה}} חזרה, ובפה שלה עלה {{זית}} ירוק!`, `"האדמה מתייבשת!" צעק חיים. "יש שוב עצים בעולם!"`] },
+    p8: { n: 9, next: 'p9', art: () => A.sky('gDay') + A.rainbow(200, 250, 210, 11) + A.cloud(60, 70, .8) + A.cloud(350, 80, .7) + `<path d="M-10 200 L70 120 L130 170 L200 150 L410 210 V270 H-10Z" fill="#9cc46b"/><path d="M-10 230 Q200 190 410 226 V270 H-10Z" fill="#b7d68a"/>` + A.ark(70, 140, .35) + A.giraffe(310, 236, .55) + A.lion(355, 248, .45) + A.rabbit(260, 246, .7) + A.elder(150, 246, .8, { point: true }) + A.haim(210, 250, .72, { wow: true }),
+      text: [`נח, {{המשפחה}} שלו וכל החיות יצאו מהתיבה אל האדמה {{היבשה}}.`, `בשמיים הופיעה קשת בענן, בכל הצבעים.`, `"זה {{סימן}} מה'," אמר נח. "הבטחה שלא יהיה עוד {{מבול}} {{שיחריב}} את כל העולם."`, `"בכל פעם שאראה קשת," אמר חיים, "אזכור את {{ההבטחה}} הזאת."`] },
+    p9: { n: 10, next: 'end', art: () => A.room('rainbow') + A.haim(190, 236, .95, { leaf: true }) + A.sparkles([[232, 110, 6], [150, 130, 5]]),
+      text: [`ווּש! חיים שוב ישב על השטיח בחדר שלו. החומש היה פתוח בפרשת נח.`, `"זה היה {{חלום}}?" שאל את עצמו.`, `ואז הרגיש משהו {{בכיס}}. הוא הוציא... עלה {{זית}} קטן {{וירוק}}.`, `ובחוץ, אחרי הגשם, הופיעה בשמיים קשת.`] },
+    end: { art: () => A.sky('gDay') + A.rainbow(200, 260, 200, 11) + A.cloud(70, 60, .8) + A.cloud(330, 70, .7) + A.hill(210, '#b7d68a') + A.haim(200, 248, .9, { cheer: true }) + A.bird(290, 120, 1, { leaf: true, flip: true }),
+      end: `<div class="end"><h2>סוף</h2>
+        <h3>כשרואים קשת בענן מברכים</h3>
+        <p class="bracha">ברוך אתה ה' אלוקינו מלך העולם, זוכר הברית ונאמן בבריתו וקיים במאמרו.</p>
+        <h3>שאלות לשיחה</h3>
+        <ul><li>אם היית בתיבה, באיזו חיה היית רוצה לטפל? למה?</li>
+        <li>נח המשיך לבנות גם כשצחקו עליו. מתי היה לך קשה להמשיך במשהו טוב?</li>
+        <li>מה לדעתך הרגיש נח כשהיונה חזרה עם עלה הזית?</li></ul>
+        <button class="again" type="button">לקרוא שוב מההתחלה</button></div>` }
+  }
+};
+const VAYERA = {
+  title: 'חיים והאורחים של אברהם',
+  sub: 'הרפתקה בפרשת וירא',
+  ded: 'לחיים, שיודע לפתוח את הדלת בשמחה',
+  total: 7,
+  pages: {
+    cover: { next: 'v1', art: () => A.sky('gDesert') + A.sun(330, 54, 30) + A.dunes(186) + A.palm(40, 200, .8) + A.tent(230, 214, .8) + A.elder(220, 226, .7, { out: true, robe: '#2f5fa8' }) + A.haim(130, 234, .66, { wave: true }) + A.elder(360, 196, .32, { staff: true, robe: '#efe6d2', cloth: '#fff', halo: true }) + A.elder(384, 198, .32, { staff: true, robe: '#d9cbb0', cloth: '#fff', halo: true }) },
+    v1: { n: 1, next: 'v2', art: () => A.room('night') + A.shabbat(200, 160) + A.woman(310, 236, .92, { apron: true }) + A.haim(100, 238, .82, { grumpy: true }),
+      text: [`ביום שישי אמא של חיים {{ערכה}} שולחן גדול ויפה. "{{לסעודת}} שבת יבואו אלינו אורחים!" אמרה בשמחה.`, `"שוב אורחים?" {{רטן}} חיים. "הם תמיד יושבים על הכיסא שלי..."`, `הוא נכנס לחדר, פתח את החומש בפרשת וירא, ו... ווּש! אור זהוב {{עטף}} אותו.`] },
+    v2: { n: 2, next: 'v3', art: () => A.sky('gDesert') + A.sun(70, 50, 34) + A.dunes(186) + A.tree(60, 214, .9) + A.tent(265, 214, .85) + A.elder(265, 226, .78, { robe: '#2f5fa8' }) + A.haim(130, 240, .72),
+      text: [`חיים עמד {{במדבר}} חם מאוד. מולו היה {{אוהל}} גדול, פתוח מכל ארבעת {{הצדדים}}.`, `בפתח האוהל ישב איש זקן והסתכל רחוק, אל הדרך.`, `"שלום," אמר חיים. "למה אתה יושב פה בשמש?"`, `"אני אברהם," חייך האיש. "ואני מחכה לאורחים. אולי מישהו עייף {{וצמא}} יעבור כאן."`] },
+    v3: { n: 3, choices: [{ t: 'לעזור לשרה באפייה', to: 'vA' }, { t: 'לרוץ עם אברהם אל העדר', to: 'vB' }],
+      art: () => A.sky('gDesert') + A.sun(200, 40, 22) + A.dunes(190) + A.tent(420, 214, .8) + A.elder(52, 228, .58, { staff: true, robe: '#efe6d2', cloth: '#fff', halo: true }) + A.elder(92, 232, .58, { staff: true, robe: '#d9cbb0', cloth: '#fff', halo: true }) + A.elder(132, 236, .58, { staff: true, robe: '#e8dcc4', cloth: '#fff', halo: true }) + A.elder(230, 240, .76, { out: true, robe: '#2f5fa8', flip: true }) + A.haim(318, 244, .7, { wow: true }),
+      text: [`פתאום {{הופיעו}} בדרך שלושה אנשים.`, `אברהם קם מיד, ולמרות שהיה זקן {{וחלש}}, רץ {{לקראתם}}! "בבקשה, בואו לנוח בצל העץ," אמר. "אביא לכם קצת מים ופת לחם."`, `אחר כך {{הסתובב}} אל חיים: "יש הרבה מה לעשות! במה תעזור?"`] },
+    vA: { n: 4, next: 'v4', art: () => `<rect width="400" height="260" fill="#e9b77a"/><rect width="400" height="40" fill="url(#pTent)"/><rect y="40" width="400" height="6" fill="#7a2e1c"/>` + A.glow(330, 80, 90) + `<rect y="214" width="400" height="46" fill="#c98f5a"/>` + A.bowl(200, 230, 1.1) + A.woman(300, 244, .95, { knead: true, dress: '#8a4fc1', scarf: '#f2b630', apron: true }) + A.haim(105, 246, .85, { flour: true }),
+      text: [`חיים רץ לאוהל. שם עמדה שרה, אשתו של אברהם, {{ולשה}} {{בצק}}.`, `"תוכל לעזור לי לעשות עוגות?" שאלה. חיים לש, {{גלגל}} {{ושיטח}}, עד שהידיים שלו היו לבנות {{מקמח}}.`, `"כשנותנים בשמחה," אמרה שרה, "גם הלחם יוצא טעים יותר."`] },
+    vB: { n: 4, next: 'v4', art: () => A.sky('gDesert') + A.dunes(176) + A.palm(360, 196, .7) + A.calf(70, 236, 1) + A.calf(150, 244, 1.2, { flip: true }) + A.elder(250, 244, .82, { robe: '#2f5fa8', give: true }) + A.haim(320, 248, .74, { cheer: true }),
+      text: [`חיים רץ עם אברהם אל {{העדר}}. אברהם בחר {{עגל}} {{רך}} וטוב, הכי טוב שהיה לו.`, `"לאורחים נותנים את הטוב ביותר," הסביר, ונתן אותו לנער שימהר להכין ארוחה.`, `חיים {{התנשף}}: "אתה רץ ממש מהר!" אברהם צחק: "בשביל אורחים, שווה לרוץ."`] },
+    v4: { n: 5, next: 'v5', art: () => A.sky('gDesert') + A.dunes(170) + A.tree(200, 176, 1.3) + A.elder(130, 228, .62, { robe: '#efe6d2', cloth: '#fff' }) + A.elder(200, 224, .62, { robe: '#d9cbb0', cloth: '#fff' }) + A.elder(270, 228, .62, { robe: '#e8dcc4', cloth: '#fff' }) + A.feast(200, 196, 230) + A.elder(358, 250, .78, { robe: '#2f5fa8' }) + A.haim(44, 252, .72),
+      text: [`עד מהרה {{הוגשה}} ארוחה גדולה: עוגות חמות, {{חמאה}}, חלב ובשר.`, `חיים נזכר: אברהם הבטיח רק "קצת מים ופת לחם", ובסוף הביא הרבה יותר!`, `"אומרים מעט ועושים הרבה," {{לחש}} לו אברהם. הוא עמד ליד האורחים מתחת לעץ, ודאג שלא {{יחסר}} להם כלום.`] },
+    v5: { n: 6, next: 'v6', art: () => A.sky('gDesert') + A.dunes(186) + A.tent(330, 210, .75) + A.woman(340, 196, .42, { laugh: true, dress: '#8a4fc1', scarf: '#f2b630' }) + A.elder(70, 232, .7, { staff: true, robe: '#efe6d2', cloth: '#fff', halo: true }) + A.elder(125, 236, .7, { staff: true, robe: '#d9cbb0', cloth: '#fff', halo: true }) + A.elder(225, 240, .76, { robe: '#2f5fa8', flip: true }) + A.haim(285, 246, .7, { wow: true }) + A.sparkles([[40, 110, 6], [150, 96, 7], [100, 150, 5]]),
+      text: [`אחרי הארוחה שאלו האורחים: "איפה שרה, אשתך?"`, `"באוהל," ענה אברהם.`, `"{{בשנה}} הבאה, בזמן הזה," אמר אחד מהם, "יהיה לשרה בן."`, `מתוך האוהל נשמע צחוק קטן. וחיים הבין פתאום: האורחים האלה הם לא סתם אנשים. הם {{מלאכים}}!`] },
+    v6: { n: 7, next: 'end', art: () => `<rect width="400" height="205" fill="url(#gWall)"/><rect y="200" width="400" height="60" fill="#c98f5a"/>` + A.door(250, 30, true) + A.elder(296, 214, .66, { kippah: true, robe: '#3b4a6b', beard: '#4a3426' }) + A.woman(334, 216, .6, { dress: '#2f8a8a', scarf: '#d1495b' }) + A.haim(176, 246, .86, { wave: true }) + A.woman(70, 240, .9, { apron: true, wave: true }),
+      text: [`ווּש! חיים חזר לחדר שלו. בחוץ כבר החשיך, ונשמעה {{דפיקה}} בדלת. האורחים הגיעו!`, `חיים רץ ראשון ופתח: "שבת שלום! ברוכים הבאים! אתם רוצים לשתות משהו?"`, `אמא הסתכלה עליו {{בהפתעה}}. וחיים? הוא {{פינה}} בשמחה את הכיסא שלו {{לאורח}}.`] },
+    end: { art: () => A.sky('gNight') + A.stars(40, 150) + `<circle cx="320" cy="60" r="26" fill="#fff6c8"/>` + A.dunes(200) + A.tent(200, 224, .8) + A.haim(130, 246, .8, { cheer: true }) + A.elder(270, 240, .72, { robe: '#2f5fa8', out: true }),
+      end: `<div class="end"><h2>סוף</h2>
+        <h3>מה למדנו מאברהם</h3>
+        <p class="bracha">אברהם חיכה לאורחים, רץ לקראתם, ונתן להם את הכי טוב שהיה לו. וגם: אומרים מעט ועושים הרבה.</p>
+        <h3>שאלות לשיחה</h3>
+        <ul><li>מה עשה אברהם כדי שהאורחים ירגישו בבית?</li>
+        <li>אומרים מעט ועושים הרבה: איך אפשר לעשות את זה אצלנו בבית?</li>
+        <li>מה תעשה בשבת הבאה כשיבואו אורחים?</li></ul>
+        <button class="again" type="button">לקרוא שוב מההתחלה</button></div>` }
+  }
+};
+// Biblioteca da coleção: um episódio por parashá.
+const BOOKS = { noach: NOACH, vayera: VAYERA };
+const EPS = [
+  { n: 1, t: 'חיים ותיבת נח', p: 'פרשת נח', open: 'noach', art: () => A.sky('gCalm') + A.rainbow(200, 250, 190, 10) + A.sea(196, true) + A.ark(200, 196, .85) + A.haim(150, 162, .62, { wave: true }) + A.bird(320, 92, 1.1, { leaf: true }) },
+  { n: 2, t: 'חיים והאורחים של אברהם', p: 'פרשת וירא', open: 'vayera', fresh: true, art: () => VAYERA.pages.cover.art() },
+  { n: 3, t: 'חיים והסולם של יעקב', p: 'פרשת ויצא', art: () => A.sky('gNight') + A.stars(36, 200) + `<path d="M180 250 L215 10 M230 250 L265 10" stroke="#e3c27a" stroke-width="6"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${183 + i * 4.3} ${225 - i * 29} H${233 + i * 4.3}" stroke="#e3c27a" stroke-width="5"/>`).join('')}` + A.glow(222, 40, 70) + A.dunes(220) },
+  { n: 4, t: 'חיים ויוסף בארמון', p: 'פרשת מקץ', art: () => A.sky('gDesert') + A.sun(320, 56, 26) + `<path d="M40 200 L120 90 L200 200Z" fill="#e8b264"/><path d="M120 90 L200 200 L150 200Z" fill="#000" opacity=".12"/><path d="M170 200 L230 120 L290 200Z" fill="#f3c97f"/>` + A.dunes(200) + A.palm(340, 216, .7) },
+  { n: 5, t: 'חיים בקריעת ים סוף', p: 'פרשת בשלח', art: () => A.sky('gCalm') + `<path d="M0 60 Q90 50 150 90 L170 260 H0Z" fill="url(#gSea)"/><path d="M400 60 Q310 50 250 90 L230 260 H400Z" fill="url(#gSea)"/><path d="M170 260 L150 90 Q200 110 250 90 L230 260Z" fill="#f3c97f"/>` + A.glow(200, 70, 60) },
+  { n: 6, t: 'חיים במעמד הר סיני', p: 'פרשת יתרו', art: () => A.sky('gStorm') + `<path d="M40 260 L200 70 L360 260Z" fill="#8a6a4a"/><path d="M200 70 L360 260 L250 260Z" fill="#000" opacity=".15"/>` + A.cloud(200, 74, 1.4, '#9aa6bb') + A.glow(200, 60, 80) + `<path d="M120 40 l-12 24 h10 l-8 22 M290 36 l-12 24 h10 l-8 22" stroke="#ffd93b" stroke-width="4" fill="none"/>` }
+];
+
+{
+  const shelf = document.getElementById('shelf');
+  shelf.innerHTML = EPS.map(e => {
+    const lock = !e.open;
+    const act = e.open ? `<button class="read" type="button" data-open="${e.open}">לקריאה</button>`
+        : `<span class="soon">בקרוב</span>`;
+    return `<article class="ep${lock ? ' lock' : ''}"><div class="cov">${svg(e.art())}${e.fresh ? '<span class="new">חדש השבוע</span>' : ''}</div>
+      <div class="meta"><span class="num">פרק ${e.n} · ${e.p}</span><h3>${e.t}</h3>${act}</div></article>`;
+  }).join('');
+  document.getElementById('hero').innerHTML = svg(A.sky('gNight') + A.stars(50, 200) + `<circle cx="330" cy="54" r="22" fill="#fff6c8"/><circle cx="340" cy="48" r="20" fill="#16285e"/>` +
+    G('translate(-60 0)', A.ark(160, 120, .22)) + A.tent(300, 150, .22) + `<path d="M0 230 Q200 190 400 230 V260 H0Z" fill="#1b2f6e"/>` + A.glow(200, 160, 110) + A.haim(200, 236, 1.05, { book: true }) +
+    A.sparkles([[120, 140, 8], [280, 130, 7], [150, 90, 5], [250, 80, 6], [92, 190, 5], [312, 186, 6]]));
+
+  const lib = document.getElementById('lib'), rd = document.getElementById('reader');
+  let r = null;
+  const close = () => { r && r.stop(); rd.hidden = true; lib.hidden = false; document.body.classList.remove('reading'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+  const key = () => location.hash.slice(1);
+  const open = (k, d) => {
+    if (!BOOKS[k]) return;
+    r && r.stop();
+    lib.hidden = true; rd.hidden = false; document.body.classList.add('reading');
+    r = Reader(rd, BOOKS[k], { id: d && d.id, hist: d && d.hist, onClose: close });
+    if (key() !== k) location.hash = k;
+    r.focus();
+  };
+  shelf.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) open(b.dataset.open); });
+  addEventListener('hashchange', () => { if (BOOKS[key()]) open(key()); else if (!rd.hidden) close(); });
+  const h = window.claude?.hot;
+  const boot = (d) => { if (BOOKS[key()]) open(key(), d); };
+  h?.ready ? h.ready(boot) : boot(h?.data);
+}
+}</script></body></html>

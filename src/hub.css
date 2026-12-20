@@ -1,0 +1,25 @@
+body.lib{overflow:auto;height:auto;min-height:100%}
+body.lib.reading{overflow:hidden;height:100%}
+#reader{position:fixed;inset:0;background:var(--frame);z-index:5}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(16px,4vw,48px);max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.top h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;margin:0 0 14px;color:#fff}
+.top p{color:#dfe7ff;font-size:18px;margin:0 0 8px;max-width:30em}
+.top .how{font-size:15px;color:#b9c8f5}
+#hero{border-radius:28px;overflow:hidden;aspect-ratio:400/260}
+#hero svg{width:100%;height:100%;display:block}
+.shelfband{background:var(--paper);padding:clamp(24px,4vw,48px) max(5vw,16px) 48px;border-radius:28px 28px 0 0}
+.shelfband h2{max-width:1240px;margin:0 auto 18px;font-size:clamp(26px,3.4vw,34px);color:var(--deep)}
+#shelf{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.ep{background:light-dark(#fff,#1d2a4d);border-radius:22px;overflow:hidden;box-shadow:0 2px 0 light-dark(#e8dcc0,#0b1630);display:flex;flex-direction:column}
+.cov{position:relative;aspect-ratio:400/260}
+.cov svg{width:100%;height:100%;display:block}
+.new{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold);color:#1c2333;border-radius:999px;padding:4px 12px;font-size:14px}
+.meta{padding:14px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.num{font-size:14px;color:var(--soft)}
+.meta h3{font-family:"Secular One","Rubik",sans-serif;font-weight:400;font-size:22px;line-height:1.2;margin:0 0 6px}
+.read{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:46px;padding:0 26px;border-radius:999px;background:var(--gold);color:#1c2333;text-decoration:none;font-size:18px}
+.read:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.soon{margin-top:auto;align-self:flex-start;font-size:15px;color:var(--soft);border:2px dashed currentColor;border-radius:999px;padding:6px 16px}
+.lock .cov{filter:saturate(.35) brightness(.9)}
+.lock h3{color:var(--soft)}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}#hero{order:-1}}
