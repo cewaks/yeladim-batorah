@@ -329,6 +329,8 @@ function Toddler(root, B, start = 0) {
     if (!synth || !t) return;
     try {
       synth.cancel();
+      // ה' se lê "Hashem" (também com prefixo: וה' = ve-Hashem)
+      t = t.replace(/(^|[^א-ת])([ובלכמש]?)ה['׳]/g, '$1$2השם');
       const u = new SpeechSynthesisUtterance(t); u.lang = 'he-IL'; u.rate = .85; u.pitch = 1.1;
       const v = synth.getVoices().find(v => /^he|^iw/i.test(v.lang)); if (v) u.voice = v;
       synth.speak(u);
