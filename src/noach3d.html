@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>חיים ותיבת נח בתלת־ממד</title><meta name="theme-color" content="#0b1220"><link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@500&family=Secular+One&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--ink:#f6f1e6;--gold:#f5b72e;--soft:#b8c2d6}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:19px/1.7 "Varela Round",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
+#app{height:100dvh;display:grid;grid-template-rows:54% minmax(0,1fr)}
+#stage{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#05080f}#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}#fx{pointer-events:none}
+#stage::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+#hint{position:absolute;inset-inline:16px;bottom:18px;z-index:3;text-align:center;font-size:16px;color:#fff;text-shadow:0 1px 6px #000c;pointer-events:none;transition:opacity .8s}
+.pill{position:absolute;z-index:4;top:max(12px,env(safe-area-inset-top,0px));min-height:44px;border-radius:999px;background:#0b1220b8;color:#fff;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+#home{inset-inline-start:12px}#snd{inset-inline-end:12px;padding:0 12px}#snd svg{width:22px;height:22px}#day{inset-inline:0;margin-inline:auto;width:max-content;font-family:"Secular One";font-size:20px;pointer-events:none}
+#panel{display:flex;flex-direction:column;min-height:0}#txt{flex:1;overflow:auto;padding:10px max(20px,env(safe-area-inset-left,0px)) 8px;scrollbar-width:thin;scrollbar-color:#3a4a6a transparent}
+#txt p{margin:0 0 .6em;font-size:clamp(19px,2.3vw,23px);max-width:34em}#txt h1{font:400 clamp(38px,7vw,64px)/1.05 "Secular One",sans-serif;margin:8px 0 10px}#txt .sub{color:var(--soft);font-size:18px}
+#txt>*{animation:up .7s both}#txt>*:nth-child(2){animation-delay:.15s}#txt>*:nth-child(3){animation-delay:.3s}#txt>*:nth-child(n+4){animation-delay:.45s}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.w{background:none;padding:0;line-height:inherit;border-bottom:2.5px dotted var(--gold);border-radius:0}.w.on{background:#3a3520}
+#tip{position:fixed;z-index:9;background:#fffaf0;color:#1c2333;border:3px solid var(--gold);border-radius:18px;padding:4px 20px 10px;font:500 40px/1.5 "Noto Sans Hebrew",sans-serif;pointer-events:none}
+.ch{display:grid;gap:10px;margin-top:6px}.ch button{min-height:54px;border-radius:16px;background:#22376b;padding:8px 18px;text-align:start;font-size:19px}.ask{font-family:"Secular One";color:var(--gold)}
+.big{background:var(--gold);color:#1c2333;border-radius:999px;min-height:58px;padding:0 38px;font-size:22px;margin-top:6px}
+nav{display:flex;align-items:center;gap:12px;padding:8px 18px calc(12px + env(safe-area-inset-bottom,0px))}nav button{min-height:50px;border-radius:999px;padding:0 26px}#prev{background:#1d2942}#next{background:var(--gold);color:#1c2333;margin-inline-start:auto;font-size:20px;padding:0 36px}#cnt{color:var(--soft);font-size:15px;margin-inline:auto}
+#calm{background:#22376b;border-radius:999px;min-height:50px;padding:0 24px;font-size:18px}
+#load{position:fixed;inset:0;background:var(--bg);z-index:8;display:grid;place-content:center;text-align:center;gap:14px;transition:opacity .8s}#load.off{opacity:0;pointer-events:none}#load i{display:block;width:220px;height:8px;border-radius:9px;background:#1d2942;overflow:hidden}#load b{display:block;height:100%;width:4%;background:var(--gold);transition:width .3s}
+@media(min-aspect-ratio:1/1){#app{grid-template-rows:none;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr)}#stage::after{inset:0 auto 0 0;height:auto;width:70px;background:linear-gradient(to left,transparent,var(--bg))}#txt{display:flex;flex-direction:column;padding:24px 22px}#txt>*{flex:none}#txt>:first-child{margin-top:auto}#txt>:last-child{margin-bottom:auto}.big{align-self:flex-start}}
+@media(max-height:480px){#txt{padding:10px 18px}#txt p{font-size:18px;line-height:1.55}nav{padding-block:6px}nav button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#txt>*{animation:none}}
+</style></head><body>
+<div id="app"><main id="stage"><canvas id="gl"></canvas><canvas id="fx"></canvas><div id="hint"></div><a class="pill" id="home" href="../">למדף</a><button class="pill" id="snd" type="button" aria-label="צלילים" hidden></button><div class="pill" id="day" hidden></div></main>
+<section id="panel"><div id="txt" aria-live="polite"></div><nav><button id="prev" type="button">הקודם</button><span id="cnt"></span><button id="next" type="button">הבא</button></nav></section></div>
+<div id="tip" hidden></div><div id="load"><span>התיבה בדרך...</span><i><b></b></i></div>
+<script type="module">
+import * as T from './three.module.min.js'; import { DepthView } from './depth.js'; import { Storm } from './storm.js';
+/*PAGES*/
+const $ = i => document.getElementById(i), stage = $('stage'), txt = $('txt'), fx = $('fx'), g2 = fx.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let id = 'cover', hist = [], live = false, storm = null, drag = null, last = 0, slow = 0, dpr = Math.min(devicePixelRatio || 1, 2);
+const r = new T.WebGLRenderer({ canvas: $('gl'), antialias: true, powerPreference: 'high-performance' }); r.outputColorSpace = T.LinearSRGBColorSpace; r.setPixelRatio(dpr);
+const dv = new DepthView(r); dv.still = still;
+const size = () => { const w = stage.clientWidth, h = stage.clientHeight; r.setSize(w, h, false); fx.width = w; fx.height = h; dv.size(w, h); storm && storm.size(w, h); }; new ResizeObserver(size).observe(stage); size();
+// ---- sons da tempestade ----
+let AC, master, rain, on = true; const ICON = o => `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>${o ? '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>' : '<path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`;
+function audio() { if (AC) return; try { AC = new (window.AudioContext || webkitAudioContext)(); master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination); const n = AC.sampleRate * 4, b = AC.createBuffer(2, n, AC.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let l = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; l = (l + .03 * w) / 1.03; d[i] = w * .18 + l * 2.4; } } const s = AC.createBufferSource(); s.buffer = b; s.loop = true; const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2600; rain = AC.createGain(); rain.gain.value = .32; s.connect(f).connect(rain).connect(master); s.start(); AC.nb = b; } catch (e) { AC = null; } }
+function thunder() { if (!AC || !on) return; const t = AC.currentTime + .5 + Math.random() * .7, s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = AC.nb; s.playbackRate.value = .35; f.type = 'lowpass'; f.frequency.setValueAtTime(420, t); f.frequency.exponentialRampToValueAtTime(70, t + 3); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(1.5, t + .06); g.gain.exponentialRampToValueAtTime(.35, t + .5); g.gain.exponentialRampToValueAtTime(.7, t + .8); g.gain.exponentialRampToValueAtTime(.001, t + 3.6); s.connect(f).connect(g).connect(master); s.start(t, Math.random() * 2); s.stop(t + 3.8); }
+const vol = () => { if (!AC) return; const c = storm ? storm.u.calm.value : 0; master.gain.setTargetAtTime(live && on ? 1 : 0, AC.currentTime, .4); rain.gain.setTargetAtTime(.32 * (1 - c) + .05 * c, AC.currentTime, .5); };
+$('snd').onclick = () => { on = !on; $('snd').innerHTML = ICON(on); audio(); vol(); };
+document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend() : AC.resume(); });
+// ---- poeira, faiscas, chuva ----
+const parts = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), z: Math.random(), s: Math.random() }));
+function overlay(t) {
+  const w = fx.width, h = fx.height; g2.clearRect(0, 0, w, h); if (live) return; const X = -dv.x * 26;
+  const kind = { p1: 'gold', p4: 'rain', p5: 'gold', cover: 'glint', end: 'glint', p6: 'dust', p7: 'dust' }[id] || 'dust', n = still ? 0 : kind === 'rain' ? 90 : kind === 'gold' ? 60 : 34; g2.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) { const p = parts[i], d = .4 + p.z; if (kind === 'rain') { const y = ((p.y + t * (1.3 + p.z)) % 1.1) * h, x = ((p.x + t * .05 - y / h * .08 + 1) % 1) * w + X * d; g2.strokeStyle = `rgba(215,228,245,${.10 + .20 * p.z})`; g2.lineWidth = .7 + p.z; g2.beginPath(); g2.moveTo(x, y); g2.lineTo(x - 2 - p.z * 2, y + 12 + 20 * p.z); g2.stroke(); continue; }
+    const y = ((p.y - t * (.012 + .022 * p.s) + 9) % 1) * h, x = ((p.x + Math.sin(t * .3 + p.s * 9) * .03 + 1) % 1) * w + X * d, a = (.5 + .5 * Math.sin(t * (1 + p.s * 2) + p.x * 40)) * (kind === 'gold' ? .75 : .38), R = (kind === 'gold' ? 1.1 + 2.4 * p.z : .8 + 1.6 * p.z) * Math.max(1, w / 700); const G = g2.createRadialGradient(x, y, 0, x, y, R * 2.6); G.addColorStop(0, `rgba(255,${kind === 'gold' ? '214,130' : '240,214'},${a})`); G.addColorStop(1, 'rgba(255,200,120,0)'); g2.fillStyle = G; g2.beginPath(); g2.arc(x, y, R * 2.6, 0, 7); g2.fill(); }
+}
+// ---- paginas ----
+const tip = $('tip'); let tw = null; const hideTip = () => { tip.hidden = true; tw && tw.classList.remove('on'); tw = null; };
+function showTip(b) { if (tw === b) return hideTip(); hideTip(); tw = b; b.classList.add('on'); tip.textContent = b.dataset.n; tip.hidden = false; const q = b.getBoundingClientRect(), t = tip.getBoundingClientRect(); tip.style.left = Math.min(Math.max(8, q.left + q.width / 2 - t.width / 2), innerWidth - t.width - 8) + 'px'; tip.style.top = Math.max(8, q.top - t.height - 8) + 'px'; }
+let hT; const hint = s => { const h = $('hint'); h.textContent = s; h.style.opacity = s ? 1 : 0; clearTimeout(hT); hT = setTimeout(() => h.style.opacity = 0, 6000); };
+function draw() {
+  hideTip(); const p = P[id]; let h = '';
+  if (p.cover) h = '<h1>חיים ותיבת נח</h1><p class="sub">פרשת נח, בתלת־ממד</p><button class="big" id="go" type="button">יוצאים לדרך!</button>';
+  else if (p.end) h = '<h1>סוף</h1><p>מה היה הרגע הכי חזק בסיפור?</p><button class="big" id="again" type="button">עוד פעם!</button>';
+  else h = p.t + (p.ch ? `<p class="ask">${p.ask}</p><div class="ch">${p.ch.map(c => `<button type="button" data-to="${c.to}">${c.t}</button>`).join('')}</div>` : '') + (p.live ? '<button id="calm" type="button">ארבעים יום עוברים...</button>' : '');
+  txt.innerHTML = h; txt.scrollTop = 0; $('prev').hidden = !hist.length; $('next').hidden = !p.next || !!p.cover; $('cnt').textContent = p.n ? `עמוד ${p.n} מתוך ${TOTAL}` : ''; $('snd').hidden = !p.live; $('snd').innerHTML = ICON(on);
+}
+async function show() {
+  const p = P[id], me = id; draw(); $('day').hidden = true;
+  if (p.live) { await getStorm(); if (me !== id) return; storm.calmT = 0; storm.u.calm.value = 0; storm.nx = 1.6; live = true; hint('גרור כדי להסתכל מסביב. נגיעה בשמיים עושה ברק!'); }
+  else { try { await dv.show(p.img || id, p.o); } catch (e) { return hint('אין חיבור לאינטרנט'); } live = false; if (me === 'cover' || me === 'p1') hint('גרור את התמונה כדי להסתכל פנימה'); else hint(''); }
+  vol(); const nx = p.ch ? p.ch.map(c => c.to) : p.next ? [p.next] : []; for (const k of nx) if (P[k].live) getStorm(); else dv.load(P[k].img || k).catch(() => { });
+}
+async function getStorm() { if (!storm) { storm = new Storm(r); storm.still = still; storm.onBolt = thunder; size(); } await storm.ready; return storm; }
+const go = k => { hist.push(id); id = k; show(); }, back = () => { if (hist.length) { id = hist.pop(); show(); } };
+let dayT; function days() { storm.calmT = 1; let d = 1; const D = $('day'); D.hidden = false; clearInterval(dayT); D.textContent = 'יום 1'; dayT = setInterval(() => { d++; D.textContent = d > 40 ? 'הגשם נעצר' : 'יום ' + d; vol(); if (d > 40) clearInterval(dayT); if (!live) { D.hidden = true; clearInterval(dayT); } }, 130); const b = $('calm'); if (b) { b.textContent = 'עוד סערה!'; b.onclick = () => { storm.calmT = 0; clearInterval(dayT); D.hidden = true; b.textContent = 'ארבעים יום עוברים...'; b.onclick = null; vol(); }; } }
+txt.addEventListener('click', e => { const w = e.target.closest('.w'); if (w) return showTip(w); const c = e.target.closest('[data-to]'); if (c) return go(c.dataset.to); if (e.target.id === 'go') { audio(); askGyro(); return go('p1'); } if (e.target.id === 'again') { hist = []; id = 'cover'; return show(); } if (e.target.id === 'calm' && storm.calmT === 0) { audio(); e.stopPropagation(); setTimeout(days); } });
+txt.addEventListener('scroll', hideTip); $('next').onclick = () => { audio(); P[id].next && go(P[id].next); }; $('prev').onclick = back;
+addEventListener('keydown', e => { if (e.target.closest && e.target.closest('button,a') && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; if (e.key === 'ArrowLeft' && P[id].next) go(P[id].next); if (e.key === 'ArrowRight') back(); if (e.key === 'Escape') hideTip(); });
+// ---- toque e inclinacao ----
+const pts = new Map; let moved = 0, pinch = 0;
+stage.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; try { stage.setPointerCapture(e.pointerId); } catch (_) { } pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; drag = true; hideTip(); });
+stage.addEventListener('pointermove', e => { const a = pts.get(e.pointerId); if (!a) return; const dx = (e.clientX - a[0]) / stage.clientWidth, dy = (e.clientY - a[1]) / stage.clientHeight; moved += Math.abs(dx) + Math.abs(dy); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [p, q] = [...pts.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (pinch && live) storm.zoom(pinch / d); pinch = d; return; } live ? storm.move(dx, dy) : dv.move(dx * 2.4, -dy * 2); });
+const up = e => { if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); pinch = 0; drag = pts.size > 0; if (moved < .012 && live && e.type === 'pointerup' && storm.u.calm.value < .5) { audio(); vol(); storm.bolt(); } }; stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+stage.addEventListener('wheel', e => { if (live) { e.preventDefault(); storm.zoom(1 + Math.sign(e.deltaY) * .07); } }, { passive: false });
+let g0 = null; const gyro = e => { if (e.gamma == null) return; const L = Math.abs(screen.orientation?.angle || 0) === 90, a = L ? e.beta : e.gamma, b = L ? e.gamma : e.beta; g0 ||= [a, b]; g0[0] += (a - g0[0]) * .01; g0[1] += (b - g0[1]) * .01; dv.gyro = [Math.max(-1, Math.min(1, (a - g0[0]) / 16)), Math.max(-1, Math.min(1, -(b - g0[1]) / 20))]; };
+function askGyro() { const D = window.DeviceOrientationEvent; if (!D || still) return; if (D.requestPermission) D.requestPermission().then(s => s === 'granted' && addEventListener('deviceorientation', gyro)).catch(() => { }); else addEventListener('deviceorientation', gyro); }
+function loop(ms) { requestAnimationFrame(loop); if (document.hidden) return; const dt = Math.min(.05, (ms - last) / 1000 || .016); if (ms - last > 40) slow++; else slow = Math.max(0, slow - .5); last = ms; if (slow > 45 && dpr > 1) { dpr = Math.max(1, dpr - .5); r.setPixelRatio(dpr); size(); slow = 0; } const t = ms / 1000; live ? storm.frame(t, dt, drag) : dv.frame(t); overlay(t); }
+window.__book = { go: k => { id = k; return show(); }, get storm() { return storm; }, dv, get live() { return live; }, P };
+(async () => { const b = $('load').querySelector('b'); b.style.width = '35%'; await show(); b.style.width = '100%'; requestAnimationFrame(loop); setTimeout(() => $('load').classList.add('off'), 250); })();
+</script></body></html>
